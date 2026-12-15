@@ -1,0 +1,15 @@
+# Cloudflare Pages configuration skeleton for thecakehouse.ca
+# NO secrets, API keys, or account IDs committed here.
+name = "the-cakehouse"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Uncomment after Scott creates the D1 database and R2 bucket in Cloudflare:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "cakehouse-crm"
+# database_id = "<SET_IN_CLOUDFLARE_DASHBOARD>"
+#
+# [[r2_buckets]]
+# binding = "UPLOADS"
+# bucket_name = "cakehouse-inquiries"

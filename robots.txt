@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tam-dashboard/
+
+Sitemap: https://thecakehouse.ca/sitemap.xml

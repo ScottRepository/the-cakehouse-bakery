@@ -1,0 +1,43 @@
+# Cloudflare Pages 301 Redirect Map: old Wix URLs -> new thecakehouse.ca routes
+# NOTE: Applied on thecakehousebakery.ca AFTER parallel run & Scott's approval.
+
+# Core Wix pages
+/items/pricing                       /custom-cakes/             301
+/items/flavours                      /weddings/#flavours        301
+/items/what-we-offer                 /custom-cakes/             301
+/items/vendor-partnership            /weddings/#vendors         301
+/items                               /custom-cakes/             301
+
+# Portfolio
+/portfolio                           /weddings/#gallery         301
+/portfolio-1                         /weddings/#gallery         301
+/portfolio-collections/my-portfolio/* /weddings/#gallery        301
+/portfolio-collections/my-portfolio  /weddings/#gallery         301
+
+# Classes & bookings
+/book-online                         /classes/                  301
+/courses                             /classes/                  301
+/service-page/*                      /classes/                  301
+
+# Shop & Pantry
+/shop                                /shop/                     301
+/pricing-plans/list                  /shop/                     301
+/recipes                             /shop/#welcome10           301
+
+# Shows & markets (live Wix /services/* URLs)
+/services/craftadian-christmas-show  /shows/craftadian-christmas/ 301
+/services/*                          /shows/                    301
+/services                            /shows/                    301
+/services-5                          /shows/                    301
+
+# About & contact
+/about-3                             /about-tam/                301
+/about-5                             /about-tam/                301
+/contact-4                           /contact/                  301
+
+# Legacy blog & miscellaneous
+/blog                                /weddings/                 301
+/post/*                              /weddings/                 301
+/general-6                           /                          301
+/challenges                          /                          301
+/challenge-page/*                    /                          301

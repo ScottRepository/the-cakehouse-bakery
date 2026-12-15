@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop & Pantry | The CakeHouse Bakery</title>
+  <meta name="description" content="Shop The Monthly Baker's Box ($48/mo Canada-wide), bi-weekly Norwood pickup drops, and Wayward Gent cocktail provisions." />
+  <link rel="canonical" href="https://thecakehouse.ca/shop/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shop & Pantry | The CakeHouse Bakery" />
+  <meta property="og:description" content="Shop The Monthly Baker's Box ($48/mo Canada-wide), bi-weekly Norwood pickup drops, and Wayward Gent cocktail provisions." />
+  <meta property="og:url" content="https://thecakehouse.ca/shop/" />
+  <meta property="og:image" content="https://thecakehouse.ca/assets/images/hero-cakehouse.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.jpg" alt="The CakeHouse Bakery logo" />
+        <span>
+          <span class="brand-name">The CakeHouse</span>
+          <span class="brand-sub">Norwood • Kawarthas • Ontario</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary"><a class="nav-link" href="/weddings/">Weddings</a>
+<a class="nav-link" href="/custom-cakes/">Custom Cakes</a>
+<a class="nav-link" href="/classes/">Classes</a>
+<a class="nav-link active" href="/shop/">Shop</a>
+<a class="nav-link" href="/shows/">Shows</a>
+<a class="nav-link" href="/about-tam/">About Tam</a>
+<a class="nav-link" href="/contact/">Contact</a></nav>
+      <div class="header-actions">
+        <button id="open-cart-btn" class="btn btn-sm btn-outline" aria-label="Open Cart">Cart (<span id="cart-count">0</span>)</button>
+        <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile"><a class="" href="/">Home</a>
+<a class="" href="/weddings/">Weddings</a>
+<a class="" href="/custom-cakes/">Custom Cakes</a>
+<a class="" href="/classes/">Classes</a>
+<a class="active" href="/shop/">Shop</a>
+<a class="" href="/shows/">Shows</a>
+<a class="" href="/about-tam/">About Tam</a>
+<a class="" href="/contact/">Contact</a></nav>
+  </header>
+
+  <main>
+
+    <section class="section-tight" style="border-bottom:1px solid var(--border);">
+      <div class="container text-center">
+        <div class="eyebrow">Shopify Storefront Preview • Cart Items Only</div>
+        <h1 class="mt-2">CakeHouse Pantry &amp; Shop</h1>
+        <p class="lede mx-auto mt-2">Choose your fulfilment type first so shipped boxes and Norwood pickup bakes never mix confusingly in one cart.</p>
+
+        <div class="mt-3">
+          <div class="toggle-wrap" role="tablist" aria-label="Fulfilment Type">
+            <button id="toggle-ship" class="toggle-btn active" type="button">Ship to me</button>
+            <button id="toggle-pickup" class="toggle-btn" type="button">Norwood pickup</button>
+          </div>
+        </div>
+        <p id="fulfilment-note" class="tiny mt-2">Showing Canada-wide shippable items only. Local pickup items are hidden so your cart never mixes fulfilment types.</p>
+
+        <div id="welcome10" class="mt-3">
+          <button id="open-welcome-btn" class="btn btn-sm btn-sage" type="button">Get 10% Off First Order (WELCOME10) + Free Recipe</button>
+          <p class="tiny mt-1">Applies to first eligible order only — excludes ongoing monthly subscriptions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHIP TO ME -->
+    <section id="grid-ship" class="section">
+      <div class="container">
+        <div class="card" style="padding:28px;background:var(--surface);border:1px solid var(--blush);">
+          <div class="grid grid-2" style="align-items:center;gap:32px;">
+            <div>
+              <div style="border:1px solid var(--border);overflow:hidden;background:#fff;">
+                <img src="/assets/images/bakers-box.jpg" alt="The Monthly Baker's Box" style="width:100%;aspect-ratio:1/1;object-fit:cover;" />
+              </div>
+              <div class="flex-between mt-2 tiny">
+                <span><strong>🇨🇦 Canada-Wide Shipping</strong></span>
+                <span class="badge badge-dark">Cap: 50 Boxes</span>
+              </div>
+            </div>
+            <div>
+              <span class="badge badge-sage">Flagship Subscription</span>
+              <h2 class="mt-1">The Monthly Baker’s Box</h2>
+              <p class="small mt-1">6 giant New York-style stuffed cookies + 6 gourmet fudge brownies, engineered for transit.</p>
+              <div class="form-grid mt-2">
+                <label class="field">
+                  <span class="lbl">Plan</span>
+                  <select id="bb-plan">
+                    <option value="sub">Monthly Subscription — $48.00 / mo (pause, skip or cancel anytime)</option>
+                    <option value="one">One-Time Gift Box — $52.00 CAD</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="lbl">Dietary Option</span>
+                  <select id="bb-diet">
+                    <option value="classic">Classic Signature Recipe</option>
+                    <option value="gf">Non-Celiac Gluten-Free (+ $6.00 CAD)</option>
+                    <option value="vegan">Vegan-Friendly Batch</option>
+                  </select>
+                </label>
+                <p id="bb-gf-note" class="note note-warn hidden">Prepared in a kitchen that handles wheat, dairy, and eggs. Not certified celiac-safe.</p>
+                <label class="consent-box" style="background:#fff;cursor:pointer;">
+                  <input type="checkbox" id="bb-addon" />
+                  <span><strong>Add Wayward Gent Cocktail Infusion Jar (+$18.00 CAD)</strong> — handpacked in Norwood.</span>
+                </label>
+              </div>
+              <div class="flex-between mt-3" style="border-top:1px solid var(--border);padding-top:16px;">
+                <div>
+                  <div class="tiny">Total</div>
+                  <div id="bb-price" class="font-serif" style="font-size:1.9rem;">$48.00 CAD / mo</div>
+                </div>
+                <button type="button" onclick="addBakersBox()" class="btn">Add to Cart</button>
+              </div>
+              <p id="bb-terms" class="tiny mt-2"></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-4" style="font-size:1.6rem;">More Shippable Pantry &amp; Provisions</h3>
+        <div class="grid grid-3 mt-2">
+          <article class="card"><div class="card-body"><span class="badge">Wayward Gent</span><h3>Old Fashioned Infusion Jar</h3><div class="price-anchor">$18.00 CAD</div><p class="small">Ships Canada-wide. Just add bourbon or rye.</p><button class="btn btn-sm btn-outline btn-block mt-2" onclick="addShopItem({title:'Wayward Gent Old Fashioned Jar',price:18,mode:'ship',isSubscription:false})">Add to Cart</button></div></article>
+          <article class="card"><div class="card-body"><span class="badge">Wayward Gent</span><h3>Wild Berry Mule Infusion Jar</h3><div class="price-anchor">$18.00 CAD</div><p class="small">Ships Canada-wide. Just add vodka &amp; ginger beer.</p><button class="btn btn-sm btn-outline btn-block mt-2" onclick="addShopItem({title:'Wayward Gent Wild Berry Mule Jar',price:18,mode:'ship',isSubscription:false})">Add to Cart</button></div></article>
+          <article class="card"><div class="card-body"><span class="badge">Wayward Gent</span><h3>Cocktail Rimmer Tin</h3><div class="price-anchor">$10.00 CAD</div><p class="small">Ships Canada-wide. Citrus sugar &amp; spiced salt.</p><button class="btn btn-sm btn-outline btn-block mt-2" onclick="addShopItem({title:'Cocktail Rimmer Tin',price:10,mode:'ship',isSubscription:false})">Add to Cart</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NORWOOD PICKUP -->
+    <section id="grid-pickup" class="section hidden">
+      <div class="container">
+        <div class="note mb-0">
+          <strong>Bi-Weekly Fresh Drops (Norwood Studio Pickup Only):</strong> Order cutoff &amp; pickup window confirmed per drop. Exact studio address sent on confirmation — strictly no walk-ins.
+        </div>
+        <div class="grid grid-3 mt-3">
+          <article class="card"><div class="card-media-wide"><img src="/assets/images/cinnamon-buns.jpg" alt="Classic brioche cinnamon buns" /></div><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Pickup Only</span><h3>Classic Brioche Cinnamon Buns</h3><div class="price-anchor">$24.00 / 6-pack</div><button class="btn btn-sm btn-block mt-2" onclick="addShopItem({title:'Classic Brioche Cinnamon Buns (6-Pack)',price:24,mode:'pickup',isSubscription:false})">Add to Pickup Cart</button></div></article>
+          <article class="card"><div class="card-media-wide"><img src="/assets/images/cinnamon-buns.jpg" alt="Gourmet assorted cinnamon buns" /></div><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Pickup Only</span><h3>Gourmet Assorted Buns</h3><div class="price-anchor">$28.00 / 6-pack</div><button class="btn btn-sm btn-block mt-2" onclick="addShopItem({title:'Gourmet Assorted Brioche Buns (6-Pack)',price:28,mode:'pickup',isSubscription:false})">Add to Pickup Cart</button></div></article>
+          <article class="card"><div class="card-media-wide"><img src="/assets/images/decorated-cookies.jpg" alt="Market cookie 6-pack" /></div><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Pickup Only</span><h3>Market Cookie 6-Pack</h3><div class="price-anchor">$22.00 / 6-pack</div><button class="btn btn-sm btn-block mt-2" onclick="addShopItem({title:'Market Cookie 6-Pack',price:22,mode:'pickup',isSubscription:false})">Add to Pickup Cart</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-surface section-tight">
+      <div class="container flex-between">
+        <span class="small">Looking for custom wedding cakes or Town Hall decorating classes?</span>
+        <div class="flex-gap">
+          <a href="/weddings/" class="btn btn-sm btn-outline">Weddings</a>
+          <a href="/classes/" class="btn btn-sm btn-outline">Classes</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="font-serif" style="font-size:1.35rem;letter-spacing:0.12em;text-transform:uppercase;color:#1a1a1a;">The CakeHouse</div>
+        <p class="mt-1 small">Bespoke wedding cakes, custom celebrations, hands-on decorating classes, and small-batch bakes in Norwood, Ontario.</p>
+        <p class="tiny mt-2">Serving Norwood, Peterborough, Kawartha Lakes, Campbellford &amp; Prince Edward County. Strictly by appointment only.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/weddings/">Weddings</a>
+        <a href="/custom-cakes/">Custom Cakes</a>
+        <a href="/classes/">Classes</a>
+        <a href="/shop/">Shop &amp; Pantry</a>
+        <a href="/shows/">Shows &amp; Markets</a>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="/about-tam/">About Tam</a>
+        <a href="/contact/">Contact</a>
+        <a href="/weddings/#vendors">Venue &amp; Vendor Partnerships</a>
+        <a href="/tam-dashboard/">Tam Dashboard (Preview)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener">Instagram (@cakehouse.ca)</a>
+        <span class="tiny mt-2" style="display:block;">Email (planned): hello@thecakehouse.ca</span>
+        <span class="tiny mt-1" style="display:block;">Exact pickup address provided on order confirmation.</span>
+      </div>
+    </div>
+    <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>© 2026 The CakeHouse Bakery. All rights reserved.</span>
+      <span>Prototype preview on thecakehouse.ca — live Wix &amp; Wayward Gent sites untouched.</span>
+    </div>
+  </footer>
+
+  
+  <div id="cart-overlay" class="overlay"></div>
+  <aside id="cart-drawer" class="drawer" aria-label="Shopping Cart">
+    <div class="flex-between" style="padding:18px 20px;border-bottom:1px solid var(--border);">
+      <strong style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;">Your Cart (Shopify Preview)</strong>
+      <button id="close-cart-btn" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div id="cart-items" style="padding:18px 20px;flex:1;overflow-y:auto;"></div>
+    <div style="padding:18px 20px;border-top:1px solid var(--border);background:var(--surface);">
+      <div id="cart-summary"></div>
+      <div class="flex-gap mt-2">
+        <button type="button" onclick="applyWelcome10()" class="btn btn-sm btn-outline">Apply WELCOME10</button>
+      </div>
+      <button id="cart-checkout-btn" disabled class="btn btn-sage btn-block mt-2" onclick="alert('Prototype preview: redirects to Shopify checkout in production (no real charge).')">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div id="welcome-modal" class="modal" role="dialog" aria-modal="true" aria-label="WELCOME10 Discount">
+    <div class="modal-card">
+      <button id="close-welcome-btn" class="close-btn" aria-label="Close">✕</button>
+      <div class="text-center">
+        <span class="badge badge-sage">Pantry &amp; Shop Only</span>
+        <h2 class="mt-1" style="font-size:2rem;">10% Off Your First Order</h2>
+        <p class="small mt-1">Plus our free printable Oreo Brookie recipe PDF. Excludes ongoing monthly subscriptions.</p>
+      </div>
+      <form id="welcome-form" class="form-grid mt-3">
+        <label class="field"><span class="lbl">First Name *</span><input type="text" name="first_name" required /></label>
+        <label class="field"><span class="lbl">Email *</span><input type="email" name="email" required /></label>
+        <div class="consent-box">
+          <input type="checkbox" id="w10-consent" data-marketing-consent checked />
+          <label for="w10-consent">Yes, email me WELCOME10, the recipe PDF, and occasional Pantry drops. Unsubscribe anytime.</label>
+        </div>
+        <button type="submit" class="btn btn-sage btn-block">Unlock WELCOME10</button>
+      </form>
+      <div class="form-result" role="status"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

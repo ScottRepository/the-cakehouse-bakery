@@ -1,2065 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- ========================================== -->
-  <!-- COMPREHENSIVE ON-PAGE & LOCAL SEO SETUP -->
-  <!-- ========================================== -->
-  <title>The CakeHouse Bakery | Bespoke Weddings, Baker's Box Subscriptions & Classes | Norwood & Peterborough, ON</title>
-  <meta name="description" content="The CakeHouse Bakery in Norwood, ON: Bespoke wedding cakes, exclusive monthly Baker's Box subscriptions (shipping Canada-wide), hands-on cookie decorating classes at Norwood Town Hall, and bi-weekly local bakery drops. By appointment only.">
-  <meta name="keywords" content="baking subscription box Ontario, New York style cookies shipping Canada, wedding cakes Peterborough, wedding cakes Kawartha Lakes, cookie decorating classes Norwood, artisan bakery Peterborough, The CakeHouse Bakery">
-  <link rel="canonical" href="https://www.thecakehousebakery.ca/">
-  
-  <!-- Open Graph / Social SEO -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.thecakehousebakery.ca/">
-  <meta property="og:title" content="The CakeHouse Bakery | Weddings, Baker's Box Subscriptions & Classes">
-  <meta property="og:description" content="Bespoke wedding cakes, soft-launch Baker's Box subscriptions shipping Canada-wide, and hands-on classes in Norwood, ON.">
-  <meta property="og:image" content="https://static.wixstatic.com/media/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg/v1/fill/w_1200,h_630,al_c,q_85,enc_avif,quality_auto/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg">
-  <meta property="og:locale" content="en_CA">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The CakeHouse Bakery | Norwood & Peterborough, ON">
-  <meta name="twitter:description" content="Bespoke wedding cakes & Canada-wide shippable Baker's Box subscriptions.">
-  <meta name="twitter:image" content="https://static.wixstatic.com/media/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg">
-
-  <!-- ========================================== -->
-  <!-- JSON-LD STRUCTURED DATA SCHEMA FOR GOOGLE -->
-  <!-- ========================================== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Bakery",
-        "@id": "https://www.thecakehousebakery.ca/#bakery",
-        "name": "The CakeHouse Bakery",
-        "url": "https://www.thecakehousebakery.ca",
-        "logo": "https://static.wixstatic.com/media/df6fbe_42161614741548c785d2111757a16b50~mv2.jpg",
-        "image": "https://static.wixstatic.com/media/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg",
-        "description": "Custom artisanal bakery and baking academy in Norwood, Ontario specializing in bespoke wedding cakes, monthly Baker's Box subscriptions, and hands-on classes. By appointment only.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "4140 HWY 7",
-          "addressLocality": "Norwood",
-          "addressRegion": "ON",
-          "postalCode": "K0L 2V0",
-          "addressCountry": "CA"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "44.3828",
-          "longitude": "-77.9806"
-        },
-        "areaServed": [
-          "Norwood",
-          "Peterborough",
-          "Kawartha Lakes",
-          "Campbellford",
-          "Hastings",
-          "Prince Edward County",
-          "Ontario"
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "10:00",
-            "closes": "15:00"
-          }
-        ],
-        "priceRange": "$$"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The CakeHouse Bakery | Norwood, Ontario</title>
+  <meta name="description" content="Bespoke wedding cakes, custom celebration cakes, decorating classes at Norwood Town Hall, and Canada-wide Baker's Box subscriptions." />
+  <link rel="canonical" href="https://thecakehouse.ca/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The CakeHouse Bakery | Norwood, Ontario" />
+  <meta property="og:description" content="Bespoke wedding cakes, custom celebration cakes, decorating classes at Norwood Town Hall, and Canada-wide Baker's Box subscriptions." />
+  <meta property="og:url" content="https://thecakehouse.ca/" />
+  <meta property="og:image" content="https://thecakehouse.ca/assets/images/hero-cakehouse.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Bakery",
+      "@id": "https://thecakehouse.ca/#bakery",
+      "name": "The CakeHouse Bakery",
+      "url": "https://thecakehouse.ca",
+      "logo": "https://thecakehouse.ca/assets/images/logo.jpg",
+      "image": "https://thecakehouse.ca/assets/images/hero-cakehouse.jpg",
+      "description": "Custom artisanal bakery in Norwood, Ontario specializing in bespoke wedding cakes, celebration cakes, hands-on classes, and monthly Baker's Box subscriptions. By appointment only.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Norwood",
+        "addressRegion": "ON",
+        "addressCountry": "CA"
       },
-      {
-        "@type": "Course",
-        "name": "Holiday Cookie Decorating Workshop",
-        "description": "Hands-on 2-hour cookie decorating masterclass covering royal icing consistency, flooding, and piping techniques at Norwood Town Hall with signature hot chocolate bar.",
-        "provider": {
-          "@type": "Organization",
-          "name": "The CakeHouse Bakery",
-          "sameAs": "https://www.thecakehousebakery.ca"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "60.00",
-          "priceCurrency": "CAD",
-          "availability": "https://schema.org/InStock",
-          "validFrom": "2026-10-01"
-        }
+      "areaServed": [
+        "Norwood",
+        "Peterborough",
+        "Kawartha Lakes",
+        "Campbellford",
+        "Hastings",
+        "Prince Edward County",
+        "Ontario"
+      ],
+      "priceRange": "$$"
+    },
+    {
+      "@type": "Product",
+      "name": "The Monthly Baker's Box",
+      "description": "Six giant New York-style stuffed cookies and six fudge brownies baked in Norwood and shipped across Canada. Soft-launch capped at 50 subscribers.",
+      "brand": {
+        "@type": "Brand",
+        "name": "The CakeHouse Bakery"
       },
-      {
-        "@type": "Product",
-        "name": "The Monthly Baker's Box Subscription",
-        "description": "Curated shippable baking subscription featuring giant New York style stuffed cookies and decadent gourmet brownies. Soft-launch limited to 50 boxes.",
-        "brand": {
-          "@type": "Brand",
-          "name": "The CakeHouse Bakery"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "42.00",
-          "priceCurrency": "CAD",
-          "availability": "https://schema.org/InStock"
-        }
+      "offers": {
+        "@type": "Offer",
+        "price": "48.00",
+        "priceCurrency": "CAD",
+        "availability": "https://schema.org/InStock"
       }
-    ]
-  }
-  </script>
-
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
-
-    :root {
-      --sage-primary: #4A5E4D;
-      --sage-dark: #37473A;
-      --sage-light: #EBF0EC;
-      --blush-accent: #E6D8D7;
-      --blush-light: #F7F2F1;
-      --charcoal: #1A1A1A;
     }
-
-    body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #FFFFFF;
-      color: #1A1A1A;
-    }
-    .font-serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-    .tracking-widest-plus {
-      letter-spacing: 0.22em;
-    }
-    .bg-sage {
-      background-color: var(--sage-primary);
-    }
-    .bg-sage-dark {
-      background-color: var(--sage-dark);
-    }
-    .bg-sage-light {
-      background-color: var(--sage-light);
-    }
-    .text-sage {
-      color: var(--sage-primary);
-    }
-    .border-sage {
-      border-color: var(--sage-primary);
-    }
-    .custom-scroll::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #D1D1D1;
-      border-radius: 4px;
-    }
-  </style>
+  ]
+}</script>
+  
 </head>
-<body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#E6D8D7] selection:text-black">
-
-  <!-- ========================================== -->
-  <!-- TOP APPOINTMENT-ONLY POLICY & PROMO BANNERS -->
-  <!-- (Tammy's requested Sage Green Banner & Warning) -->
-  <!-- ========================================== -->
-  <div class="bg-sage-dark text-white text-[11px] sm:text-xs py-2 px-4 uppercase tracking-widest text-center font-semibold border-b border-[#2C3B2F] flex justify-center items-center gap-2">
-    <span>🚨</span>
-    <span>BY APPOINTMENT ONLY • DEDICATED HEALTH-INSPECTED STUDIO • PLEASE NO POP-INS OR WALK-INS</span>
-    <span>🚨</span>
-  </div>
-
-  <div class="bg-sage text-white text-[10px] sm:text-[11px] py-1.5 px-4 tracking-wider text-center font-medium flex justify-center items-center gap-2 flex-wrap">
-    <span class="bg-white/20 text-white text-[9px] uppercase px-2 py-0.5 rounded font-bold">Soft Launch</span>
-    <span>December Waitlist Open: <strong>The Monthly Baker's Box (50 Spots Available)</strong> • Shipping January 2027</span>
-    <button onclick="switchTab('baking-boxes')" class="underline text-[#E6D8D7] hover:text-white transition font-semibold ml-1">
-      Reserve Spot →
-    </button>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- HEADER & NAVIGATION -->
-  <!-- ========================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#ECECEC] transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
-      
-      <!-- Logo Component -->
-      <a href="#home" onclick="event.preventDefault(); switchTab('home')" class="flex items-center space-x-3 cursor-pointer group">
-        <img 
-          src="https://static.wixstatic.com/media/df6fbe_42161614741548c785d2111757a16b50~mv2.jpg/v1/fill/w_150,h_151,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Untitled.jpg" 
-          alt="The CakeHouse Bakery Logo" 
-          class="w-12 h-12 rounded-full object-cover border border-[#E6D8D7] group-hover:scale-105 transition"
-        />
-        <div>
-          <span class="text-xl sm:text-2xl font-normal uppercase tracking-widest-plus text-[#1A1A1A] block font-serif leading-tight">
-            THE CAKEHOUSE
-          </span>
-          <span class="text-[9px] uppercase tracking-[0.28em] text-[#8C8C8C] font-medium block">
-            Norwood • Peterborough • Kawarthas
-          </span>
-        </div>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.jpg" alt="The CakeHouse Bakery logo" />
+        <span>
+          <span class="brand-name">The CakeHouse</span>
+          <span class="brand-sub">Norwood • Kawarthas • Ontario</span>
+        </span>
       </a>
-
-      <!-- Desktop Nav Items (Restructured based on feedback) -->
-      <nav class="hidden lg:flex items-center space-x-7 text-xs font-medium uppercase tracking-widest text-[#2A2A2A]">
-        <button onclick="switchTab('home')" class="nav-btn py-2 border-b-2 border-black font-semibold text-black" id="nav-home">Home</button>
-        
-        <!-- Weddings (Prioritized Boutique Focus) -->
-        <button onclick="switchTab('weddings')" class="nav-btn py-2 border-b-2 border-transparent hover:text-black transition flex items-center gap-1.5" id="nav-weddings">
-          Cake House Weddings
-          <span class="text-[8px] bg-sage text-white px-1.5 py-0.5 rounded tracking-normal font-bold">Bespoke</span>
-        </button>
-
-        <!-- Cake House School (Classes) -->
-        <button onclick="switchTab('classes')" class="nav-btn py-2 border-b-2 border-transparent hover:text-black transition flex items-center gap-1.5" id="nav-classes">
-          Cake House School
-          <span class="text-[8px] bg-stone-100 text-stone-800 border border-stone-300 px-1.5 py-0.5 rounded tracking-normal font-semibold">Town Hall</span>
-        </button>
-
-        <!-- Cake House Pantry (Storefront) -->
-        <button onclick="switchTab('pantry')" class="nav-btn py-2 border-b-2 border-transparent hover:text-black transition flex items-center gap-1.5" id="nav-pantry">
-          Cake House Pantry
-          <span class="text-[8px] bg-black text-white px-1.5 py-0.5 rounded tracking-normal font-bold">Storefront</span>
-        </button>
-
-        <button onclick="switchTab('about')" class="nav-btn py-2 border-b-2 border-transparent hover:text-black transition" id="nav-about">About Me</button>
-        <button onclick="switchTab('contact')" class="nav-btn py-2 border-b-2 border-transparent hover:text-black transition" id="nav-contact">Contact</button>
-      </nav>
-
-      <!-- Cart & Quick Actions -->
-      <div class="flex items-center space-x-3">
-        <button onclick="openLeadModal()" class="hidden sm:inline-block text-[10px] uppercase tracking-wider font-semibold bg-sage-light hover:bg-[#D4E0D6] text-sage-dark border border-sage/30 px-3 py-1.5 transition">
-          10% Off First Order
-        </button>
-
-        <button onclick="toggleCartDrawer()" class="relative p-2 text-[#1A1A1A] hover:opacity-75 transition" aria-label="View Shopping Cart">
-          <svg class="w-6 h-6 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span id="cart-count-badge" class="absolute top-0 right-0 bg-sage-dark text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-        </button>
-
-        <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 text-black" aria-label="Toggle Navigation Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
+      <nav class="desktop-nav" aria-label="Primary"><a class="nav-link" href="/weddings/">Weddings</a>
+<a class="nav-link" href="/custom-cakes/">Custom Cakes</a>
+<a class="nav-link" href="/classes/">Classes</a>
+<a class="nav-link" href="/shop/">Shop</a>
+<a class="nav-link" href="/shows/">Shows</a>
+<a class="nav-link" href="/about-tam/">About Tam</a>
+<a class="nav-link" href="/contact/">Contact</a></nav>
+      <div class="header-actions">
+        <a href="/shop/" class="btn btn-sm btn-outline">Shop</a>
+        <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
       </div>
-
     </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#ECECEC] bg-white px-6 py-4 space-y-3 text-xs uppercase tracking-widest font-medium">
-      <button onclick="switchTab('home'); toggleMobileMenu()" class="block w-full text-left py-1.5 font-semibold text-black">Home</button>
-      <button onclick="switchTab('weddings'); toggleMobileMenu()" class="block w-full text-left py-1.5 font-bold text-sage">💍 Cake House Weddings & Flavors</button>
-      <button onclick="switchTab('classes'); toggleMobileMenu()" class="block w-full text-left py-1.5 font-medium">🎓 Cake House School (Classes $60)</button>
-      <button onclick="switchTab('pantry'); toggleMobileMenu()" class="block w-full text-left py-1.5 font-bold text-black">🛒 Cake House Pantry (Storefront & Subscriptions)</button>
-      <button onclick="switchTab('about'); toggleMobileMenu()" class="block w-full text-left py-1.5">About Me</button>
-      <button onclick="switchTab('contact'); toggleMobileMenu()" class="block w-full text-left py-1.5">Contact & Studio Policy</button>
-      <button onclick="openLeadModal(); toggleMobileMenu()" class="w-full mt-2 bg-sage-dark text-white py-2.5 text-center text-xs tracking-wider font-semibold">
-        Get 10% Off First Order
-      </button>
-    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile"><a class="" href="/">Home</a>
+<a class="" href="/weddings/">Weddings</a>
+<a class="" href="/custom-cakes/">Custom Cakes</a>
+<a class="" href="/classes/">Classes</a>
+<a class="" href="/shop/">Shop</a>
+<a class="" href="/shows/">Shows</a>
+<a class="" href="/about-tam/">About Tam</a>
+<a class="" href="/contact/">Contact</a></nav>
   </header>
 
-  <!-- Interactive Storefront Switcher -->
-  <div class="bg-sage-light/60 border-b border-[#D8E2DA] text-[11px] py-2 px-4 flex flex-wrap items-center justify-between gap-2 text-[#2E3B30]">
-    <div class="flex items-center space-x-2">
-      <span class="inline-block w-2 h-2 rounded-full bg-sage"></span>
-      <span class="font-bold uppercase tracking-wider">CakeHouse Storefront Simulator</span>
-      <span class="hidden sm:inline">| Soft Launch Mode • 50 Box Limit • Local Bi-Weekly Drops</span>
-    </div>
-    <div class="flex items-center space-x-2">
-      <span class="text-stone-400">Quick Test:</span>
-      <button onclick="switchTab('weddings')" class="bg-sage text-white px-2.5 py-0.5 rounded-sm font-semibold">Weddings</button>
-      <button onclick="switchTab('baking-boxes')" class="bg-black text-white px-2 py-0.5 rounded-sm font-semibold">Baker's Box</button>
-      <button onclick="switchTab('classes')" class="bg-white border border-stone-300 px-2 py-0.5 hover:bg-stone-100 transition rounded-sm font-medium">Classes</button>
-      <button onclick="switchTab('everyday')" class="bg-white border border-stone-300 px-2 py-0.5 hover:bg-stone-100 transition rounded-sm font-medium">Everyday Drops</button>
-    </div>
-  </div>
+  <main>
 
-  <main class="min-h-[70vh]">
-
-    <!-- ========================================== -->
-    <!-- TAB 1: HOME -->
-    <!-- ========================================== -->
-    <div id="view-home" class="tab-view">
-
-      <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#ECECEC]">
-        <div class="max-w-4xl mx-auto text-center space-y-3">
-          <div class="inline-block bg-sage-light text-sage text-[10px] font-bold uppercase tracking-widest px-3 py-1 mb-1">
-            Appointment Only Studio • Norwood, Ontario
-          </div>
-          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-[#1A1A1A] tracking-tight leading-none">
-            Lavish Cakes & Sweets
-          </h1>
-          <p class="font-serif italic text-xl sm:text-2xl text-[#505050] pt-1">
-            The CakeHouse — Where Dessert Becomes Art
-          </p>
+    <section class="section-tight" style="border-bottom:1px solid var(--border);">
+      <div class="container text-center">
+        <div class="eyebrow">Norwood, Ontario • Serving Peterborough &amp; The Kawarthas</div>
+        <h1 class="mt-2">Lavish Cakes &amp; Sweets</h1>
+        <p class="font-serif" style="font-style:italic;font-size:clamp(1.25rem,2.4vw,1.7rem);color:var(--sage);margin:10px auto 0;">
+          Where dessert becomes art — choose where you’d like to start.
+        </p>
+        <div class="flex-gap mt-3" style="justify-content:center;">
+          <a href="/weddings/#check-date" class="btn btn-sage">Check Wedding Date</a>
+          <a href="/shop/" class="btn btn-outline">Shop Pantry &amp; Boxes</a>
         </div>
+        <p class="tiny mt-2">By appointment only — exact studio pickup address shared upon confirmation.</p>
 
-        <div class="max-w-5xl mx-auto mt-8 rounded-none overflow-hidden shadow-sm">
-          <img 
-            src="https://static.wixstatic.com/media/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg/v1/fill/w_1200,h_550,al_c,q_85,enc_avif,quality_auto/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg" 
-            alt="The CakeHouse Artisanal Wedding Cakes and Confections Norwood Ontario" 
-            class="w-full h-72 sm:h-96 md:h-[450px] object-cover"
-          />
-        </div>
-
-        <div class="max-w-3xl mx-auto text-center mt-8 space-y-4">
-          <p class="text-xs sm:text-sm text-[#4D4D4D] leading-relaxed">
-            Specializing in bespoke wedding cakes, hands-on Town Hall decorating classes, exclusive monthly shippable Baker's Boxes, and bi-weekly local fresh bakes.
-          </p>
-          <div class="flex flex-wrap justify-center gap-3 pt-2">
-            <button onclick="switchTab('weddings')" class="bg-sage hover:bg-sage-dark text-white text-xs uppercase tracking-widest px-6 py-3.5 transition font-semibold">
-              Cake House Weddings & Flavors →
-            </button>
-            <button onclick="switchTab('classes')" class="bg-white hover:bg-[#F7F7F7] border border-[#1A1A1A] text-[#1A1A1A] text-xs uppercase tracking-widest px-6 py-3.5 transition font-semibold">
-              Cake House School ($60)
-            </button>
-            <button onclick="switchTab('pantry')" class="bg-[#1A1A1A] hover:bg-black text-white text-xs uppercase tracking-widest px-6 py-3.5 transition font-semibold">
-              Cake House Pantry Storefront →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3 Core Commercial Pillars -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
-          
-          <!-- Pillar 1: Weddings -->
-          <div class="space-y-5 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="aspect-[4/5] overflow-hidden bg-[#F7F7F7]">
-                <img 
-                  src="./assets/images/bespoke-wedding-cake.jpg" 
-                  alt="Bespoke 3-Tier Wedding Cake by The CakeHouse at Romantic Ontario Reception" 
-                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm uppercase tracking-widest-plus font-bold text-[#1A1A1A]">
-                  BESPOKE WEDDINGS
-                </h3>
-                <span class="text-[9px] bg-sage-light text-sage font-bold px-2 py-0.5 uppercase">Primary Offering</span>
-              </div>
-              <p class="text-xs text-[#505050] leading-relaxed">
-                Show-stopping tiered wedding cakes, signature French croquembouche towers, and lavish dessert tables tailored for celebrations across Peterborough, Kawarthas & Prince Edward County.
-              </p>
-            </div>
-            <button onclick="switchTab('weddings')" class="text-xs uppercase tracking-widest font-semibold border-b border-black pb-1 self-start hover:text-sage transition">
-              View Weddings & Check Dates →
-            </button>
-          </div>
-
-          <!-- Pillar 2: The Baker's Box -->
-          <div class="space-y-5 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="aspect-[4/5] overflow-hidden bg-[#F7F7F7]">
-                <img 
-                  src="./assets/images/bakers-box.jpg" 
-                  alt="The Monthly Baker's Box with 6 Cookies and 6 Brownies" 
-                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm uppercase tracking-widest-plus font-bold text-[#1A1A1A]">
-                  THE MONTHLY BAKER'S BOX
-                </h3>
-                <span class="text-[9px] bg-black text-white font-bold px-2 py-0.5 uppercase">Ships Canada-Wide</span>
-              </div>
-              <p class="text-xs text-[#505050] leading-relaxed">
-                Shippable gourmet treats crafted to travel. Each box features 6 giant New York-style stuffed cookies and 6 decadent fudge brownies (12 gourmet treats total). Soft-launch strictly capped at 50 boxes.
-              </p>
-            </div>
-            <button onclick="switchTab('baking-boxes')" class="text-xs uppercase tracking-widest font-semibold border-b border-black pb-1 self-start hover:text-sage transition">
-              Explore Subscription (Save 15%) →
-            </button>
-          </div>
-
-          <!-- Pillar 3: Town Hall Classes -->
-          <div class="space-y-5 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="aspect-[4/5] overflow-hidden bg-[#F7F7F7]">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_68bcec79b3674a4b9dc64cab3c7a27d0~mv2.jpg/v1/crop/x_0,y_704,w_2749,h_2793/fill/w_621,h_631,al_c,q_85,enc_avif,quality_auto/IMG_7304_JPG.jpg" 
-                  alt="In Person Cookie Decorating Classes Norwood Town Hall" 
-                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm uppercase tracking-widest-plus font-bold text-[#1A1A1A]">
-                  CLASSES & WORKSHOPS
-                </h3>
-                <span class="text-[9px] bg-[#E6D8D7] text-black font-bold px-2 py-0.5 uppercase">$60 / Seat</span>
-              </div>
-              <p class="text-xs text-[#505050] leading-relaxed">
-                Step-by-step royal icing flooding and piping instruction at historic Norwood Town Hall. Includes 6 decorated keepsake cookies, hot chocolate bar, and sweets spread.
-              </p>
-            </div>
-            <button onclick="switchTab('classes')" class="text-xs uppercase tracking-widest font-semibold border-b border-black pb-1 self-start hover:text-sage transition">
-              Book A Seat ($60) →
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Policy Reminder & Studio Hours -->
-      <section class="bg-[#F7F7F7] py-14 border-t border-b border-[#ECECEC]">
-        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-          <div class="max-w-2xl mx-auto space-y-3 bg-white p-6 border border-[#E0E0E0] shadow-sm">
-            <h3 class="text-xs uppercase tracking-widest-plus font-bold text-sage">IMPORTANT STUDIO POLICY</h3>
-            <p class="text-xs text-[#4D4D4D] leading-relaxed">
-              <strong>The CakeHouse is a fully custom, health-inspected studio operating STRICTLY BY APPOINTMENT ONLY.</strong><br>
-              There is no daily storefront to pop in. All order pickups, tasting boxes, and consultations are scheduled in advance to protect production time.
-            </p>
-            <p class="text-[11px] text-stone-500 italic">
-              Located in Norwood, Ontario (Exact pickup location provided upon order confirmation).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Instagram Grid -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="text-center mb-8">
-          <h3 class="text-xs uppercase tracking-widest-plus font-semibold text-[#8C8C8C]">
-            Follow our bakery journey
-          </h3>
-          <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener" class="font-serif text-2xl font-normal text-[#1A1A1A] hover:text-sage transition">
-            @cakehouse.ca
-          </a>
-        </div>
-
-        <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-          <div class="aspect-square overflow-hidden bg-stone-100">
-            <img src="https://static.wixstatic.com/media/df6fbe_56b89c2482a24568bf77da347c828258~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_56b89c2482a24568bf77da347c828258~mv2.png" alt="Handmade Tiered Wedding Cake" class="w-full h-full object-cover hover:scale-105 transition">
-          </div>
-          <div class="aspect-square overflow-hidden bg-stone-100">
-            <img src="https://static.wixstatic.com/media/df6fbe_de94a670542948168fb44bcfa50759e2~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_de94a670542948168fb44bcfa50759e2~mv2.png" alt="Decorated Sugar Cookies" class="w-full h-full object-cover hover:scale-105 transition">
-          </div>
-          <div class="aspect-square overflow-hidden bg-stone-100">
-            <img src="https://static.wixstatic.com/media/df6fbe_142f6de634234ee3a6a5b4d12d93c473~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_142f6de634234ee3a6a5b4d12d93c473~mv2.png" alt="Artisan Cupcake Box" class="w-full h-full object-cover hover:scale-105 transition">
-          </div>
-          <div class="aspect-square overflow-hidden bg-stone-100">
-            <img src="https://static.wixstatic.com/media/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png" alt="Brioche Cinnamon Rolls Fresh Bakes" class="w-full h-full object-cover hover:scale-105 transition">
-          </div>
-          <div class="aspect-square overflow-hidden bg-stone-100">
-            <img src="https://static.wixstatic.com/media/df6fbe_ee8ac4b9148243548d8bf43617db7000~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_ee8ac4b9148243548d8bf43617db7000~mv2.png" alt="Wedding Croquembouche Tower Ontario" class="w-full h-full object-cover hover:scale-105 transition">
-          </div>
-          <div class="aspect-square overflow-hidden bg-stone-100">
-            <img src="https://static.wixstatic.com/media/df6fbe_5222eb13c25545b089fe0eb89b60442d~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_5222eb13c25545b089fe0eb89b60442d~mv2.png" alt="Wedding Dessert Table Display" class="w-full h-full object-cover hover:scale-105 transition">
-          </div>
-        </div>
-      </section>
-
-      <!-- Snag Your Free Gift (Oreo Brookie Lead Magnet) -->
-      <section class="bg-sage-dark text-white py-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          
-          <div class="md:col-span-4 aspect-[3/4] bg-stone-800 overflow-hidden shadow-lg">
-            <img 
-              src="https://static.wixstatic.com/media/df6fbe_cca6b76c1307451b97c4bc2efe37d636~mv2.jpg/v1/fill/w_490,h_650,al_c,q_80,enc_avif,quality_auto/df6fbe_cca6b76c1307451b97c4bc2efe37d636~mv2.jpg" 
-              alt="Fabulous Oreo Brookie Recipe Secret Baking Vault" 
-              class="w-full h-full object-cover"
-            />
-          </div>
-
-          <div class="md:col-span-8 space-y-4">
-            <div class="inline-block bg-white/20 text-[#E6D8D7] text-[10px] uppercase font-bold tracking-widest px-2.5 py-1">
-              VIP BAKER'S LIST
-            </div>
-            <h3 class="font-serif text-3xl sm:text-4xl font-normal leading-tight">
-              Love baking? Sign up for emails and my fabulous Oreo Brookie Recipe will be sent to you!
-            </h3>
-            <p class="text-xs text-stone-200 leading-relaxed">
-              Plus, receive VIP notifications 7 days before our monthly Baker's Boxes open and Town Hall cookie decorating workshops go live.
-            </p>
-
-            <form onsubmit="event.preventDefault(); submitInlineLead();" class="pt-2 flex flex-col sm:flex-row gap-2">
-              <input 
-                type="email" 
-                id="home-lead-email" 
-                required 
-                placeholder="Enter your email address" 
-                class="bg-white text-black text-xs px-4 py-3 border border-white focus:outline-none flex-1"
-              />
-              <button type="submit" class="bg-[#E6D8D7] hover:bg-white text-[#1A1A1A] text-xs uppercase tracking-widest font-semibold px-6 py-3 transition">
-                Send Recipe
-              </button>
-            </form>
-            <p class="text-[10px] text-stone-300">Step-by-step PDF recipe dispatched immediately to your inbox.</p>
-          </div>
-
-        </div>
-      </section>
-
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 2: WEDDINGS (DEDICATED MICROSITE SHOWCASE) -->
-    <!-- ========================================== -->
-    <div id="view-weddings" class="tab-view hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
-        
-        <!-- Wedding Hero (from weddings_showcase_copy.md) -->
-        <div class="text-center max-w-4xl mx-auto space-y-4">
-          <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-            Now Booking 2026 & 2027 Celebrations • Dedicated Showcase
-          </div>
-          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-[#1A1A1A] tracking-tight leading-none">
-            Lavish Cakes & Sweets
-          </h1>
-          <p class="font-serif italic text-2xl sm:text-3xl text-sage pt-1">
-            The CakeHouse — Where Dessert Becomes Art
-          </p>
-          <p class="text-xs sm:text-sm text-[#505050] max-w-2xl mx-auto leading-relaxed pt-2">
-            Welcome to our dedicated weddings showcase. Specializing in bespoke wedding cakes, hands-on town hall decorating classes, exclusive monthly shippable Baker's Boxes, and bi-weekly local fresh bakes.
-          </p>
-          <div class="flex flex-wrap justify-center gap-3 pt-3">
-            <a href="#wedding-inquiry-form" onclick="document.getElementById('wedding-inquiry-form').scrollIntoView({behavior: 'smooth'})" class="bg-sage hover:bg-sage-dark text-white text-xs uppercase tracking-widest px-6 py-3.5 transition font-semibold">
-              Check Date & Inquire →
-            </a>
-            <a href="#wedding-tasting-box" onclick="document.getElementById('wedding-tasting-box').scrollIntoView({behavior: 'smooth'})" class="bg-white hover:bg-stone-50 border border-black text-black text-xs uppercase tracking-widest px-6 py-3.5 transition font-semibold">
-              Sample Tasting Box ($45)
-            </a>
-          </div>
-        </div>
-
-        <!-- Wedding Hero Feature: Grand Wedding Reception & 3-Tier Cake -->
-        <div class="max-w-6xl mx-auto overflow-hidden shadow-md border border-[#E0E0E0] group">
-          <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-stone-100">
-            <img 
-              src="./assets/images/bespoke-wedding-cake.jpg" 
-              alt="Bespoke 3-Tier Artisanal Wedding Cake by The CakeHouse at Romantic Ontario Reception" 
-              class="w-full h-full object-cover object-center group-hover:scale-102 transition duration-700"
-            />
-          </div>
-          <div class="bg-sage-dark text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <span class="text-[9px] uppercase tracking-widest font-bold text-[#E6D8D7] block">Bespoke Wedding Confections</span>
-              <h3 class="font-serif text-2xl sm:text-3xl text-white font-normal">Handcrafted Showpiece Cakes for Ontario Celebrations</h3>
-              <p class="text-xs text-stone-300">Custom tiered cakes, French croquembouche towers & artisanal sweet tables delivered across Peterborough, Kawarthas & Prince Edward County.</p>
-            </div>
-            <a href="#wedding-inquiry-form" onclick="document.getElementById('wedding-inquiry-form').scrollIntoView({behavior: 'smooth'})" class="bg-[#E6D8D7] hover:bg-white text-black text-xs uppercase tracking-widest px-6 py-3.5 transition font-semibold whitespace-nowrap shadow-sm">
-              Check Date Availability →
-            </a>
-          </div>
-        </div>
-
-        <!-- 3 Wedding Core Offerings -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="bg-[#F7F7F7] p-6 border border-[#ECECEC] space-y-3">
-            <span class="text-sage font-bold text-xs uppercase tracking-widest block">01 • Showpiece Tiers</span>
-            <h3 class="font-serif text-2xl text-black font-normal">Custom Tiered Cakes</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Tailored multi-tier centrepieces finished with velvety Swiss meringue buttercream, textured palette strokes, and lush floral arrangements styled to match your venue aesthetic.
-            </p>
-          </div>
-          <div class="bg-[#F7F7F7] p-6 border border-[#ECECEC] space-y-3">
-            <span class="text-sage font-bold text-xs uppercase tracking-widest block">02 • Signature Specialty</span>
-            <h3 class="font-serif text-2xl text-black font-normal">French Croquembouche</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              The CakeHouse hallmark. Towering conical choux pastry profiteroles filled with rich Madagascar vanilla bean diplomat cream and wrapped in theatrical spun caramel.
-            </p>
-          </div>
-          <div class="bg-[#F7F7F7] p-6 border border-[#ECECEC] space-y-3">
-            <span class="text-sage font-bold text-xs uppercase tracking-widest block">03 • Complete Experience</span>
-            <h3 class="font-serif text-2xl text-black font-normal">Dessert Bars & Favours</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Curated sweet tables featuring French macarons, gourmet mini tarts, ceremonial cutting cakes, and custom monogram guest cookie favours with personalized silk ribbons.
-            </p>
-          </div>
-        </div>
-
-        <!-- Sticky Quick Jump Bar for Wedding Sections -->
-        <div class="sticky top-24 z-30 bg-white/95 backdrop-blur-md py-3 px-4 border-y border-[#ECECEC] flex items-center justify-center gap-2 sm:gap-4 overflow-x-auto text-[11px] uppercase tracking-wider font-semibold">
-          <span class="text-stone-400 font-normal hidden md:inline">Jump To:</span>
-          <a href="#wedding-portfolio" onclick="document.getElementById('wedding-portfolio').scrollIntoView({behavior: 'smooth'})" class="px-3.5 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 transition whitespace-nowrap">
-            ✦ Featured Showpieces
-          </a>
-          <a href="#wedding-flavors" onclick="document.getElementById('wedding-flavors').scrollIntoView({behavior: 'smooth'})" class="px-3.5 py-1.5 rounded-full bg-sage-light hover:bg-[#D4E0D6] text-sage-dark font-bold transition whitespace-nowrap border border-sage/30">
-            🎂 Flavors & Fillings
-          </a>
-          <a href="#wedding-pricing-guide" onclick="document.getElementById('wedding-pricing-guide').scrollIntoView({behavior: 'smooth'})" class="px-3.5 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 transition whitespace-nowrap">
-            📋 Investment Guide
-          </a>
-          <a href="#wedding-tasting-box" onclick="document.getElementById('wedding-tasting-box').scrollIntoView({behavior: 'smooth'})" class="px-3.5 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 transition whitespace-nowrap">
-            🎁 Tasting Box ($45)
-          </a>
-          <a href="#wedding-inquiry-form" onclick="document.getElementById('wedding-inquiry-form').scrollIntoView({behavior: 'smooth'})" class="px-3.5 py-1.5 rounded-full bg-black text-white hover:bg-stone-800 transition whitespace-nowrap">
-            ✉️ Date Inquiry
-          </a>
-        </div>
-
-        <!-- 📸 Full-Width High-Resolution Masonry Portfolio Gallery -->
-        <div id="wedding-portfolio" class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#ECECEC] pb-4 gap-2">
-            <div>
-              <span class="text-xs uppercase tracking-widest-plus text-sage font-bold block">Portfolio Gallery</span>
-              <h2 class="font-serif text-3xl font-normal text-[#1A1A1A]">Handcrafted Wedding Masterpieces</h2>
-            </div>
-            <p class="text-xs text-stone-500">Tiered cakes, croquembouche towers & artisanal dessert tables across Peterborough & Kawarthas</p>
-          </div>
-
-          <!-- Masonry Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- Item 1: Tiered Floral Showpiece -->
-            <div class="group relative overflow-hidden bg-stone-100 shadow-sm border border-[#ECECEC]">
-              <div class="aspect-[3/4] overflow-hidden">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_2d0b99aa37f740298cac4b16369e889b~mv2.jpg/v1/crop/x_0,y_797,w_2160,h_2246/fill/w_600,h_624,al_c,q_85,enc_avif,quality_auto/Temply%2020_JPG.jpg" 
-                  alt="3-Tier Floral Wedding Cake with Textured Swiss Meringue" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="p-4 bg-white space-y-1">
-                <span class="text-[9px] uppercase tracking-widest font-bold text-sage">Tiered Cakes</span>
-                <h3 class="font-serif text-lg font-normal text-black">Modern Textured Floral 3-Tier</h3>
-                <p class="text-[11px] text-stone-500">Swiss meringue buttercream with delicate wafer paper textures and fresh seasonal blooms.</p>
-              </div>
-            </div>
-
-            <!-- Item 2: Signature French Croquembouche -->
-            <div class="group relative overflow-hidden bg-stone-100 shadow-sm border border-[#ECECEC]">
-              <div class="aspect-[3/4] overflow-hidden">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_ee8ac4b9148243548d8bf43617db7000~mv2.png" 
-                  alt="Signature French Croquembouche Wedding Tower" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="p-4 bg-white space-y-1">
-                <span class="text-[9px] uppercase tracking-widest font-bold text-sage">Signature Specialty</span>
-                <h3 class="font-serif text-lg font-normal text-black">Classic French Croquembouche</h3>
-                <p class="text-[11px] text-stone-500">Choux profiteroles filled with Madagascar vanilla diplomat cream and cascading spun caramel.</p>
-              </div>
-            </div>
-
-            <!-- Item 3: Lavish Dessert Table Display -->
-            <div class="group relative overflow-hidden bg-stone-100 shadow-sm border border-[#ECECEC]">
-              <div class="aspect-[3/4] overflow-hidden">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_5222eb13c25545b089fe0eb89b60442d~mv2.png" 
-                  alt="Curated Wedding Dessert Table Display" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="p-4 bg-white space-y-1">
-                <span class="text-[9px] uppercase tracking-widest font-bold text-sage">Sweet Tables</span>
-                <h3 class="font-serif text-lg font-normal text-black">Artisanal Wedding Dessert Bar</h3>
-                <p class="text-[11px] text-stone-500">French macarons, gourmet mini tartlets, decorated sugar cookies, and custom guest favor boxes.</p>
-              </div>
-            </div>
-
-            <!-- Item 4: Pure White Elegance Cutting Cake -->
-            <div class="group relative overflow-hidden bg-stone-100 shadow-sm border border-[#ECECEC]">
-              <div class="aspect-[3/4] overflow-hidden">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg/v1/fill/w_1200,h_550,al_c,q_85,enc_avif,quality_auto/df6fbe_3ee190a036a6487886acc659d9c659b6~mv2.jpeg" 
-                  alt="Single Tier Cutting Cake with Wafer Florals" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="p-4 bg-white space-y-1">
-                <span class="text-[9px] uppercase tracking-widest font-bold text-sage">Cutting Cakes</span>
-                <h3 class="font-serif text-lg font-normal text-black">Minimalist Single-Tier Showpiece</h3>
-                <p class="text-[11px] text-stone-500">Clean palette textured fondant and edible metallic gold leaf accents for intimate receptions.</p>
-              </div>
-            </div>
-
-            <!-- Item 5: Custom Decorated Wedding Sugar Cookies -->
-            <div class="group relative overflow-hidden bg-stone-100 shadow-sm border border-[#ECECEC]">
-              <div class="aspect-[3/4] overflow-hidden">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_de94a670542948168fb44bcfa50759e2~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_de94a670542948168fb44bcfa50759e2~mv2.png" 
-                  alt="Custom Royal Icing Monogram Wedding Cookies" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="p-4 bg-white space-y-1">
-                <span class="text-[9px] uppercase tracking-widest font-bold text-sage">Guest Favours</span>
-                <h3 class="font-serif text-lg font-normal text-black">Bespoke Monogram Cookies</h3>
-                <p class="text-[11px] text-stone-500">Individual heat-sealed cookies with custom couple initials, wedding date, and silk ribbons.</p>
-              </div>
-            </div>
-
-            <!-- Item 6: Gold-Dressed Celebration Cake -->
-            <div class="group relative overflow-hidden bg-stone-100 shadow-sm border border-[#ECECEC]">
-              <div class="aspect-[3/4] overflow-hidden">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_56b89c2482a24568bf77da347c828258~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_56b89c2482a24568bf77da347c828258~mv2.png" 
-                  alt="Celebration Cake with Gold Drip and Sugar Accents" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="p-4 bg-white space-y-1">
-                <span class="text-[9px] uppercase tracking-widest font-bold text-sage">Reception Treats</span>
-                <h3 class="font-serif text-lg font-normal text-black">Artisan Celebration Tier</h3>
-                <p class="text-[11px] text-stone-500">Rich Belgian chocolate sponge layered with salted caramel crunch and roasted vanilla.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- 💍 Investment & Pricing Guide (from weddings_showcase_copy.md) -->
-        <div class="bg-[#F7F7F7] p-8 sm:p-12 border border-[#ECECEC] space-y-8">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <span class="text-xs uppercase tracking-widest-plus text-sage font-bold block">Planning Your Celebration</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#1A1A1A]">Investment & Pricing Guide</h2>
-            <p class="text-xs text-stone-500 leading-relaxed">
-              Every wedding is unique, but here are our standard baseline investments to help you plan your celebration.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-            
-            <!-- Cutting Cakes -->
-            <div class="bg-white p-6 border border-[#ECECEC] space-y-3 shadow-sm hover:border-sage transition">
-              <span class="text-stone-400 uppercase font-semibold text-[10px] tracking-wider block">Intimate Celebrations</span>
-              <h3 class="font-serif text-2xl font-normal text-black">Cutting Cakes</h3>
-              <div class="font-serif text-2xl font-bold text-sage">From $150</div>
-              <p class="text-stone-600 leading-relaxed">
-                Single-tier bespoke cakes for intimate celebrations or ceremonial cutting alongside sheet cakes.
-              </p>
-            </div>
-
-            <!-- 2 & 3 Tier Cakes -->
-            <div class="bg-white p-6 border border-[#ECECEC] space-y-3 shadow-sm hover:border-sage transition">
-              <span class="text-stone-400 uppercase font-semibold text-[10px] tracking-wider block">Grand Receptions</span>
-              <h3 class="font-serif text-2xl font-normal text-black">2 & 3 Tier Cakes</h3>
-              <div class="font-serif text-2xl font-bold text-sage">From $450</div>
-              <p class="text-stone-600 leading-relaxed">
-                Full-sized showstopping tiers with custom decorative finishes and floral styling.
-              </p>
-            </div>
-
-            <!-- French Croquembouche -->
-            <div class="bg-white p-6 border border-[#ECECEC] space-y-3 shadow-sm hover:border-sage transition">
-              <span class="text-stone-400 uppercase font-semibold text-[10px] tracking-wider block">Signature Showpiece</span>
-              <h3 class="font-serif text-2xl font-normal text-black">French Croquembouche</h3>
-              <div class="font-serif text-2xl font-bold text-sage">From $275</div>
-              <p class="text-stone-600 leading-relaxed">
-                Our signature specialty. Towering choux pastry profiteroles filled with vanilla bean pastry cream and spun caramel.
-              </p>
-            </div>
-
-            <!-- Dessert Tables -->
-            <div class="bg-white p-6 border border-[#ECECEC] space-y-3 shadow-sm hover:border-sage transition">
-              <span class="text-stone-400 uppercase font-semibold text-[10px] tracking-wider block">Interactive Sweet Bars</span>
-              <h3 class="font-serif text-2xl font-normal text-black">Dessert Tables</h3>
-              <div class="font-serif text-2xl font-bold text-sage">$4.50+ / Guest</div>
-              <p class="text-stone-600 leading-relaxed">
-                Curated dessert bars featuring French macarons, gourmet cookies, tarts, and decorated sugar cookies.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- 💌 Wedding Date Inquiry Form (Primary Call to Action) -->
-        <div id="wedding-inquiry-form" class="bg-[#F7F7F7] p-8 sm:p-12 border border-[#ECECEC] space-y-8">
-          
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <span class="text-xs uppercase tracking-widest-plus text-sage font-bold block">Check Calendar Availability</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#1A1A1A]">Wedding Date Inquiry</h2>
-            <p class="text-xs text-stone-500 leading-relaxed">
-              Please fill out the details below to check availability for your 2026/2027 wedding date. We look forward to bringing your dream cake and dessert display to life!
-            </p>
-          </div>
-
-          <form onsubmit="event.preventDefault(); submitWeddingInquiry();" class="max-w-3xl mx-auto space-y-4 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Couple's Names *</label>
-                <input type="text" id="wedding-names" required placeholder="e.g. Jessica & Michael" class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-              </div>
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Email Address *</label>
-                <input type="email" id="wedding-email" required placeholder="jessica@example.com" class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Wedding Date *</label>
-                <input type="date" id="wedding-date" required class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-              </div>
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Estimated Servings / Guest Count *</label>
-                <input type="number" id="wedding-servings" min="15" max="350" placeholder="e.g. 95" required class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-              </div>
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Phone Number</label>
-                <input type="tel" id="wedding-phone" placeholder="705-555-0199" class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Venue Name & City *</label>
-                <input type="text" id="wedding-venue" required placeholder="e.g. The Meadows, Peterborough / PEC" class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-              </div>
-              <div>
-                <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Dessert Timing / Service Style *</label>
-                <select id="wedding-timing" class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage">
-                  <option value="dinner">Plated Immediately with Dinner</option>
-                  <option value="late-night">Late-Night Sweet Table (9:00 PM+)</option>
-                  <option value="cutting-only">Ceremonial Cutting Cake Only</option>
-                  <option value="cocktail">Cocktail Hour Dessert Display</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Inspiration Photo Attachment Field (from weddings_showcase_copy.md) -->
-            <div>
-              <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">
-                Inspiration Photos / Moodboard (Optional)
-              </label>
-              <div class="border-2 border-dashed border-[#D1D1D1] bg-white p-5 text-center cursor-pointer hover:border-sage transition" onclick="document.getElementById('wedding-file-input').click()">
-                <input type="file" id="wedding-file-input" class="hidden" multiple accept="image/*,.pdf" onchange="handleWeddingFileUpload(this)">
-                <span class="text-2xl block mb-1">📷</span>
-                <span class="text-xs font-semibold text-stone-700 block" id="wedding-file-label">
-                  Click to attach cake inspiration photos, invitations, color palettes, or sketches
-                </span>
-                <span class="text-[10px] text-stone-400 block mt-0.5">JPG, PNG, PDF up to 15MB</span>
-              </div>
-            </div>
-
-            <div>
-              <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Dessert Theme, Flavours & Vision</label>
-              <textarea id="wedding-notes" rows="4" placeholder="Tell us about your tiered cake style, floral preferences, Croquembouche, or dessert table vision..." class="w-full p-3 bg-white border border-[#D1D1D1] focus:outline-none focus:border-sage"></textarea>
-            </div>
-
-            <button type="submit" class="w-full bg-[#1A1A1A] hover:bg-black text-white py-4 text-xs uppercase tracking-widest-plus font-semibold transition shadow-sm">
-              Check Availability & Submit Wedding Inquiry
-            </button>
-            <p class="text-[10px] text-center text-stone-400">All orders are confirmed in writing. We respond to inquiries within 48 hours.</p>
-          </form>
-
-        </div>
-
-        <!-- 🍰 Step 1: Reserve Your Tasting Box (Sample Flavours At Home) -->
-        <div id="wedding-tasting-box" class="bg-white border-2 border-sage p-8 sm:p-12 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          
-          <div class="md:col-span-5 space-y-3">
-            <div class="aspect-[4/3] bg-stone-100 overflow-hidden shadow-sm">
-              <img 
-                src="https://static.wixstatic.com/media/df6fbe_ee8ac4b9148243548d8bf43617db7000~mv2.png" 
-                alt="Quarterly Wedding Cake Tasting Box" 
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="text-[11px] text-stone-500 flex justify-between px-1">
-              <span>Freshly baked in limited batches</span>
-              <span class="font-bold text-sage">6 Signature Flavours</span>
-            </div>
-          </div>
-
-          <div class="md:col-span-7 space-y-5">
-            <div class="space-y-2">
-              <span class="text-xs uppercase tracking-widest-plus text-sage font-bold block">
-                Planning Step 1 • Sample At Home Before Booking
-              </span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#1A1A1A]">
-                Reserve Your Tasting Box
-              </h2>
-              <div class="font-serif text-2xl font-bold text-black">
-                Quarterly Tasting Box — $45.00 CAD
-              </div>
-              <p class="text-xs text-stone-600 leading-relaxed pt-1">
-                Not sure which flavour pairings to select for your wedding cake? Our tasting box contains <strong>6 miniature signature cake pairings</strong> with Swiss Meringue Buttercreams and fillings so you can sample our most-requested flavour profiles together at home.
-              </p>
-            </div>
-
-            <div class="p-4 bg-sage-light/60 border border-sage/30 text-xs space-y-2 text-stone-700">
-              <div class="flex items-start gap-2">
-                <span class="font-bold text-sage">🗓️ Next Release Batch:</span>
-                <span>January 2027 (Limited to batches of 8–9 boxes to prevent product waste)</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="font-bold text-sage">🏡 Pick Up:</span>
-                <span>Scheduled studio pickups in Norwood, ON (free).</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="font-bold text-sage">📦 Shipping:</span>
-                <span>Safely shipped across Canada straight to your door with tracked courier packaging.</span>
-              </div>
-            </div>
-
-            <div class="space-y-3 pt-2">
-              <div class="flex flex-col sm:flex-row gap-3">
-                <button onclick="addToCart('Quarterly Wedding Cake Tasting Box (6 Flavours)', 45.00, 'Wedding Tasting', 'Norwood Pickup or Canada Shipping')" class="bg-sage hover:bg-sage-dark text-white px-8 py-4 text-xs uppercase tracking-widest font-semibold transition flex-1 text-center shadow-sm">
-                  RESERVE JANUARY TASTING BOX ($45)
-                </button>
-              </div>
-              <p class="text-[10px] text-stone-400">Order confirmed immediately • Select Norwood pickup or Canada shipping at checkout</p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- 🍸 Elevate Your Event (Wayward Gent Sister Company Feature from weddings_showcase_copy.md) -->
-        <div class="bg-sage-dark text-white p-8 sm:p-12 shadow-md grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          
-          <div class="md:col-span-8 space-y-4">
-            <div class="inline-block bg-white/20 text-[#E6D8D7] text-[10px] uppercase font-bold tracking-widest px-3 py-1">
-              🍸 Sister Company Spotlight
-            </div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-white leading-tight">
-              Elevate Your Event with Wayward Gent Cocktails
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
-              <strong>Did you know?</strong> Alongside our decadent cakes and desserts, we proudly feature our sister company, <strong>Wayward Gent Cocktails</strong>—a line of artisanal cocktail infusions, garnishes, and rimmers designed to turn any drink into a showstopper.
-            </p>
-            <div class="flex flex-wrap gap-4 text-xs text-stone-300 pt-1">
-              <span>✨ Custom Wedding Bar Favours</span>
-              <span>•</span>
-              <span>🍹 Signature Bride & Groom Infusion Jars</span>
-              <span>•</span>
-              <span>🌿 Artisanal Glass Rimmers & Citrus Garnishes</span>
-            </div>
-          </div>
-
-          <div class="md:col-span-4 flex flex-col justify-center items-start md:items-end space-y-3">
-            <button onclick="openWaywardModal()" class="w-full sm:w-auto bg-[#E6D8D7] hover:bg-white text-black py-4 px-8 text-xs uppercase tracking-widest font-semibold transition text-center shadow-sm">
-              EXPLORE WAYWARD GENT
-            </button>
-            <span class="text-[10px] text-stone-300">Custom wedding favour packages available</span>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 3: THE MONTHLY BAKER'S BOX -->
-    <!-- (Streamlined based on feedback: 50 Soft Launch Spots, New York Style Cookies + Brownies) -->
-    <!-- ========================================== -->
-    <!-- ALIAS STUB: BAKING BOXES (Redirects to Pantry) -->
-    <!-- ========================================== -->
-    <div id="view-baking-boxes" class="hidden"></div>
-
-    <!-- ========================================== -->
-    <div id="view-classes" class="tab-view hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
-        
-        <div class="text-center max-w-2xl mx-auto space-y-3">
-          <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-            Norwood Town Hall Workshops
-          </div>
-          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-[#1A1A1A]">Cookie & Cake Decorating Classes</h1>
-          <p class="text-xs text-[#505050] leading-relaxed">
-            Held at the historic <strong>Norwood Town Hall</strong> (2357 County Rd 45, Norwood, ON). Enjoy step-by-step guidance, our signature hot chocolate bar, and a delicious CakeHouse sweets spread!
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-          
-          <!-- Class 1 Store Component -->
-          <div class="border border-[#ECECEC] bg-white p-8 space-y-6 flex flex-col justify-between shadow-sm">
-            <div class="space-y-4">
-              <div class="aspect-[16/9] overflow-hidden bg-stone-100">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_93da1ec138cb495d8411dd56ac85a358~mv2.png" 
-                  alt="November 7th Cookie Decorating Class Norwood Town Hall" 
-                  class="w-full h-full object-cover"
-                />
-              </div>
-
-              <div class="flex justify-between items-baseline pt-2">
-                <span class="text-[10px] uppercase tracking-widest font-bold bg-[#F5EFEB] px-2 py-0.5">Morning Session</span>
-                <span class="font-serif text-2xl font-normal text-black">$60.00 CAD</span>
-              </div>
-              <h3 class="font-serif text-2xl font-normal text-black">Holiday Cookie Decorating Class</h3>
-              
-              <div class="text-xs text-[#505050] space-y-1.5 bg-[#F7F7F7] p-3 border border-[#ECECEC]">
-                <p>📍 <strong>Venue:</strong> Norwood Town Hall (2357 County Rd 45)</p>
-                <p>🗓️ <strong>Date:</strong> Friday, Nov 7th • 10:00 AM – 12:00 PM</p>
-                <p>☕ <strong>Perks:</strong> Hot chocolate bar & CakeHouse pastry spread</p>
-                <p>🍪 <strong>Take Home:</strong> 6 custom decorated showpiece cookies in bakery box</p>
-              </div>
-
-              <!-- Store Component: Attendee Registration Fields -->
-              <div class="space-y-3 pt-2 text-xs">
-                <div>
-                  <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Attendee Name(s):</label>
-                  <input type="text" id="class1_attendee" placeholder="e.g. Emily & Sarah" class="w-full p-2 border border-[#CCCCCC] focus:outline-none text-xs">
-                </div>
-                <div>
-                  <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Number of Seats ($60 each):</label>
-                  <select id="class1_seats" class="w-full p-2 border border-[#CCCCCC] bg-white text-xs focus:outline-none">
-                    <option value="1">1 Ticket ($60.00)</option>
-                    <option value="2">2 Tickets ($120.00)</option>
-                    <option value="3">3 Tickets ($180.00)</option>
-                  </select>
-                </div>
-                <label class="flex items-center space-x-2 pt-1 cursor-pointer">
-                  <input type="checkbox" id="class1_addon_kit" class="w-4 h-4 text-black">
-                  <span class="text-[11px] text-stone-600">Add Take-Home Royal Icing Pro Decorating Kit (+$24.00)</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="space-y-3 pt-4 border-t border-[#ECECEC]">
-              <!-- Automated Urgency Trigger (< 5 seats triggers warning, replaces exact seat count) -->
-              <div class="flex justify-between text-xs font-semibold items-center">
-                <span class="text-stone-500">Registration Status:</span>
-                <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                  <span>🔥</span> ONLY 5 SEATS LEFT
-                </span>
-              </div>
-              <button onclick="bookClassSeatInteractive(1, 'Holiday Cookie Class (Morning)', 60.00, 'Friday, Nov 7 • 10:00 AM')" class="w-full bg-[#1A1A1A] hover:bg-black text-white py-3.5 text-xs uppercase tracking-widest font-semibold transition">
-                Register & Book Seat ($60)
-              </button>
-            </div>
-          </div>
-
-          <!-- Class 2 Store Component -->
-          <div class="border border-[#ECECEC] bg-white p-8 space-y-6 flex flex-col justify-between shadow-sm">
-            <div class="space-y-4">
-              <div class="aspect-[16/9] overflow-hidden bg-stone-100">
-                <img 
-                  src="https://static.wixstatic.com/media/df6fbe_97894500a26f4bca93e7613a19f2ff62~mv2.png" 
-                  alt="November 11th Cookie Decorating Class Norwood Town Hall" 
-                  class="w-full h-full object-cover"
-                />
-              </div>
-
-              <div class="flex justify-between items-baseline pt-2">
-                <span class="text-[10px] uppercase tracking-widest font-bold bg-[#F5EFEB] px-2 py-0.5">Evening Session</span>
-                <span class="font-serif text-2xl font-normal text-black">$60.00 CAD</span>
-              </div>
-              <h3 class="font-serif text-2xl font-normal text-black">Holiday Cookie Decorating Class</h3>
-              
-              <div class="text-xs text-[#505050] space-y-1.5 bg-[#F7F7F7] p-3 border border-[#ECECEC]">
-                <p>📍 <strong>Venue:</strong> Norwood Town Hall (2357 County Rd 45)</p>
-                <p>🗓️ <strong>Date:</strong> Tuesday, Nov 11th • 6:30 PM – 8:30 PM</p>
-                <p>☕ <strong>Perks:</strong> Hot chocolate bar & CakeHouse pastry spread</p>
-                <p>🍪 <strong>Take Home:</strong> 6 custom decorated showpiece cookies in bakery box</p>
-              </div>
-
-              <div class="space-y-3 pt-2 text-xs">
-                <div>
-                  <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Attendee Name(s):</label>
-                  <input type="text" id="class2_attendee" placeholder="e.g. Jessica Baker" class="w-full p-2 border border-[#CCCCCC] focus:outline-none text-xs">
-                </div>
-                <div>
-                  <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Number of Seats ($60 each):</label>
-                  <select id="class2_seats" class="w-full p-2 border border-[#CCCCCC] bg-white text-xs focus:outline-none">
-                    <option value="1">1 Ticket ($60.00)</option>
-                    <option value="2">2 Tickets ($120.00)</option>
-                    <option value="3">3 Tickets ($180.00)</option>
-                  </select>
-                </div>
-                <label class="flex items-center space-x-2 pt-1 cursor-pointer">
-                  <input type="checkbox" id="class2_addon_kit" class="w-4 h-4 text-black">
-                  <span class="text-[11px] text-stone-600">Add Take-Home Royal Icing Pro Decorating Kit (+$24.00)</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="space-y-3 pt-4 border-t border-[#ECECEC]">
-              <!-- Automated Urgency Trigger (< 5 seats triggers warning) -->
-              <div class="flex justify-between text-xs font-semibold items-center">
-                <span class="text-stone-500">Registration Status:</span>
-                <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                  <span>🔥</span> ONLY 3 SEATS LEFT
-                </span>
-              </div>
-              <button onclick="bookClassSeatInteractive(2, 'Holiday Cookie Class (Evening)', 60.00, 'Tuesday, Nov 11 • 6:30 PM')" class="w-full bg-[#1A1A1A] hover:bg-black text-white py-3.5 text-xs uppercase tracking-widest font-semibold transition">
-                Register & Book Seat ($60)
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 5: EVERYDAY DROPS (BI-WEEKLY LOCAL PICKUP PRE-ORDERS) -->
-    <!-- (Updated based on Tammy's feedback: Bi-weekly alternating Cinnamon Buns & Cookies, LOCAL PICKUP ONLY, No shipping) -->
-    <!-- ========================================== -->
-    <!-- TAB: CAKE HOUSE PANTRY (THE STOREFRONT) -->
-    <!-- (Realigned to Nov 9 Strategic Architecture: Fast-paced storefront for subscriptions, weekly drops & pantry goods) -->
-    <!-- ========================================== -->
-    <div id="view-pantry" class="tab-view hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-        
-        <!-- Storefront Header & Bridge Notice -->
-        <div class="text-center max-w-3xl mx-auto space-y-4">
-          <div class="inline-block bg-black text-white text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-            Online Storefront • Ships Canada-Wide & Local Norwood Pickup
-          </div>
-          <h1 class="font-serif text-4xl sm:text-6xl font-normal text-black tracking-tight leading-none">
-            The CakeHouse Pantry
-          </h1>
-          <p class="font-serif italic text-xl sm:text-2xl text-stone-600">
-            Artisanal Subscriptions, Bi-Weekly Bakes & Pantry Provisions
-          </p>
-          <p class="text-xs sm:text-sm text-[#505050] max-w-2xl mx-auto leading-relaxed">
-            Our fast-paced e-commerce shop: reserve Canada-wide shippable Baker's Box subscriptions, order fresh bi-weekly drop favorites for studio pickup, and shop handcrafted cocktail provisions.
-          </p>
-
-          <!-- Bridge Banner Back to Weddings & School -->
-          <div class="bg-stone-50 border border-stone-200 p-3.5 flex flex-wrap items-center justify-between gap-3 text-left">
-            <div class="flex items-center gap-2">
-              <span class="text-base">💍</span>
-              <p class="text-xs text-stone-700">
-                Planning a wedding or looking for Town Hall decorating workshops?
-              </p>
-            </div>
-            <div class="flex gap-3">
-              <button onclick="switchTab('weddings')" class="text-xs font-semibold uppercase tracking-wider text-sage hover:underline">
-                Cake House Weddings ↗
-              </button>
-              <span class="text-stone-300">|</span>
-              <button onclick="switchTab('classes')" class="text-xs font-semibold uppercase tracking-wider text-black hover:underline">
-                Cake House School ↗
-              </button>
-            </div>
-          </div>
-
-          <!-- Pantry Category Filter Pills -->
-          <div class="flex flex-wrap justify-center gap-2 pt-4" id="pantry-filter-buttons">
-            <button onclick="filterPantryItems('all', this)" class="pantry-btn px-4 py-2 text-xs uppercase tracking-wider font-bold bg-black text-white transition">
-              All Offerings
-            </button>
-            <button onclick="filterPantryItems('subscription', this)" class="pantry-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold bg-white text-black border border-stone-300 hover:border-black transition">
-              📦 The Baker's Box (Subscriptions)
-            </button>
-            <button onclick="filterPantryItems('drops', this)" class="pantry-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold bg-white text-black border border-stone-300 hover:border-black transition">
-              🥐 Bi-Weekly Drops (Norwood Pickup)
-            </button>
-            <button onclick="filterPantryItems('bar-kits', this)" class="pantry-btn px-4 py-2 text-xs uppercase tracking-wider font-semibold bg-white text-black border border-stone-300 hover:border-black transition">
-              🍸 Cocktail Provisions (Wayward Gent)
-            </button>
-          </div>
-        </div>
-
-        <!-- PRODUCT 1: The Monthly Baker's Box (Streamlined to 1 Single Simple Subscription) -->
-        <div class="pantry-item bg-[#FBF9F7] border border-[#E6D8D7] p-6 sm:p-10 shadow-sm" data-category="subscription">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            <div class="lg:col-span-5 space-y-3">
-              <div class="aspect-square bg-white border border-[#E0E0E0] overflow-hidden">
-                <img 
-                  src="./assets/images/bakers-box.jpg" 
-                  alt="The Monthly Baker's Box with 6 Cookies and 6 Brownies" 
-                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                />
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-[#505050]">
-                <span class="font-semibold uppercase tracking-wider text-black">🇨🇦 Ships Across Canada</span>
-                <span class="bg-black text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest">Capped at 50 Spots</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 space-y-6">
-              <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="bg-sage text-white text-[9px] font-bold px-2.5 py-0.5 uppercase tracking-widest">Flagship Subscription</span>
-                  <span class="bg-stone-200 text-stone-800 text-[9px] font-bold px-2 py-0.5 uppercase">Zero Waste Batching</span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#1A1A1A]">
-                  The Monthly Baker's Box
-                </h2>
-                <p class="text-xs sm:text-sm text-[#505050] leading-relaxed">
-                  Engineered specifically for transit across Canada. Each monthly box delivers <strong>6 giant New York-style stuffed cookies</strong> and <strong>6 gourmet fudge brownies</strong> (12 decadent treats total) baked fresh in Norwood.
-                </p>
-              </div>
-
-              <!-- Streamlined Single Subscription Plan (Nov 9 Session Alignment) -->
-              <div class="space-y-3">
-                <label class="block text-xs uppercase tracking-wider font-bold text-black">
-                  Select Subscription or Single Gift Box:
-                </label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  
-                  <!-- Option A: Standard Monthly (Recommended, Simple) -->
-                  <div onclick="updateBakersBoxPricing(48.00, 'Monthly Subscription', this)" id="plan-monthly" class="bakers-plan-card border-2 border-black bg-white p-4 cursor-pointer transition relative">
-                    <div class="absolute -top-2.5 right-3 bg-sage text-white text-[8px] uppercase tracking-widest font-bold px-2 py-0.5">
-                      Recommended
-                    </div>
-                    <div class="flex justify-between items-baseline">
-                      <span class="text-xs uppercase tracking-wider font-bold text-black">Monthly Subscription</span>
-                      <span class="text-sm font-bold text-black">$48.00 <span class="text-[10px] text-stone-500 font-normal">/ mo</span></span>
-                    </div>
-                    <p class="text-[11px] text-stone-600 mt-1 leading-normal">
-                      Billed monthly. Auto-renews. Skip a month or cancel anytime via self-serve customer portal.
-                    </p>
-                  </div>
-
-                  <!-- Option B: One-Time Gift Box -->
-                  <div onclick="updateBakersBoxPricing(52.00, 'One-Time Gift Box', this)" id="plan-onetime" class="bakers-plan-card border border-stone-300 bg-white p-4 cursor-pointer hover:border-black transition">
-                    <div class="flex justify-between items-baseline">
-                      <span class="text-xs uppercase tracking-wider font-bold text-black">One-Time Gift Box</span>
-                      <span class="text-sm font-bold text-black">$52.00</span>
-                    </div>
-                    <p class="text-[11px] text-stone-600 mt-1 leading-normal">
-                      Single box order. No recurring subscription. Perfect for holiday gifting.
-                    </p>
-                  </div>
-
-                </div>
-              </div>
-
-              <!-- Dietary Formulation Selector -->
-              <div class="space-y-2">
-                <label for="baker_diet" class="block text-xs uppercase tracking-wider font-bold text-black">
-                  Dietary Selection:
-                </label>
-                <select id="baker_diet" onchange="handleDietaryChange(this)" class="w-full text-xs p-3 border border-stone-300 bg-white font-medium focus:outline-none focus:border-black">
-                  <option value="Classic Recipe">Classic Signature Recipe (Real Butter & Fine Chocolate)</option>
-                  <option value="Gluten-Free">Non-Celiac Gluten-Free Formulation (+ $6.00 CAD)</option>
-                  <option value="Vegan-Friendly">Vegan-Friendly Plant-Based Batch (Dairy & Egg-Free)</option>
-                </select>
-                <p id="dietary-warning" class="text-[11px] text-amber-800 bg-amber-50 p-2 border border-amber-200 hidden leading-relaxed">
-                  ⚠️ <strong>Allergen Notice:</strong> Baked in a home studio kitchen that handles wheat flour, dairy, and eggs. Not certified celiac-safe.
-                </p>
-              </div>
-
-              <!-- Wayward Gent Cocktail Upsell Pairing -->
-              <div class="bg-white border border-[#ECECEC] p-4 flex items-center justify-between gap-4">
-                <div class="flex items-center space-x-3">
-                  <input type="checkbox" id="cocktail-jar-addon" onchange="toggleBoxCocktailAddon(this)" class="w-4 h-4 text-black border-stone-300 rounded focus:ring-0">
-                  <label for="cocktail-jar-addon" class="text-xs text-stone-800 cursor-pointer">
-                    <strong class="font-semibold">Add Wayward Gent Cocktail Infusion Jar (+ $18.00 CAD)</strong><br>
-                    <span class="text-[11px] text-stone-500">Handcrafted cocktail infusion jar from our sister brand. Just add your favorite spirit!</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Price Display & Add To Cart -->
-              <div class="pt-4 border-t border-[#E6D8D7] flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                  <span class="text-[10px] uppercase tracking-widest text-[#8C8C8C] block">Total Box Price</span>
-                  <span id="baker_price_display" class="font-serif text-3xl font-bold text-[#1A1A1A]">
-                    $48.00 CAD
-                  </span>
-                </div>
-                <button onclick="addBakersBoxToCart()" class="w-full sm:w-auto bg-black hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-semibold px-8 py-4 transition flex items-center justify-center gap-2">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                  <span>Reserve Box in Cart →</span>
-                </button>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        <!-- PRODUCT 2: Bi-Weekly Everyday Drops (Local Pickup in Norwood) -->
-        <div class="pantry-item space-y-8 border-t border-[#ECECEC] pt-12" data-category="drops">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <div class="inline-block bg-[#E6D8D7] text-stone-900 text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-              Norwood Studio Pickup Only • Fresh Bakes
-            </div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-black">
-              Bi-Weekly Fresh Drops
-            </h2>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Warm, fresh brioche cinnamon buns and giant market cookies baked fresh in Norwood. Strictly scheduled studio pickup (no shipping for fresh bakes).
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <!-- Cinnamon Buns Classic -->
-            <div class="bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-black transition">
-              <div class="space-y-3">
-                <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
-                  <img src="https://static.wixstatic.com/media/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png" alt="Brioche Cinnamon Buns" class="w-full h-full object-cover">
-                </div>
-                <div class="flex justify-between items-start">
-                  <h3 class="font-serif text-xl font-normal text-black">Brioche Cinnamon Buns</h3>
-                  <span class="text-sm font-bold text-black">$24.00</span>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                  Classic 6-Pack of fluffy brioche cinnamon buns smothered in real vanilla bean cream cheese frosting.
-                </p>
-              </div>
-              <button onclick="addToCart('Brioche Cinnamon Buns (Classic 6-Pack)', 24.00, 'Pre-Sale', 'Studio Pickup Only')" class="w-full bg-stone-100 hover:bg-black hover:text-white text-black text-xs uppercase tracking-wider py-2.5 font-semibold transition">
-                Add to Cart ($24)
-              </button>
-            </div>
-
-            <!-- Cinnamon Buns Gourmet Assorted -->
-            <div class="bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-black transition">
-              <div class="space-y-3">
-                <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
-                  <img src="https://static.wixstatic.com/media/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png" alt="Gourmet Assorted Cinnamon Buns" class="w-full h-full object-cover">
-                </div>
-                <div class="flex justify-between items-start">
-                  <h3 class="font-serif text-xl font-normal text-black">Gourmet Assorted Buns</h3>
-                  <span class="text-sm font-bold text-black">$28.00</span>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                  Assorted 6-Pack featuring 2 Classic, 2 Salted Caramel Pecan, and 2 Brown Butter Crumble brioche buns.
-                </p>
-              </div>
-              <button onclick="addToCart('Gourmet Assorted Brioche Buns (6-Pack)', 28.00, 'Pre-Sale', 'Studio Pickup Only')" class="w-full bg-stone-100 hover:bg-black hover:text-white text-black text-xs uppercase tracking-wider py-2.5 font-semibold transition">
-                Add to Cart ($28)
-              </button>
-            </div>
-
-            <!-- Market Cookie 6-Pack -->
-            <div class="bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-black transition">
-              <div class="space-y-3">
-                <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
-                  <img src="https://static.wixstatic.com/media/df6fbe_de94a670542948168fb44bcfa50759e2~mv2.png/v1/fit/w_480,h_640,q_90,enc_avif,quality_auto/df6fbe_de94a670542948168fb44bcfa50759e2~mv2.png" alt="Market Cookies" class="w-full h-full object-cover">
-                </div>
-                <div class="flex justify-between items-start">
-                  <h3 class="font-serif text-xl font-normal text-black">Market Cookie 6-Pack</h3>
-                  <span class="text-sm font-bold text-black">$22.00</span>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                  Half-dozen giant stuffed cookies (Oreo Brookie, Chocolate Chunk Sea Salt, and Red Velvet Cream Cheese).
-                </p>
-              </div>
-              <button onclick="addToCart('Market Cookie 6-Pack', 22.00, 'Pre-Sale', 'Studio Pickup Only')" class="w-full bg-stone-100 hover:bg-black hover:text-white text-black text-xs uppercase tracking-wider py-2.5 font-semibold transition">
-                Add to Cart ($22)
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- PRODUCT 3: Artisan Bar Provisions & Cocktail Kits (Wayward Gent Sister Brand) -->
-        <div class="pantry-item space-y-8 border-t border-[#ECECEC] pt-12" data-category="bar-kits">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-              Sister Brand Collaboration • Handpacked in Norwood
-            </div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-black">
-              Artisan Cocktail Provisions
-            </h2>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Handcrafted in our Norwood facility by Wayward Gent. Premium dehydrated cocktail infusions, freeze-dried syrups, and flavored rimmers.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- Cocktail Jar 1: Old Fashioned -->
-            <div class="bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-sage transition">
-              <div class="space-y-3">
-                <div class="aspect-square bg-stone-100 flex items-center justify-center p-6 border border-stone-100">
-                  <span class="text-5xl">🥃</span>
-                </div>
-                <div class="flex justify-between items-start">
-                  <h3 class="font-serif text-lg font-normal text-black">Old Fashioned Infusion Jar</h3>
-                  <span class="text-sm font-bold text-black">$18.00</span>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                  Dehydrated navel orange wheels, organic bitters-infused cane sugar, and sweet dark cherries. Just add bourbon or rye!
-                </p>
-              </div>
-              <button onclick="addToCart('Wayward Gent Cocktail Jar (Old Fashioned)', 18.00, 'Pantry', 'Ships Canada-Wide')" class="w-full bg-stone-100 hover:bg-sage hover:text-white text-black text-xs uppercase tracking-wider py-2.5 font-semibold transition">
-                Add to Cart ($18)
-              </button>
-            </div>
-
-            <!-- Cocktail Jar 2: Berry Mule -->
-            <div class="bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-sage transition">
-              <div class="space-y-3">
-                <div class="aspect-square bg-stone-100 flex items-center justify-center p-6 border border-stone-100">
-                  <span class="text-5xl">🍓</span>
-                </div>
-                <div class="flex justify-between items-start">
-                  <h3 class="font-serif text-lg font-normal text-black">Wild Berry Mule Infusion Jar</h3>
-                  <span class="text-sm font-bold text-black">$18.00</span>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                  Ontario blackberries, raspberries, dehydrated lime, and spicy crystallized ginger root. Add vodka and ginger beer.
-                </p>
-              </div>
-              <button onclick="addToCart('Wayward Gent Cocktail Jar (Wild Berry Mule)', 18.00, 'Pantry', 'Ships Canada-Wide')" class="w-full bg-stone-100 hover:bg-sage hover:text-white text-black text-xs uppercase tracking-wider py-2.5 font-semibold transition">
-                Add to Cart ($18)
-              </button>
-            </div>
-
-            <!-- Cocktail Rimmer Tin -->
-            <div class="bg-white border border-stone-200 p-6 flex flex-col justify-between space-y-4 hover:border-sage transition">
-              <div class="space-y-3">
-                <div class="aspect-square bg-stone-100 flex items-center justify-center p-6 border border-stone-100">
-                  <span class="text-5xl">✨</span>
-                </div>
-                <div class="flex justify-between items-start">
-                  <h3 class="font-serif text-lg font-normal text-black">Artisan Cocktail Rimmer Tin</h3>
-                  <span class="text-sm font-bold text-black">$10.00</span>
-                </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                  Citrus Sugar & Spiced Salt glass rimmer tins crafted for margaritas, spritzers, and festive holiday glasses.
-                </p>
-              </div>
-              <button onclick="addToCart('Handcrafted Cocktail Rimmer Tin', 10.00, 'Pantry', 'Ships Canada-Wide')" class="w-full bg-stone-100 hover:bg-sage hover:text-white text-black text-xs uppercase tracking-wider py-2.5 font-semibold transition">
-                Add to Cart ($10)
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Legacy Alias Anchors so old references do not break -->
-    <div id="view-everyday" class="hidden"></div>
-<!-- ========================================== -->
-    <div id="view-about" class="tab-view hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
-        <div class="text-center space-y-3">
-          <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-            Meet The Baker
-          </div>
-          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-[#1A1A1A]">IT ALL STARTED...</h1>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-t border-b border-[#ECECEC] py-10">
-          <div class="md:col-span-5 aspect-[4/5] bg-stone-100 overflow-hidden shadow-sm">
-            <img 
-              src="https://static.wixstatic.com/media/df6fbe_42161614741548c785d2111757a16b50~mv2.jpg/v1/fill/w_600,h_750,al_c,q_80,enc_avif,quality_auto/Untitled.jpg" 
-              alt="Tammy - Head Baker and Founder of The CakeHouse" 
-              class="w-full h-full object-cover"
-            />
-          </div>
-
-          <div class="md:col-span-7 prose max-w-none text-xs sm:text-sm text-[#4D4D4D] leading-relaxed space-y-4">
-            <p>
-              I was entirely unaware how making cupcakes for a friend’s sister’s wedding (you get that?) would change my life. As time went on I got better and I grew not only with my skills but in business. I will never forget that first commission and how it gave me that little kick start and got me where I am today.
-            </p>
-            <p>
-              One of my favourite things to do is to cook large holiday dinners or hosting dinner parties. I have even been writing a cookbook for the last few years. Spreads that will knock your socks off and loosen your belt. Funny thing is before that first wedding I barely remember baking! Weird I know! I think I may have only started when we made cupcakes in a jar for my wedding as favours 10 years ago and I still hear about what a hit those were.
-            </p>
-            <p>
-              Building upon my self-education, I continue my skills by frequently taking courses both online and in person. You’re never too old to learn I say — I even take classes on things I know how to do because you can always pick up something new.
-            </p>
-          </div>
-        </div>
-
-        <!-- Studio & Bakes Gallery -->
-        <div class="space-y-4">
-          <h3 class="text-xs uppercase tracking-widest-plus font-bold text-center text-stone-600">BEHIND THE SCENES AT THE CAKEHOUSE</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="aspect-square bg-stone-100 overflow-hidden">
-              <img src="https://static.wixstatic.com/media/df6fbe_56b89c2482a24568bf77da347c828258~mv2.png" alt="Cake decorating details" class="w-full h-full object-cover hover:scale-105 transition">
-            </div>
-            <div class="aspect-square bg-stone-100 overflow-hidden">
-              <img src="https://static.wixstatic.com/media/df6fbe_9e3eea1d54f54045ab0b910a9067ff1a~mv2.png" alt="Fresh brioche baking" class="w-full h-full object-cover hover:scale-105 transition">
-            </div>
-            <div class="aspect-square bg-stone-100 overflow-hidden">
-              <img src="https://static.wixstatic.com/media/df6fbe_ee8ac4b9148243548d8bf43617db7000~mv2.png" alt="Croquembouche assembling" class="w-full h-full object-cover hover:scale-105 transition">
-            </div>
-            <div class="aspect-square bg-stone-100 overflow-hidden">
-              <img src="https://static.wixstatic.com/media/df6fbe_142f6de634234ee3a6a5b4d12d93c473~mv2.png" alt="Cupcake finishes" class="w-full h-full object-cover hover:scale-105 transition">
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 7: CONTACT & STUDIO POLICY -->
-    <!-- (Updated based on feedback: Removed raw email to prevent bot scraping, General Norwood address, By Appointment Only) -->
-    <!-- ========================================== -->
-    <div id="view-contact" class="tab-view hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
-        <div class="text-center space-y-3">
-          <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-            Get In Touch
-          </div>
-          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-[#1A1A1A]">Contact Us</h1>
-          <p class="text-xs text-[#505050]">Flip me a message below and let's get this conversation started!</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs">
-          
-          <div class="bg-[#F7F7F7] p-8 border border-[#ECECEC] space-y-5">
-            <h3 class="uppercase tracking-widest font-bold text-black">Studio Information</h3>
-            
-            <div class="space-y-3 text-stone-600">
-              <p>
-                <strong>📍 Location:</strong><br>
-                Norwood, Ontario, Canada<br>
-                <span class="text-[11px] text-stone-400">(Dedicated health-inspected home kitchen studio. Specific highway address provided upon order or appointment confirmation).</span>
-              </p>
-              
-              <p>
-                <strong>⏱️ Studio Production Hours:</strong><br>
-                Wednesday – Saturday: 10:00 AM – 3:00 PM<br>
-                <span class="text-[11px] text-sage font-bold block mt-1">BY APPOINTMENT ONLY • NO WALK-IN STOREFRONT</span>
-              </p>
-
-              <p>
-                <strong>💌 Communication Note:</strong><br>
-                Please use the secure contact form here so all cake specifications and orders are recorded in writing. I answer messages outside production hours within 48 hours.
-              </p>
-            </div>
-          </div>
-
-          <!-- Secure Spam-Protected Form -->
-          <form onsubmit="event.preventDefault(); handleContactSubmit();" class="space-y-3">
-            <div>
-              <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Your Name *</label>
-              <input type="text" id="contact-name" required placeholder="First & Last Name" class="w-full p-2.5 border border-[#CCCCCC] focus:outline-none focus:border-sage">
-            </div>
-            <div>
-              <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Email Address *</label>
-              <input type="email" id="contact-email" required placeholder="you@example.com" class="w-full p-2.5 border border-[#CCCCCC] focus:outline-none focus:border-sage">
-            </div>
-            <div>
-              <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Inquiry Type</label>
-              <select id="contact-type" class="w-full p-2.5 border border-[#CCCCCC] bg-white text-xs focus:outline-none focus:border-sage">
-                <option value="wedding">Wedding Cake Inquiry</option>
-                <option value="baker-box">The Baker's Box Subscription Question</option>
-                <option value="class">Town Hall Class Registration</option>
-                <option value="everyday">Everyday Drops / Bi-Weekly Pickup</option>
-                <option value="other">General Question</option>
-              </select>
-            </div>
-            <div>
-              <label class="block uppercase tracking-wider font-semibold text-[10px] mb-1">Message *</label>
-              <textarea id="contact-msg" rows="4" required placeholder="How can we help make your celebration sweeter?" class="w-full p-2.5 border border-[#CCCCCC] focus:outline-none focus:border-sage"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-[#1A1A1A] hover:bg-black text-white py-3.5 uppercase tracking-widest font-semibold transition">
-              Send Message
-            </button>
-          </form>
-
+        <div class="mt-4" style="max-width:1040px;margin-left:auto;margin-right:auto;overflow:hidden;border:1px solid var(--border);">
+          <img src="/assets/images/hero-cakehouse.jpg" alt="The CakeHouse Bakery bespoke cakes and sweets" style="width:100%;max-height:420px;object-fit:cover;" />
         </div>
       </div>
-    </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="text-center">
+          <div class="eyebrow eyebrow-dark">Choose Your Path</div>
+          <h2 class="mt-1">Four Ways to Work With Tam</h2>
+        </div>
+
+        <div class="grid grid-4 mt-4">
+          <article class="card router-card">
+            <div class="card-media">
+              <img src="/assets/images/bespoke-wedding-cake.jpg" alt="Bespoke three-tier wedding cake" />
+            </div>
+            <div class="card-body">
+              <span class="badge badge-sage" style="align-self:flex-start;">Weddings</span>
+              <h3>Weddings</h3>
+              <div class="price-anchor">From $8 / serving</div>
+              <p class="small">Custom tiered cakes, croquembouche &amp; $45 tasting boxes. Delivered across Kawarthas &amp; PEC.</p>
+              <a href="/weddings/#check-date" class="btn btn-sage btn-block mt-2">Check Your Date →</a>
+            </div>
+          </article>
+
+          <article class="card router-card blush-accent">
+            <div class="card-media">
+              <img src="/assets/images/celebration-tier.jpg" alt="Custom celebration cake" />
+            </div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Celebrations</span>
+              <h3>Custom Cakes</h3>
+              <div class="price-anchor">From $85</div>
+              <p class="small">Birthday cakes, cupcakes, decorated sugar cookies, macarons, donuts &amp; tarts. Studio pickup.</p>
+              <a href="/custom-cakes/" class="btn btn-outline btn-block mt-2">See Pricing →</a>
+            </div>
+          </article>
+
+          <article class="card router-card">
+            <div class="card-media">
+              <img src="/assets/images/class-workshop.jpg" alt="Cookie decorating workshop at Norwood Town Hall" />
+            </div>
+            <div class="card-body">
+              <span class="badge" style="align-self:flex-start;">Norwood Town Hall</span>
+              <h3>Classes</h3>
+              <div class="price-anchor">$60 / seat</div>
+              <p class="small">Hands-on royal icing &amp; decorating workshops with our hot chocolate bar. All supplies included.</p>
+              <a href="/classes/" class="btn btn-outline btn-block mt-2">See Next Dates →</a>
+            </div>
+          </article>
+
+          <article class="card router-card dark-accent">
+            <div class="card-media">
+              <img src="/assets/images/bakers-box.jpg" alt="The Monthly Baker's Box" />
+            </div>
+            <div class="card-body">
+              <span class="badge badge-dark" style="align-self:flex-start;">Ship or Pickup</span>
+              <h3>Shop / Pantry</h3>
+              <div class="price-anchor">From $22</div>
+              <p class="small">Monthly Baker’s Box ($48/mo Canada-wide), bi-weekly cinnamon bun drops &amp; Wayward Gent jars.</p>
+              <a href="/shop/" class="btn btn-block mt-2">Subscribe or Pickup →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-surface section-tight">
+      <div class="container flex-between">
+        <div>
+          <div class="eyebrow">Markets &amp; Pop-Ups</div>
+          <h2 class="mt-1" style="font-size:2rem;">Catch Tam at an Upcoming Show</h2>
+          <p class="small mt-1">Browse upcoming dates across Peterborough &amp; Ontario — and join our tasting list straight from the table QR code.</p>
+        </div>
+        <a href="/shows/" class="btn btn-outline">View Shows →</a>
+      </div>
+    </section>
 
   </main>
 
-  <!-- ========================================== -->
-  <!-- FOOTER -->
-  <!-- ========================================== -->
-  <footer class="bg-white border-t border-[#ECECEC] py-12 px-4 sm:px-6 lg:px-8 text-center text-xs text-[#8C8C8C] space-y-4">
-    <div class="flex justify-center space-x-6 text-sm">
-      <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener" class="text-black hover:text-sage">Instagram (@cakehouse.ca)</a>
-      <a href="#" class="text-black hover:text-sage">Facebook</a>
-      <a href="#" class="text-black hover:text-sage">TikTok</a>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="font-serif" style="font-size:1.35rem;letter-spacing:0.12em;text-transform:uppercase;color:#1a1a1a;">The CakeHouse</div>
+        <p class="mt-1 small">Bespoke wedding cakes, custom celebrations, hands-on decorating classes, and small-batch bakes in Norwood, Ontario.</p>
+        <p class="tiny mt-2">Serving Norwood, Peterborough, Kawartha Lakes, Campbellford &amp; Prince Edward County. Strictly by appointment only.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/weddings/">Weddings</a>
+        <a href="/custom-cakes/">Custom Cakes</a>
+        <a href="/classes/">Classes</a>
+        <a href="/shop/">Shop &amp; Pantry</a>
+        <a href="/shows/">Shows &amp; Markets</a>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="/about-tam/">About Tam</a>
+        <a href="/contact/">Contact</a>
+        <a href="/weddings/#vendors">Venue &amp; Vendor Partnerships</a>
+        <a href="/tam-dashboard/">Tam Dashboard (Preview)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener">Instagram (@cakehouse.ca)</a>
+        <span class="tiny mt-2" style="display:block;">Email (planned): hello@thecakehouse.ca</span>
+        <span class="tiny mt-1" style="display:block;">Exact pickup address provided on order confirmation.</span>
+      </div>
     </div>
-    <p>Norwood, Ontario • By Appointment Only Studio • Health-Inspected Home Kitchen</p>
-    <p class="text-[11px]">© 2026 The CakeHouse Bakery. All Rights Reserved.</p>
+    <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>© 2026 The CakeHouse Bakery. All rights reserved.</span>
+      <span>Prototype preview on thecakehouse.ca — live Wix &amp; Wayward Gent sites untouched.</span>
+    </div>
   </footer>
 
-  <!-- ========================================== -->
-  <!-- SHOPIFY CART DRAWER (With Wayward Gent Upsell) -->
-  <!-- ========================================== -->
-  <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/40 z-50 hidden transition-opacity" onclick="toggleCartDrawer()"></div>
-  <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    
-    <div class="p-6 border-b border-[#ECECEC] flex justify-between items-center bg-[#F7F7F7]">
-      <div class="flex items-center space-x-2">
-        <span class="font-serif text-2xl font-normal text-black">Your Cart</span>
-        <span id="drawer-item-count" class="text-[10px] bg-sage text-white px-2 py-0.5 font-bold">0</span>
-      </div>
-      <button onclick="toggleCartDrawer()" class="p-1 text-stone-500 hover:text-black">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <!-- Items list -->
-    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scroll">
-      <div id="cart-empty-state" class="text-center py-16 space-y-3">
-        <p class="text-sm font-serif italic text-stone-600">Your basket is currently empty.</p>
-        <button onclick="switchTab('baking-boxes'); toggleCartDrawer();" class="text-xs uppercase tracking-wider font-semibold border-b border-black pb-0.5">
-          Explore The Baker's Box →
-        </button>
-      </div>
-    </div>
-
-    <!-- Wayward Gent Upsell Block inside the Cart Drawer (From Transcript) -->
-    <div id="cart-upsell-block" class="p-4 bg-sage-light/60 border-t border-b border-sage/20 hidden">
-      <div class="flex items-center justify-between gap-3 text-xs">
-        <div>
-          <span class="text-[9px] uppercase tracking-wider font-bold text-sage-dark block">Recommended Pairing</span>
-          <span class="font-bold text-black block">Wayward Gent Cocktail Jar</span>
-          <span class="text-stone-500 text-[10px]">Dehydrated artisan botanical infusion kit (+$18)</span>
-        </div>
-        <button onclick="addWaywardUpsellToCart()" class="bg-sage hover:bg-sage-dark text-white px-3 py-1.5 text-[10px] uppercase font-bold tracking-wider rounded-sm transition">
-          + Add ($18)
-        </button>
-      </div>
-    </div>
-
-    <!-- Drawer Checkout Footer -->
-    <div class="p-6 border-t border-[#ECECEC] bg-[#F7F7F7] space-y-4">
-      <div class="bg-white p-3 border border-[#E0E0E0] text-xs space-y-1">
-        <div class="flex justify-between font-bold text-black">
-          <span>Fulfilment Method:</span>
-          <span id="checkout-method-tag">Tracked Shipping or Norwood Studio Pickup</span>
-        </div>
-        <p class="text-[11px] text-stone-500">Baker's Boxes ship Canada-wide • Fresh drops & workshops are Norwood pickup.</p>
-      </div>
-
-      <div class="flex justify-between items-baseline">
-        <span class="text-xs uppercase tracking-widest font-bold text-stone-600">Subtotal:</span>
-        <span id="drawer-subtotal" class="font-serif text-2xl font-normal text-black">$0.00</span>
-      </div>
-
-      <button onclick="simulateShopifyCheckout()" id="checkout-btn" disabled class="w-full bg-[#1A1A1A] disabled:bg-stone-300 hover:bg-black text-white py-4 text-xs uppercase tracking-widest font-semibold transition">
-        Proceed to Checkout
-      </button>
-      <p class="text-[10px] text-center text-stone-400">Shopify 1-Page Checkout • Apple Pay / Google Pay / Credit Card</p>
-    </div>
-
-  </div>
-
-  <!-- ========================================== -->
-  <!-- LEAD MAGNET & 10% DISCOUNT MODAL (Requested in Nov 9 Session) -->
-  <!-- ========================================== -->
-  <div id="lead-modal-overlay" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white max-w-lg w-full p-8 relative shadow-2xl border-2 border-black">
-      <button onclick="closeLeadModal()" class="absolute top-5 right-5 text-stone-400 hover:text-black">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-
-      <div class="space-y-4 text-center">
-        <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-2.5 py-0.5">
-          VIP BAKER'S CLUB • SHOW & WEBSITE SPECIAL
-        </div>
-        <h3 class="font-serif text-3xl font-normal text-black">Enjoy 10% Off Your First Order</h3>
-        <p class="text-xs text-stone-600 leading-relaxed max-w-sm mx-auto">
-          Sign up to unlock 10% off your first pantry pre-order or workshop ticket, plus get our step-by-step Free Oreo Brookie Recipe PDF and early access to monthly drops!
-        </p>
-
-        <form id="lead-modal-form" onsubmit="event.preventDefault(); submitLeadModal();" class="space-y-3 text-left pt-2">
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-semibold mb-1">First Name</label>
-            <input type="text" id="modal-lead-name" required placeholder="e.g. Sarah" class="w-full text-xs p-3 border border-[#CCCCCC] focus:outline-none focus:border-sage">
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Email Address</label>
-            <input type="email" id="modal-lead-email" required placeholder="e.g. sarah@example.com" class="w-full text-xs p-3 border border-[#CCCCCC] focus:outline-none focus:border-sage">
-          </div>
-          <button type="submit" class="w-full bg-sage-dark hover:bg-black text-white text-xs uppercase tracking-widest font-semibold py-3.5 transition">
-            Claim 10% Off & Free Recipe →
-          </button>
-          <p class="text-[10px] text-stone-400 text-center italic">
-            *10% discount applies to first pantry pre-orders & workshop tickets. Excludes ongoing monthly subscriptions.
-          </p>
-        </form>
-
-        <div id="lead-success-msg" class="hidden p-4 bg-sage-light border border-sage text-stone-800 text-xs space-y-2">
-          <p class="font-bold text-sm text-sage-dark">🎉 Welcome to the Club! Your 10% Code: <span class="bg-white px-2 py-1 font-mono text-black border border-sage">WELCOME10</span></p>
-          <p class="text-[11px]">Check your inbox for the printable Oreo Brookie recipe PDF.</p>
-          <button onclick="applyCouponCode('WELCOME10'); closeLeadModal();" class="mt-2 w-full bg-black text-white text-[10px] uppercase tracking-widest py-2 font-bold hover:bg-stone-800 transition">
-            Apply 10% Discount to My Cart Now →
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </div>
-  <!-- ========================================== -->
-  <!-- WAYWARD GENT MODAL (Weddings & Sister Co) -->
-  <!-- ========================================== -->
-  <div id="wayward-modal-overlay" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white max-w-xl w-full p-8 relative shadow-2xl border-2 border-sage max-h-[90vh] overflow-y-auto custom-scroll">
-      <button onclick="closeWaywardModal()" class="absolute top-5 right-5 text-stone-400 hover:text-black">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-
-      <div class="space-y-6 text-center">
-        <div class="space-y-2">
-          <div class="inline-block bg-sage-light text-sage text-[10px] uppercase tracking-widest font-bold px-3 py-1">
-            Sister Brand • Handcrafted in Norwood, ON
-          </div>
-          <h3 class="font-serif text-3xl sm:text-4xl font-normal text-black">Wayward Gent Cocktails</h3>
-          <p class="font-serif italic text-lg text-sage">Artisanal Infusion Kits, Garnishes & Wedding Favours</p>
-          <p class="text-xs text-stone-600 leading-relaxed max-w-md mx-auto pt-1">
-            Elevate your wedding bar or reception with dehydrated botanical cocktail infusion jars. Just add your favorite spirit, steep, and strain for 8 bar-quality cocktails!
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left text-xs">
-          <div class="p-4 bg-[#F7F7F7] border border-[#ECECEC] space-y-2">
-            <span class="text-sage font-bold uppercase text-[9px] tracking-wider block">Signature Flavours</span>
-            <h4 class="font-bold text-sm text-black">Artisan Infusion Jars</h4>
-            <p class="text-stone-500 text-[11px] leading-relaxed">Old Fashioned Spiced Orange, Cranberry Rosemary Gin, and Smoked Jalapeño Lime.</p>
-            <div class="font-serif text-lg font-bold text-black">$18.00 CAD / Jar</div>
-          </div>
-
-          <div class="p-4 bg-[#F7F7F7] border border-[#ECECEC] space-y-2">
-            <span class="text-sage font-bold uppercase text-[9px] tracking-wider block">Guest Favours</span>
-            <h4 class="font-bold text-sm text-black">Custom Wedding Favours</h4>
-            <p class="text-stone-500 text-[11px] leading-relaxed">Mini infusion jars with custom personalized couple labels, ribbon styling, and instruction tags.</p>
-            <div class="text-[11px] font-bold text-sage">Custom volume quotes</div>
-          </div>
-        </div>
-
-        <div class="space-y-3 pt-2">
-          <button onclick="addWaywardUpsellToCart(); closeWaywardModal();" class="w-full bg-sage hover:bg-sage-dark text-white py-3.5 text-xs uppercase tracking-widest font-semibold transition shadow-sm">
-            Add Sample Infusion Jar to Cart ($18.00)
-          </button>
-          <button onclick="closeWaywardModal(); switchTab('weddings'); document.getElementById('wedding-inquiry-form').scrollIntoView({behavior: 'smooth'});" class="w-full bg-white border border-black hover:bg-stone-50 text-black py-3 text-xs uppercase tracking-widest font-semibold transition">
-            Inquire for Wedding Bar & Favours
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-[#1A1A1A] text-white px-5 py-3 shadow-xl text-xs uppercase tracking-wider font-medium transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2">
-    <span id="toast-icon">✓</span>
-    <span id="toast-msg">Item added to cart</span>
-  </div>
-
-  <!-- JavaScript App Logic -->
-  <script>
-    let cart = [];
-    let currentView = 'home';
-
-    // State for Baker's Box (Streamlined to 1 plan initially: $48/mo + 1-time $52)
-    let currentBakersPrice = 48.00;
-    let currentBakersPlan = 'Monthly Subscription';
-    let isGlutenFreeSelected = false;
-    let isCocktailAddonSelected = false;
-
-    // Discount promo state (10% off lead magnet)
-    let promoDiscountRate = 0.0;
-    let appliedPromoCode = '';
-
-    function switchTab(viewId) {
-      // Alias redirect: baking-boxes and everyday point to unified pantry storefront
-      if (viewId === 'baking-boxes' || viewId === 'everyday') {
-        viewId = 'pantry';
-      }
-
-      currentView = viewId;
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-      const activeEl = document.getElementById('view-' + viewId);
-      if (activeEl) activeEl.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('font-semibold', 'text-black', 'border-black');
-        btn.classList.add('border-transparent');
-      });
-      const activeBtn = document.getElementById('nav-' + viewId);
-      if (activeBtn) {
-        activeBtn.classList.add('font-semibold', 'text-black', 'border-black');
-        activeBtn.classList.remove('border-transparent');
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    function toggleCartDrawer() {
-      const drawer = document.getElementById('cart-drawer');
-      const overlay = document.getElementById('cart-drawer-overlay');
-      if (drawer.classList.contains('translate-x-full')) {
-        drawer.classList.remove('translate-x-full');
-        overlay.classList.remove('hidden');
-      } else {
-        drawer.classList.add('translate-x-full');
-        overlay.classList.add('hidden');
-      }
-    }
-
-    function openLeadModal() {
-      document.getElementById('lead-modal-overlay').classList.remove('hidden');
-    }
-
-    function closeLeadModal() {
-      document.getElementById('lead-modal-overlay').classList.add('hidden');
-    }
-
-    function openWaywardModal() {
-      document.getElementById('wayward-modal-overlay').classList.remove('hidden');
-    }
-
-    function closeWaywardModal() {
-      document.getElementById('wayward-modal-overlay').classList.add('hidden');
-    }
-
-    function showToast(msg, icon = '✓') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').innerText = msg;
-      document.getElementById('toast-icon').innerText = icon;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3000);
-    }
-
-    // Filter Wedding Cake Flavors
-    function filterWeddingFlavors(category, btn) {
-      document.querySelectorAll('.flavor-filter-btn').forEach(b => {
-        b.classList.remove('bg-sage', 'text-white', 'border-sage');
-        b.classList.add('bg-white', 'text-black', 'border-stone-300');
-      });
-      btn.classList.add('bg-sage', 'text-white', 'border-sage');
-      btn.classList.remove('bg-white', 'text-black', 'border-stone-300');
-
-      document.querySelectorAll('.flavor-card').forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category').includes(category)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    // Filter Pantry Items
-    function filterPantryItems(category, btn) {
-      document.querySelectorAll('.pantry-btn').forEach(b => {
-        b.classList.remove('bg-black', 'text-white');
-        b.classList.add('bg-white', 'text-black', 'border-stone-300');
-      });
-      btn.classList.add('bg-black', 'text-white');
-      btn.classList.remove('bg-white', 'text-black', 'border-stone-300');
-
-      document.querySelectorAll('.pantry-item').forEach(item => {
-        if (category === 'all' || item.getAttribute('data-category') === category) {
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-    }
-
-    function addToCart(title, price, category, fulfilment) {
-      cart.push({ id: Date.now(), title, price, category, fulfilment });
-      renderCart();
-      showToast(`Added: ${title}`);
-      toggleCartDrawer();
-    }
-
-    // Baker's Box Pricing Logic
-    function updateBakersBoxPricing(basePrice, planLabel, cardEl) {
-      currentBakersPrice = basePrice;
-      currentBakersPlan = planLabel;
-
-      document.querySelectorAll('.bakers-plan-card').forEach(c => {
-        c.classList.remove('border-2', 'border-black');
-        c.classList.add('border', 'border-stone-300');
-      });
-      if (cardEl) {
-        cardEl.classList.remove('border', 'border-stone-300');
-        cardEl.classList.add('border-2', 'border-black');
-      }
-
-      calculateBakersBoxTotal();
-    }
-
-    function handleDietaryChange(selectEl) {
-      const isGF = selectEl.value === 'Gluten-Free';
-      isGlutenFreeSelected = isGF;
-      document.getElementById('dietary-warning').classList.toggle('hidden', !isGF);
-      calculateBakersBoxTotal();
-    }
-
-    function toggleBoxCocktailAddon(checkbox) {
-      isCocktailAddonSelected = checkbox.checked;
-      calculateBakersBoxTotal();
-    }
-
-    function calculateBakersBoxTotal() {
-      let total = currentBakersPrice;
-      if (isGlutenFreeSelected) total += 6.00;
-      if (isCocktailAddonSelected) total += 18.00;
-      document.getElementById('baker_price_display').innerText = `$${total.toFixed(2)} CAD`;
-    }
-
-    function addBakersBoxToCart() {
-      let diet = document.getElementById('baker_diet').value;
-      let total = currentBakersPrice;
-      let title = `The Monthly Baker's Box (${currentBakersPlan} - ${diet})`;
-      
-      if (isGlutenFreeSelected) total += 6.00;
-      if (isCocktailAddonSelected) {
-        total += 18.00;
-        title += ' + Wayward Gent Cocktail Jar';
-      }
-
-      addToCart(title, total, 'Baker\'s Box Subscription', 'Ships Canada-Wide or Norwood Studio Pickup');
-    }
-
-    // Wayward Gent Cart Upsell button
-    function addWaywardUpsellToCart() {
-      addToCart('Wayward Gent Cocktail Infusion Jar', 18.00, 'Bar Add-On', 'Ships with order or studio pickup');
-      document.getElementById('cart-upsell-block').classList.add('hidden');
-    }
-
-    // Interactive Class Booking
-    function bookClassSeatInteractive(classId, className, basePrice, dateStr) {
-      const attendee = document.getElementById(`class${classId}_attendee`).value.trim();
-      const seats = parseInt(document.getElementById(`class${classId}_seats`).value);
-      const hasAddonKit = document.getElementById(`class${classId}_addon_kit`).checked;
-
-      if (!attendee) {
-        alert("Please enter the attendee name(s) to reserve your seat.");
-        document.getElementById(`class${classId}_attendee`).focus();
-        return;
-      }
-
-      let totalPrice = (basePrice * seats) + (hasAddonKit ? 24.00 : 0.00);
-      let desc = `${seats} Seat(s) for ${attendee} • ${dateStr}`;
-      if (hasAddonKit) desc += ' • Includes Take-Home Pro Decorating Kit';
-
-      addToCart(className, totalPrice, 'Class Registration', desc);
-    }
-
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      renderCart();
-    }
-
-    // Apply Coupon Code
-    function applyCouponCode(code) {
-      if (code.toUpperCase() === 'WELCOME10') {
-        promoDiscountRate = 0.10;
-        appliedPromoCode = 'WELCOME10';
-        renderCart();
-        showToast('10% Discount Code WELCOME10 Applied!', '🎉');
-      } else {
-        alert('Invalid promo code. Use WELCOME10 for 10% off eligible items.');
-      }
-    }
-
-    function renderCart() {
-      const container = document.getElementById('cart-items-container');
-      const emptyState = document.getElementById('cart-empty-state');
-      const countBadge = document.getElementById('cart-count-badge');
-      const drawerCount = document.getElementById('drawer-item-count');
-      const subtotalEl = document.getElementById('drawer-subtotal');
-      const checkoutBtn = document.getElementById('checkout-btn');
-      const upsellBlock = document.getElementById('cart-upsell-block');
-
-      countBadge.innerText = cart.length;
-      drawerCount.innerText = cart.length;
-
-      if (cart.length === 0) {
-        container.innerHTML = '';
-        container.appendChild(emptyState);
-        emptyState.classList.remove('hidden');
-        subtotalEl.innerText = '$0.00 CAD';
-        checkoutBtn.disabled = true;
-        upsellBlock.classList.add('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      
-      // Show Wayward Gent upsell if cart doesn't have it yet
-      const hasCocktail = cart.some(i => i.title.includes('Wayward Gent'));
-      if (!hasCocktail) {
-        upsellBlock.classList.remove('hidden');
-      } else {
-        upsellBlock.classList.add('hidden');
-      }
-
-      let rawSubtotal = 0;
-      let eligibleForDiscountSubtotal = 0;
-      let html = '';
-
-      cart.forEach((item, index) => {
-        rawSubtotal += item.price;
-        // Subscriptions are excluded from the 10% discount per Tam's decision
-        const isSubscription = item.category.toLowerCase().includes('subscription');
-        if (!isSubscription) {
-          eligibleForDiscountSubtotal += item.price;
-        }
-
-        html += `
-          <div class="flex items-start justify-between p-3 bg-[#F7F7F7] border border-[#ECECEC]">
-            <div class="space-y-1">
-              <span class="text-[9px] uppercase tracking-widest font-bold text-sage-dark">${item.category}</span>
-              <h4 class="font-bold text-xs text-black">${item.title}</h4>
-              <p class="text-[10px] text-stone-500">${item.fulfilment}</p>
-              <div class="font-serif text-sm font-normal text-black">$${item.price.toFixed(2)} CAD</div>
-            </div>
-            <button onclick="removeFromCart(${index})" class="text-stone-400 hover:text-black text-xs p-1" title="Remove item">✕</button>
-          </div>
-        `;
-      });
-
-      // Calculate discount if promo applied
-      let discountAmount = 0;
-      if (promoDiscountRate > 0 && eligibleForDiscountSubtotal > 0) {
-        discountAmount = eligibleForDiscountSubtotal * promoDiscountRate;
-      }
-      let finalTotal = Math.max(0, rawSubtotal - discountAmount);
-
-      container.innerHTML = html;
-
-      // Update total display with discount if applicable
-      if (discountAmount > 0) {
-        subtotalEl.innerHTML = `
-          <div class="text-xs text-stone-500 font-normal">Subtotal: $${rawSubtotal.toFixed(2)}</div>
-          <div class="text-xs text-sage font-bold">- $${discountAmount.toFixed(2)} CAD (10% Code: ${appliedPromoCode})</div>
-          <div class="text-lg font-bold text-black mt-1">$${finalTotal.toFixed(2)} CAD</div>
-        `;
-      } else {
-        subtotalEl.innerText = `$${finalTotal.toFixed(2)} CAD`;
-      }
-
-      checkoutBtn.disabled = false;
-    }
-
-    function simulateShopifyCheckout() {
-      alert("Redirecting to Shopify 1-Page Checkout with Apple Pay / Shop Pay / Credit Card, recurring subscription agreement, and Norwood pickup / delivery selection.");
-    }
-
-    function handleWeddingFileUpload(input) {
-      if (input.files && input.files.length > 0) {
-        const count = input.files.length;
-        document.getElementById('wedding-file-label').innerHTML = `✓ ${count} inspiration file(s) attached: ${input.files[0].name}${count > 1 ? ` (+${count - 1} more)` : ''}`;
-      }
-    }
-
-    function submitWeddingInquiry() {
-      const names = document.getElementById('wedding-names').value;
-      const date = document.getElementById('wedding-date').value;
-      const servings = document.getElementById('wedding-servings').value;
-      const venue = document.getElementById('wedding-venue').value;
-      
-      alert(`Thank you ${names}! Your wedding inquiry for ${date} at ${venue} (${servings} servings) has been submitted. Tammy will review our calendar and follow up within 48 hours.`);
-      showToast('Wedding inquiry submitted!', '💍');
-    }
-
-    function handleContactSubmit() {
-      alert("Message received! Tammy responds to studio inquiries within 48 hours.");
-      showToast('Message sent to studio!', '💌');
-    }
-
-    function submitInlineLead() {
-      const email = document.getElementById('home-lead-email').value;
-      if (!email || !email.includes('@')) return;
-      applyCouponCode('WELCOME10');
-      showToast('10% Promo Code WELCOME10 + Recipe Sent!', '🎁');
-      document.getElementById('home-lead-email').value = '';
-    }
-
-    function submitLeadModal() {
-      const name = document.getElementById('modal-lead-name').value;
-      const email = document.getElementById('modal-lead-email').value;
-      if (!email) return;
-
-      document.getElementById('lead-modal-form').classList.add('hidden');
-      document.getElementById('lead-success-msg').classList.remove('hidden');
-      showToast('10% Promo Code WELCOME10 Unlocked!', '🎉');
-    }
-
-    // Default load
-    switchTab('home');
-  </script>
-
+  
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>
