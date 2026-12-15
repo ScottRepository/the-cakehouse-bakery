@@ -1,8 +1,11 @@
-# Cloudflare Pages configuration skeleton for thecakehouse.ca
+# Cloudflare Workers Static Assets config for the-cakehouse-bakery (thecakehouse.ca)
 # NO secrets, API keys, or account IDs committed here.
-name = "the-cakehouse"
-pages_build_output_dir = "."
+name = "the-cakehouse-bakery"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "."
+not_found_handling = "404-page"
 
 # Uncomment after Scott creates the D1 database and R2 bucket in Cloudflare:
 # [[d1_databases]]
