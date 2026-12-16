@@ -95,21 +95,23 @@ h3 { font-size: 1.35rem; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
-  flex-shrink: 0;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .brand img {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   object-fit: cover;
   border: 1px solid var(--blush);
+  flex-shrink: 0;
 }
 .brand-name {
   font-family: var(--serif);
-  font-size: 1.25rem;
-  letter-spacing: 0.14em;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.05;
   display: block;
@@ -119,8 +121,14 @@ h3 { font-size: 1.35rem; }
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
-  display: block;
+  display: none;
   margin-top: 2px;
+}
+@media (min-width: 560px) {
+  .brand { gap: 12px; flex: 0 0 auto; }
+  .brand img { width: 44px; height: 44px; }
+  .brand-name { font-size: 1.25rem; letter-spacing: 0.14em; }
+  .brand-sub { display: block; }
 }
 .desktop-nav {
   display: none;
@@ -147,7 +155,8 @@ h3 { font-size: 1.35rem; }
   font-weight: 700;
   color: var(--sage-dark);
 }
-.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.header-actions .btn-sm { white-space: nowrap; padding: 8px 11px; }
 .mobile-toggle {
   display: inline-flex;
   align-items: center;
@@ -255,7 +264,9 @@ h3 { font-size: 1.35rem; }
   border-bottom: 1px solid var(--border);
   padding: 10px 0;
   overflow-x: auto;
+  scrollbar-width: none;
 }
+.subnav::-webkit-scrollbar { display: none; }
 .subnav-inner { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: max-content; padding: 0 16px; }
 .subnav a {
   text-decoration: none;
