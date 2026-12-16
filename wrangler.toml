@@ -1,5 +1,5 @@
 # Cloudflare Worker + Static Assets config for thecakehouse.ca
-# NO secrets, API keys, or account IDs committed here.
+# Synced with Cloudflare Dashboard bindings (Dec 16, 2026) — NO secrets committed.
 name = "the-cakehouse-bakery"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
@@ -9,15 +9,17 @@ directory = "."
 binding = "ASSETS"
 not_found_handling = "404-page"
 
-# Uncomment after Scott creates the D1 database, R2 bucket, and Email Service binding in Cloudflare:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "cakehouse-crm"
-# database_id = "<SET_IN_CLOUDFLARE_DASHBOARD>"
-#
-# [[r2_buckets]]
-# binding = "UPLOADS"
-# bucket_name = "cakehouse-inquiries"
-#
-# [[send_email]]
-# name = "EMAIL"
+[vars]
+TAM_NOTIFY_EMAIL = "scottcarpentier@gmail.com"
+REPLY_TO_EMAIL = "scottcarpentier@gmail.com"
+FROM_EMAIL = "hello@notify.thecakehouse.ca"
+ADMIN_EMAIL = "scottcarpentier@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cakehouse-crm"
+database_id = "e83e1ba7-e3bd-4a93-a64b-6197ce5df6f7"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "cakehouse-inquiries"

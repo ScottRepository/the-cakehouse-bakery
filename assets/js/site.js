@@ -78,34 +78,30 @@
         if (res.ok && data.ok) {
           if (box) {
             box.innerHTML =
-              `<strong>✓ ${opts.confirmTitle || "Inquiry saved"}</strong> (Ref #${data.inquiry_id})<br>` +
+              `<strong>✓ ${opts.confirmTitle || "Inquiry saved"}</strong> (Ref #${data.inquiry_id}${data.deduplicated ? " • already received" : ""})<br>` +
               `Thank you, ${escapeHtml(String(name))}.<br>` +
-              `• <strong>CRM record:</strong> Contact #${data.contact_id} tagged <code>${opts.source}</code>.<br>` +
               `• <strong>Marketing consent:</strong> ${
                 data.marketing_subscribed
-                  ? "<strong>OPTED IN</strong> — queued for Shopify Messaging."
-                  : "<strong>NOT opted in</strong> — service replies only; never marked subscribed in Shopify."
+                  ? "<strong>Opted in</strong> to bakery updates."
+                  : "<strong>Service replies only</strong> — not subscribed to marketing emails."
               }<br>` +
-              `• <strong>Service email:</strong> ${
+              `• <strong>Email status:</strong> ${
                 data.transactional_email?.sent
-                  ? `Confirmation sent to <code>${escapeHtml(String(email))}</code> &amp; Tam notified.`
-                  : `Queued in D1 (<code>${escapeHtml(data.transactional_email?.reason || "EMAIL pending")}</code>).`
+                  ? `Confirmation sent to <code>${escapeHtml(String(email))}</code>.`
+                  : `Saved safely in our system (automated email sending is currently queued).`
               }` +
-              (data.attachments_uploaded ? `<br>• <strong>${data.attachments_uploaded}</strong> photo(s) uploaded to R2.` : "");
+              (data.attachments_uploaded ? `<br>• <strong>${data.attachments_uploaded}</strong> photo(s) uploaded.` : "");
             box.classList.add("show");
           }
           if (opts.onSuccess) opts.onSuccess(data, form);
-          window.showToast("Saved to CakeHouse CRM.");
+          window.showToast(data.deduplicated ? "Inquiry already received." : "Inquiry saved.");
         } else if (res.status === 503 && data.code === "DB_NOT_BOUND") {
           if (box) {
             box.innerHTML =
-              `<strong>Preview mode (D1 database not bound yet)</strong><br>` +
-              `Worker endpoint reached, but Cloudflare D1 (<code>DB</code>) is not attached in the dashboard yet. No data was stored or emailed.<br>` +
-              `• Intended intent: <code>${opts.intent}</code> • Source: <code>${opts.source}</code> • Marketing opt-in: <strong>${marketingOptIn ? "YES" : "NO"}</strong>.`;
+              `<strong>Database unavailable</strong><br>` +
+              `Please try again shortly or reach out via our contact page.`;
             box.classList.add("show");
           }
-          if (opts.onSuccess) opts.onSuccess(data, form);
-          window.showToast("Preview mode — attach D1 to save live leads.");
         } else {
           throw new Error(data.error || `Request failed (${res.status})`);
         }

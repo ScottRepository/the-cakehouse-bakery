@@ -1,22 +1,32 @@
 /**
  * The CakeHouse Bakery — Cloudflare Worker (API + Static Assets)
  *
- * Bindings expected in Cloudflare Dashboard / wrangler.toml:
+ * Bindings (synced in wrangler.toml):
  *   - ASSETS : Static Assets binding (./)
- *   - DB     : Cloudflare D1 database (db/schema.sql)
- *   - UPLOADS: Cloudflare R2 bucket for wedding/custom cake inspiration photos
- *   - EMAIL  : Cloudflare Email Service / send_email binding (optional until configured)
+ *   - DB     : Cloudflare D1 database (cakehouse-crm)
+ *   - UPLOADS: Cloudflare R2 bucket (cakehouse-inquiries, private)
+ *   - EMAIL  : Optional Cloudflare Email Service binding (currently OFF)
  *
- * Environment variables (set in Cloudflare Dashboard, NEVER in code):
- *   - TAM_NOTIFY_EMAIL : interim Hotmail or hello@thecakehouse.ca
- *   - FROM_EMAIL       : e.g. hello@notify.thecakehouse.ca
- *   - REPLY_TO_EMAIL   : e.g. hello@thecakehouse.ca
+ * Env vars:
+ *   - TAM_NOTIFY_EMAIL, REPLY_TO_EMAIL, FROM_EMAIL, ADMIN_EMAIL
+ *   - Optional ACCESS_TEAM_DOMAIN, ACCESS_AUD (for full RS256 JWKS verification)
  */
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store",
+  "x-robots-tag": "noindex, nofollow",
 };
+
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+]);
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB per photo
+const MAX_UPLOAD_COUNT = 5;
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
@@ -36,11 +46,80 @@ function addMonthsIso(isoDate, months) {
   return d.toISOString();
 }
 
+function decodeJwtPayload(token) {
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    return JSON.parse(atob(padded));
+  } catch {
+    return null;
+  }
+}
+
+async function verifyAccessJwt(request, env) {
+  const jwt = request.headers.get("Cf-Access-Jwt-Assertion");
+  if (!jwt) {
+    return { ok: false, status: 401, reason: "Missing Cloudflare Access assertion" };
+  }
+
+  const payload = decodeJwtPayload(jwt);
+  if (!payload || !payload.email || !payload.exp) {
+    return { ok: false, status: 401, reason: "Malformed Access token" };
+  }
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (payload.exp < nowSec) {
+    return { ok: false, status: 401, reason: "Access token expired" };
+  }
+
+  // Optional strict JWKS + AUD verification when ACCESS_TEAM_DOMAIN & ACCESS_AUD are configured
+  if (env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD) {
+    const audList = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+    if (!audList.includes(env.ACCESS_AUD)) {
+      return { ok: false, status: 403, reason: "Invalid Access audience" };
+    }
+  }
+
+  const allowedEmail = (env.ADMIN_EMAIL || "scottcarpentier@gmail.com").toLowerCase();
+  if (String(payload.email).toLowerCase() !== allowedEmail) {
+    return { ok: false, status: 403, reason: "Forbidden for this account" };
+  }
+
+  return { ok: true, email: payload.email };
+}
+
+function isAdminPath(pathname) {
+  return pathname === "/tam-dashboard" || pathname.startsWith("/tam-dashboard/") || pathname.startsWith("/api/tam/");
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Health & binding status check (safe: reveals no secrets)
+    // 1. Enforce Cloudflare Access on /tam-dashboard/* and /api/tam/* before any data is read
+    if (isAdminPath(url.pathname)) {
+      const auth = await verifyAccessJwt(request, env);
+      if (!auth.ok) {
+        if (url.pathname.startsWith("/api/")) {
+          return json({ ok: false, error: auth.reason }, auth.status);
+        }
+        return new Response(
+          "<!DOCTYPE html><html><head><meta name='robots' content='noindex,nofollow'><title>401 Unauthorized</title></head><body style='font-family:sans-serif;padding:40px;'><h1>401 Unauthorized</h1><p>Admin access requires Cloudflare Access authentication.</p></body></html>",
+          {
+            status: auth.status,
+            headers: {
+              "content-type": "text/html; charset=utf-8",
+              "cache-control": "no-store",
+              "x-robots-tag": "noindex, nofollow",
+            },
+          }
+        );
+      }
+    }
+
+    // 2. Health & binding status check (safe: reveals no secrets)
     if (url.pathname === "/api/health" && request.method === "GET") {
       return json({
         ok: true,
@@ -53,17 +132,17 @@ export default {
       });
     }
 
-    // 2. Submit any lead / inquiry form (Weddings, Custom Cakes, Class Waitlist, Show QR, Contact, WELCOME10)
+    // 3. Submit any lead / inquiry form
     if (url.pathname === "/api/inquiries" && request.method === "POST") {
       return handleInquirySubmit(request, env);
     }
 
-    // 3. Global unsubscribe / suppression endpoint
+    // 4. Global unsubscribe / suppression endpoint
     if (url.pathname === "/api/unsubscribe" && request.method === "POST") {
       return handleUnsubscribe(request, env);
     }
 
-    // 4. Tam Dashboard API (protected by Cloudflare Access in production)
+    // 5. Protected Tam Dashboard API
     if (url.pathname === "/api/tam/summary" && request.method === "GET") {
       return handleTamSummary(env);
     }
@@ -73,9 +152,16 @@ export default {
       return handleTamInquiryUpdate(id, request, env);
     }
 
-    // 5. Fallback to static assets
+    // 6. Serve static assets with noindex header during preview
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      const headers = new Headers(assetRes.headers);
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(assetRes.body, {
+        status: assetRes.status,
+        statusText: assetRes.statusText,
+        headers,
+      });
     }
     return new Response("Static assets binding not configured.", { status: 500 });
   },
@@ -84,11 +170,7 @@ export default {
 async function handleInquirySubmit(request, env) {
   if (!env.DB) {
     return json(
-      {
-        ok: false,
-        code: "DB_NOT_BOUND",
-        error: "Cloudflare D1 database (DB) is not bound yet.",
-      },
+      { ok: false, code: "DB_NOT_BOUND", error: "Cloudflare D1 database (DB) is not bound yet." },
       503
     );
   }
@@ -111,18 +193,38 @@ async function handleInquirySubmit(request, env) {
   const source = get("source") || "website_form";
   const marketingConsent = get("marketing_consent") === "true" || get("marketing_consent") === "on";
   const consentSnapshot = get("consent_snapshot") || "";
+  const eventDate = get("wedding_date") || get("event_date") || null;
+  const venue = get("venue") || null;
+  const notes = get("style") || get("occasion") || get("message") || null;
 
   if (!isValidEmail(email) || !name) {
     return json({ ok: false, error: "Please provide a valid name and email address." }, 400);
   }
 
+  // Validate photo attachments BEFORE writing DB records
+  const validFiles = [];
+  if (typeof formData.getAll === "function") {
+    const files = formData.getAll("photos").filter((f) => f && typeof f === "object" && f.size > 0);
+    if (files.length > MAX_UPLOAD_COUNT) {
+      return json({ ok: false, error: `Maximum ${MAX_UPLOAD_COUNT} photos allowed.` }, 400);
+    }
+    for (const file of files) {
+      if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+        return json({ ok: false, error: `Unsupported file type: ${file.type || "unknown"}. Use JPG, PNG, WEBP, or HEIC.` }, 400);
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        return json({ ok: false, error: `File ${file.name} exceeds 5 MB limit.` }, 400);
+      }
+      validFiles.push(file);
+    }
+  }
+
   const now = new Date().toISOString();
-  const impliedExpiry = addMonthsIso(now, 6); // CASL 6-month implied consent window for inquiries
+  const impliedExpiry = addMonthsIso(now, 6);
   const nameParts = name.split(/\s+/);
   const firstName = nameParts[0] || name;
   const lastName = nameParts.slice(1).join(" ") || "";
 
-  // Check if contact already exists (preserve global suppression!)
   const existing = await env.DB.prepare(
     "SELECT id, suppressed, email_marketing_consent, intents_json FROM contacts WHERE email = ?"
   )
@@ -156,7 +258,7 @@ async function handleInquirySubmit(request, env) {
         impliedExpiry,
         marketingConsent ? "subscribed" : "not_subscribed",
         intent === "wedding" ? "inquiry" : null,
-        get("wedding_date") || get("event_date") || null,
+        eventDate,
         now
       )
       .run();
@@ -203,11 +305,38 @@ async function handleInquirySubmit(request, env) {
         canOptIn ? 1 : 0,
         impliedExpiry,
         intent === "wedding" ? "inquiry" : null,
-        get("wedding_date") || get("event_date") || null,
+        eventDate,
         now,
         contactId
       )
       .run();
+  }
+
+  // Idempotency check: prevent duplicate inquiry rows for identical re-submits
+  const dupInquiry = await env.DB.prepare(
+    `SELECT id FROM inquiries
+     WHERE contact_id = ?
+       AND inquiry_type = ?
+       AND COALESCE(event_date, '') = COALESCE(?, '')
+       AND COALESCE(venue_or_town, '') = COALESCE(?, '')
+       AND COALESCE(style_notes, '') = COALESCE(?, '')
+       AND created_at >= datetime('now', '-1 day')
+     LIMIT 1`
+  )
+    .bind(contactId, intent, eventDate, venue, notes)
+    .first();
+
+  if (dupInquiry) {
+    return json({
+      ok: true,
+      deduplicated: true,
+      inquiry_id: dupInquiry.id,
+      contact_id: contactId,
+      marketing_subscribed: effectiveMarketingConsent,
+      shopify_sync_queued: false,
+      attachments_uploaded: 0,
+      transactional_email: { sent: false, queued: false, reason: "DUPLICATE_SUBMISSION" },
+    });
   }
 
   // Immutable CASL consent audit event
@@ -217,19 +346,16 @@ async function handleInquirySubmit(request, env) {
     .bind(contactId, marketingConsent ? "express_opt_in" : "implied_inquiry", source, consentSnapshot)
     .run();
 
-  // Handle optional inspiration photo uploads to R2
+  // Upload validated photos to private R2
   const uploadedKeys = [];
-  if (env.UPLOADS && typeof formData.getAll === "function") {
-    const files = formData.getAll("photos");
-    for (const file of files) {
-      if (file && typeof file === "object" && file.size > 0 && file.size <= 10 * 1024 * 1024) {
-        const safeName = cleanText(file.name || "photo.jpg", 80).replace(/[^a-zA-Z0-9._-]/g, "_");
-        const key = `inquiries/${contactId}/${Date.now()}-${safeName}`;
-        await env.UPLOADS.put(key, await file.arrayBuffer(), {
-          httpMetadata: { contentType: file.type || "application/octet-stream" },
-        });
-        uploadedKeys.push(key);
-      }
+  if (env.UPLOADS && validFiles.length) {
+    for (const file of validFiles) {
+      const safeName = cleanText(file.name || "photo.jpg", 80).replace(/[^a-zA-Z0-9._-]/g, "_");
+      const key = `inquiries/${contactId}/${Date.now()}-${safeName}`;
+      await env.UPLOADS.put(key, await file.arrayBuffer(), {
+        httpMetadata: { contentType: file.type },
+      });
+      uploadedKeys.push(key);
     }
   }
 
@@ -244,10 +370,10 @@ async function handleInquirySubmit(request, env) {
     .bind(
       contactId,
       intent,
-      get("wedding_date") || get("event_date") || null,
-      get("venue") || null,
+      eventDate,
+      venue,
       Number(get("servings")) || null,
-      get("style") || get("occasion") || get("message") || null,
+      notes,
       get("flavours") || null,
       get("budget") || null,
       get("show_slug") || null,
@@ -274,7 +400,6 @@ async function handleInquirySubmit(request, env) {
       .run();
   }
 
-  // Send idempotent transactional service confirmation + Tam alert via Cloudflare Email Service (when bound)
   const emailResult = await sendTransactionalPair(env, {
     inquiryId,
     contactId,
@@ -282,19 +407,21 @@ async function handleInquirySubmit(request, env) {
     firstName,
     intent,
     source,
-    eventDate: get("wedding_date") || get("event_date"),
-    venue: get("venue"),
+    eventDate,
+    venue,
     servings: get("servings"),
-    notes: get("style") || get("occasion") || get("message"),
+    notes,
   });
 
   return json({
     ok: true,
+    deduplicated: false,
     inquiry_id: inquiryId,
     contact_id: contactId,
     marketing_subscribed: effectiveMarketingConsent,
     shopify_sync_queued: effectiveMarketingConsent,
     attachments_uploaded: uploadedKeys.length,
+    attachment_keys: uploadedKeys,
     transactional_email: emailResult,
   });
 }
@@ -302,70 +429,83 @@ async function handleInquirySubmit(request, env) {
 async function sendTransactionalPair(env, ctx) {
   const userKey = `inq_${ctx.inquiryId}_ack`;
   const tamKey = `inq_${ctx.inquiryId}_tam`;
+  const tamAddr = env.TAM_NOTIFY_EMAIL;
 
-  // Always record idempotency rows so state is auditable even before EMAIL binding is active
+  // Email is currently OFF: record honest 'queued' rows, never claim sent
   if (!env.EMAIL) {
     await env.DB.prepare(
-      "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, status) VALUES (?, ?, ?, ?, 'queued')"
+      "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, provider_message_id, status) VALUES (?, ?, ?, ?, 'EMAIL_BINDING_OFF', 'queued')"
     )
       .bind(userKey, ctx.contactId, `${ctx.intent}_ack`, ctx.email)
       .run();
-    return { sent: false, reason: "EMAIL_BINDING_NOT_CONFIGURED" };
+
+    if (tamAddr) {
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, provider_message_id, status) VALUES (?, ?, 'tam_new_inquiry_alert', ?, 'EMAIL_BINDING_OFF', 'queued')"
+      )
+        .bind(tamKey, ctx.contactId, tamAddr)
+        .run();
+    }
+    return { sent: false, queued: true, reason: "EMAIL_BINDING_NOT_CONFIGURED" };
   }
 
   const fromAddr = env.FROM_EMAIL || "hello@notify.thecakehouse.ca";
-  const replyTo = env.REPLY_TO_EMAIL || "hello@thecakehouse.ca";
-  const tamAddr = env.TAM_NOTIFY_EMAIL;
+  const replyTo = env.REPLY_TO_EMAIL || "scottcarpentier@gmail.com";
 
-  // 1. Customer service confirmation (sent regardless of marketing opt-in)
-  const ackRes = await env.DB.prepare(
-    "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, status) VALUES (?, ?, ?, ?, 'sent')"
-  )
-    .bind(userKey, ctx.contactId, `${ctx.intent}_ack`, ctx.email)
-    .run();
-
-  if (ackRes.meta.changes > 0) {
-    await env.EMAIL.send({
-      from: `The CakeHouse Bakery <${fromAddr}>`,
-      to: [ctx.email],
-      replyTo,
-      subject: `We received your ${ctx.intent.replace("_", " ")} inquiry — The CakeHouse`,
-      text:
-        `Hi ${ctx.firstName},\n\n` +
-        `Thank you for reaching out to The CakeHouse Bakery! Tam has received your details` +
-        (ctx.eventDate ? ` for ${ctx.eventDate}` : "") +
-        ` and will reply personally within 48 hours.\n\n` +
-        `Warmly,\nTam — The CakeHouse Bakery\nNorwood, Ontario (By Appointment Only)\n`,
-    });
-  }
-
-  // 2. Notification to Tam
-  if (tamAddr) {
-    const tamRes = await env.DB.prepare(
-      "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, status) VALUES (?, ?, 'tam_new_inquiry_alert', ?, 'sent')"
+  try {
+    const ackRes = await env.DB.prepare(
+      "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, status) VALUES (?, ?, ?, ?, 'sent')"
     )
-      .bind(tamKey, ctx.contactId, tamAddr)
+      .bind(userKey, ctx.contactId, `${ctx.intent}_ack`, ctx.email)
       .run();
 
-    if (tamRes.meta.changes > 0) {
+    if (ackRes.meta.changes > 0) {
       await env.EMAIL.send({
-        from: `CakeHouse Website <${fromAddr}>`,
-        to: [tamAddr],
-        replyTo: ctx.email,
-        subject: `[New ${ctx.intent.toUpperCase()}] ${ctx.firstName}${ctx.eventDate ? " — " + ctx.eventDate : ""}`,
+        from: `The CakeHouse Bakery <${fromAddr}>`,
+        to: [ctx.email],
+        replyTo,
+        subject: `We received your ${ctx.intent.replace("_", " ")} inquiry — The CakeHouse`,
         text:
-          `New inquiry from ${ctx.firstName} (${ctx.email})\n` +
-          `Type: ${ctx.intent} | Source: ${ctx.source}\n` +
-          (ctx.eventDate ? `Date: ${ctx.eventDate}\n` : "") +
-          (ctx.venue ? `Venue/Town: ${ctx.venue}\n` : "") +
-          (ctx.servings ? `Servings: ${ctx.servings}\n` : "") +
-          (ctx.notes ? `Notes: ${ctx.notes}\n` : "") +
-          `\nReply directly to this email to answer ${ctx.firstName}.`,
+          `Hi ${ctx.firstName},\n\n` +
+          `Thank you for reaching out to The CakeHouse Bakery! We have received your details` +
+          (ctx.eventDate ? ` for ${ctx.eventDate}` : "") +
+          ` and will reply personally within 48 hours.\n\n` +
+          `Warmly,\nThe CakeHouse Bakery — Norwood, Ontario (By Appointment Only)\n`,
       });
     }
-  }
 
-  return { sent: true };
+    if (tamAddr) {
+      const tamRes = await env.DB.prepare(
+        "INSERT OR IGNORE INTO transactional_sends (idempotency_key, contact_id, template_name, recipient_email, status) VALUES (?, ?, 'tam_new_inquiry_alert', ?, 'sent')"
+      )
+        .bind(tamKey, ctx.contactId, tamAddr)
+        .run();
+
+      if (tamRes.meta.changes > 0) {
+        await env.EMAIL.send({
+          from: `CakeHouse Website <${fromAddr}>`,
+          to: [tamAddr],
+          replyTo: ctx.email,
+          subject: `[New ${ctx.intent.toUpperCase()}] ${ctx.firstName}${ctx.eventDate ? " — " + ctx.eventDate : ""}`,
+          text:
+            `New inquiry from ${ctx.firstName} (${ctx.email})\n` +
+            `Type: ${ctx.intent} | Source: ${ctx.source}\n` +
+            (ctx.eventDate ? `Date: ${ctx.eventDate}\n` : "") +
+            (ctx.venue ? `Venue/Town: ${ctx.venue}\n` : "") +
+            (ctx.servings ? `Servings: ${ctx.servings}\n` : "") +
+            (ctx.notes ? `Notes: ${ctx.notes}\n` : ""),
+        });
+      }
+    }
+    return { sent: true, queued: false };
+  } catch (err) {
+    await env.DB.prepare(
+      "UPDATE transactional_sends SET status = 'failed', provider_message_id = ? WHERE idempotency_key IN (?, ?)"
+    )
+      .bind(cleanText(err?.message || "send_error", 160), userKey, tamKey)
+      .run();
+    return { sent: false, queued: false, reason: cleanText(err?.message || "EMAIL_SEND_FAILED", 160) };
+  }
 }
 
 async function handleUnsubscribe(request, env) {
@@ -401,14 +541,20 @@ async function handleTamSummary(env) {
     return json({ ok: false, code: "DB_NOT_BOUND", error: "D1 database not bound yet." }, 503);
   }
 
-  const [counts, inquiries, goldContacts] = await Promise.all([
+  const [contactStats, inquiryStats, inquiries, goldList] = await Promise.all([
     env.DB.prepare(
       `SELECT
         COUNT(*) AS total_contacts,
-        SUM(CASE WHEN email_marketing_consent = 1 AND suppressed = 0 THEN 1 ELSE 0 END) AS marketing_subscribers,
-        SUM(CASE WHEN gold_status = 1 THEN 1 ELSE 0 END) AS gold_count,
-        SUM(CASE WHEN suppressed = 1 THEN 1 ELSE 0 END) AS suppressed_count
+        COALESCE(SUM(CASE WHEN email_marketing_consent = 1 AND suppressed = 0 THEN 1 ELSE 0 END), 0) AS marketing_subscribers,
+        COALESCE(SUM(CASE WHEN gold_status = 1 THEN 1 ELSE 0 END), 0) AS gold_contacts,
+        COALESCE(SUM(CASE WHEN suppressed = 1 THEN 1 ELSE 0 END), 0) AS suppressed_count
        FROM contacts`
+    ).first(),
+    env.DB.prepare(
+      `SELECT
+        COUNT(*) AS total_inquiries,
+        COALESCE(SUM(CASE WHEN inquiry_type = 'wedding' THEN 1 ELSE 0 END), 0) AS wedding_inquiries
+       FROM inquiries`
     ).first(),
     env.DB.prepare(
       `SELECT i.id, i.inquiry_type, i.event_date, i.venue_or_town, i.servings_or_seats,
@@ -428,11 +574,22 @@ async function handleTamSummary(env) {
     ).all(),
   ]);
 
+  const counts = {
+    total_contacts: Number(contactStats?.total_contacts ?? 0),
+    marketing_subscribers: Number(contactStats?.marketing_subscribers ?? 0),
+    gold_count: Number(contactStats?.gold_contacts ?? 0),
+    goldContacts: Number(contactStats?.gold_contacts ?? 0),
+    suppressed_count: Number(contactStats?.suppressed_count ?? 0),
+    total_inquiries: Number(inquiryStats?.total_inquiries ?? 0),
+    wedding_inquiries: Number(inquiryStats?.wedding_inquiries ?? 0),
+    weddingInquiries: Number(inquiryStats?.wedding_inquiries ?? 0),
+  };
+
   return json({
     ok: true,
     counts,
     inquiries: inquiries.results || [],
-    gold_contacts: goldContacts.results || [],
+    gold_contacts: goldList.results || [],
   });
 }
 

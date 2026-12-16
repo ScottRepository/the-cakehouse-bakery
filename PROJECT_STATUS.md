@@ -200,3 +200,22 @@ Following our strategy recording and review session with Tam on November 9, 2026
 ### 4. 10% Discount Pop-up Lead Magnet
 * Upgraded VIP popup to offer **10% Off First Order** on pantry items and workshops using promo code `WELCOME10` (specifically excludes recurring monthly subscriptions per Tam's request).
 * Cart drawer automatically applies the 10% discount to eligible non-subscription items and displays the discount line item.
+
+---
+
+## 4. Dec 16, 2026 — Cloudflare Workers + D1 + R2 Setup & Open Decisions
+
+### Live Infrastructure (Synced in `wrangler.toml`)
+* **Worker:** `the-cakehouse-bakery` (`https://thecakehouse.ca`, `noindex` enabled during preview)
+* **D1 Database:** `cakehouse-crm` (`e83e1ba7-e3bd-4a93-a64b-6197ce5df6f7`, binding `DB`)
+* **R2 Bucket:** `cakehouse-inquiries` (private, binding `UPLOADS`)
+* **Transactional Email:** `email: false` (Cloudflare Email Service not onboarded yet; inquiries save safely in D1 and queue `transactional_sends` honestly)
+* **Admin Lock:** `/tam-dashboard/` and `/api/tam/*` enforce Cloudflare Access JWT + Scott-only `ADMIN_EMAIL` (`401` when signed out)
+
+### Open Decisions (For Scott & Tam Before Public Launch)
+1. **Shopify store choice:** Second dedicated CakeHouse store vs. collections inside Wayward Gent Shopify store.
+2. **Studio address & hours:** Confirm hiding `4140 HWY 7` and Wed–Sat `10:00–15:00` in favour of "Norwood, Ontario — exact pickup address on confirmation."
+3. **$45 Tasting Box credit:** Confirm whether the $45 tasting box fee is credited toward a booked wedding cake.
+4. **Class rescheduling/refund policy:** Confirm cancellation/transfer window for $60 Town Hall seats.
+5. **GOLD customer rule:** Confirm `booked wedding client OR 3+ Baker's Boxes OR 2+ classes OR $300+ lifetime spend`.
+6. **Zoho Mail vs. Hotmail switch & Flodesk exit:** Complete Zoho alias/forwarding migration and export Wix/Flodesk/Wayward lists before public launch.

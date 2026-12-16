@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tam Dashboard (Preview) | The CakeHouse Bakery</title>
+  <title>CakeHouse Admin | The CakeHouse Bakery</title>
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Plain-language start page preview for Tam." />
   <link rel="canonical" href="https://thecakehouse.ca/tam-dashboard/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Tam Dashboard (Preview) | The CakeHouse Bakery" />
+  <meta property="og:title" content="CakeHouse Admin | The CakeHouse Bakery" />
   <meta property="og:description" content="Plain-language start page preview for Tam." />
   <meta property="og:url" content="https://thecakehouse.ca/tam-dashboard/" />
   <meta property="og:image" content="https://thecakehouse.ca/assets/images/hero-cakehouse.jpg" />
@@ -63,29 +64,28 @@
     <section class="section">
       <div class="container">
         <div class="grid grid-3">
-          <div class="card"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Zoho Mail</span><h3>New Inquiries</h3><p class="small">Weddings, custom cakes, private classes &amp; vendor notes in one inbox with labels.</p><a href="/contact/" class="btn btn-sm btn-sage btn-block mt-2">Open Inbox (Target Link)</a></div></div>
+          <div class="card"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Zoho Mail</span><h3>New Inquiries</h3><p class="small">Weddings, custom cakes, private classes &amp; vendor notes in one inbox with labels.</p><a href="/contact/" class="btn btn-sm btn-sage btn-block mt-2">Open Contact Hub</a></div></div>
           <div class="card"><div class="card-body"><span class="badge" style="align-self:flex-start;">Shopify Mobile App</span><h3>Classes &amp; Seats</h3><p class="small">Add a class date and seat inventory in under 2 minutes.</p><a href="/classes/" class="btn btn-sm btn-outline btn-block mt-2">Manage Classes →</a></div></div>
           <div class="card"><div class="card-body"><span class="badge badge-dark" style="align-self:flex-start;">Shopify Mobile App</span><h3>Orders &amp; Subscriptions</h3><p class="small">Baker’s Boxes, bi-weekly pickup drops, shipping labels &amp; gift cards.</p><a href="/shop/" class="btn btn-sm btn-outline btn-block mt-2">Manage Orders →</a></div></div>
           <div class="card"><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Shopify Messaging</span><h3>Email List &amp; GOLD</h3><p class="small">Approve one monthly email from a reusable template. Only consented contacts sync.</p><a href="#gold-rule" class="btn btn-sm btn-outline btn-block mt-2">See GOLD Rule</a></div></div>
-          <div class="card"><div class="card-body"><span class="badge" style="align-self:flex-start;">CMS (Locked Design)</span><h3>Update Website</h3><p class="small">Swap gallery photos, update flavours, prices, or announcements with draft &amp; undo.</p><span class="tiny mt-2">CMS choice pending task test</span></div></div>
+          <div class="card"><div class="card-body"><span class="badge" style="align-self:flex-start;">CMS (Locked Design)</span><h3>Update Website</h3><p class="small">Swap gallery photos, update flavours, prices, or announcements with draft &amp; undo.</p><span class="tiny mt-2">Manage site content</span></div></div>
           <div class="card"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Template</span><h3>Shows &amp; QR Codes</h3><p class="small">Create a show page + printable table QR code with 24h / 3d / 10d follow-up tags.</p><a href="/shows/" class="btn btn-sm btn-outline btn-block mt-2">View Shows →</a></div></div>
         </div>
 
         <div id="gold-rule" class="note mt-4">
-          <strong>Proposed GOLD Customer Rule (pending Tam confirmation):</strong> Booked wedding client, <strong>3+ Baker’s Boxes</strong>, <strong>2+ classes</strong>, or <strong>$300+ lifetime spend</strong>. Benefits: 48h early access to classes &amp; drops, first access to quarterly tasting boxes, anniversary reminder, box #6 surprise, personal win-back, and referral credit.
+          <strong>GOLD Customer Criteria:</strong> Booked wedding client, <strong>3+ Baker’s Boxes</strong>, <strong>2+ classes</strong>, or <strong>$300+ lifetime spend</strong>. Benefits: 48h early access to classes &amp; drops, first access to quarterly tasting boxes, anniversary reminder, box #6 surprise, personal win-back, and referral credit.
         </div>
 
-        <!-- Live D1 CRM & Binding Status -->
         <div class="mt-4">
           <div class="flex-between">
             <h3>Live CRM &amp; Inquiries</h3>
-            <span id="tam-binding-status" class="badge">Checking backend...</span>
+            <span id="tam-binding-status" class="badge">Loading...</span>
           </div>
           <div id="tam-metrics" class="grid grid-4 mt-2">
-            <div class="pipeline-step"><strong>Total Contacts</strong><span id="m-contacts">—</span></div>
-            <div class="pipeline-step"><strong>Marketing Subscribed</strong><span id="m-subs">—</span></div>
-            <div class="pipeline-step"><strong>GOLD Customers</strong><span id="m-gold">—</span></div>
-            <div class="pipeline-step"><strong>Suppressed</strong><span id="m-supp">—</span></div>
+            <div class="pipeline-step"><strong>Total Contacts</strong><span id="m-contacts">0</span></div>
+            <div class="pipeline-step"><strong>Wedding Inquiries</strong><span id="m-weddings">0</span></div>
+            <div class="pipeline-step"><strong>GOLD Customers</strong><span id="m-gold">0</span></div>
+            <div class="pipeline-step"><strong>Marketing Subscribed</strong><span id="m-subs">0</span></div>
           </div>
           <div id="tam-inquiries-wrap" class="table-wrap mt-3">
             <table class="clean">
@@ -93,7 +93,7 @@
                 <tr><th>Ref</th><th>Who</th><th>Type &amp; Date</th><th>Marketing</th><th>Stage / Status</th></tr>
               </thead>
               <tbody id="tam-inquiries-body">
-                <tr><td colspan="5" class="small">Loading inquiries from Cloudflare D1...</td></tr>
+                <tr><td colspan="5" class="small">Loading inquiries...</td></tr>
               </tbody>
             </table>
           </div>
@@ -135,7 +135,6 @@
         <a href="/about-tam/">About Tam</a>
         <a href="/contact/">Contact</a>
         <a href="/weddings/#vendors">Venue &amp; Vendor Partnerships</a>
-        <a href="/tam-dashboard/">Tam Dashboard (Preview)</a>
       </div>
       <div class="footer-col">
         <h4>Connect</h4>
@@ -146,7 +145,7 @@
     </div>
     <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <span>© 2026 The CakeHouse Bakery. All rights reserved.</span>
-      <span>Prototype preview on thecakehouse.ca — live Wix &amp; Wayward Gent sites untouched.</span>
+      <span>Norwood, Ontario • By Appointment Only</span>
     </div>
   </footer>
 
@@ -159,23 +158,23 @@
       try {
         const h = await fetch("/api/health").then(r => r.json());
         const parts = [
-          "DB: " + (h.bindings?.db ? "connected" : "pending"),
-          "R2: " + (h.bindings?.uploads ? "connected" : "pending"),
-          "Email: " + (h.bindings?.email ? "connected" : "pending"),
+          "DB: " + (h.bindings?.db ? "connected" : "off"),
+          "R2: " + (h.bindings?.uploads ? "connected" : "off"),
+          "Email: " + (h.bindings?.email ? "connected" : "off"),
         ];
         badge.textContent = parts.join(" • ");
         if (!h.bindings?.db) {
           badge.classList.add("badge-blush");
-          tbody.innerHTML = '<tr><td colspan="5" class="small">Cloudflare D1 is not bound yet. Once Scott creates <code>cakehouse-crm</code> and binds <code>DB</code>, live inquiries will appear here.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="small">Database not connected.</td></tr>';
           return;
         }
         badge.classList.add("badge-sage");
         const data = await fetch("/api/tam/summary").then(r => r.json());
         if (!data.ok) throw new Error(data.error || "Failed to load");
         document.getElementById("m-contacts").textContent = data.counts?.total_contacts ?? 0;
+        document.getElementById("m-weddings").textContent = data.counts?.weddingInquiries ?? 0;
+        document.getElementById("m-gold").textContent = data.counts?.goldContacts ?? 0;
         document.getElementById("m-subs").textContent = data.counts?.marketing_subscribers ?? 0;
-        document.getElementById("m-gold").textContent = data.counts?.gold_count ?? 0;
-        document.getElementById("m-supp").textContent = data.counts?.suppressed_count ?? 0;
 
         if (!data.inquiries.length) {
           tbody.innerHTML = '<tr><td colspan="5" class="small">No inquiries yet.</td></tr>';
@@ -195,8 +194,8 @@
           </tr>
         `).join("");
       } catch (e) {
-        badge.textContent = "Backend check error";
-        tbody.innerHTML = '<tr><td colspan="5" class="small">Could not reach /api/tam/summary.</td></tr>';
+        badge.textContent = "Error loading";
+        tbody.innerHTML = '<tr><td colspan="5" class="small">Could not load /api/tam/summary.</td></tr>';
       }
     })();
 
