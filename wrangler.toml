@@ -15,6 +15,8 @@ TAM_NOTIFY_EMAIL = "scottcarpentier@gmail.com"
 REPLY_TO_EMAIL = "scottcarpentier@gmail.com"
 FROM_EMAIL = "hello@notify.thecakehouse.ca"
 ADMIN_EMAIL = "scottcarpentier@gmail.com"
+ACCESS_TEAM_DOMAIN = "ancient-flower-be6a.cloudflareaccess.com"
+ACCESS_AUD = "53ef5cab01b4d16d8749eaa53de13a54386b0e040860b3d68892934129b55c86"
 
 [[d1_databases]]
 binding = "DB"

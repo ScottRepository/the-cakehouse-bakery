@@ -6,3 +6,5 @@ PROJECT_STATUS.md
 wrangler.toml
 .assetsignore
 tam-dashboard
+tests
+package.json

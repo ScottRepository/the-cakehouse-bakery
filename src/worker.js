@@ -13,6 +13,7 @@
  */
 
 import { ADMIN_HTML } from "./admin-html.js";
+import { verifyAccessJwt } from "./auth.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -46,50 +47,6 @@ function addMonthsIso(isoDate, months) {
   const d = new Date(isoDate);
   d.setUTCMonth(d.getUTCMonth() + months);
   return d.toISOString();
-}
-
-function decodeJwtPayload(token) {
-  try {
-    const parts = token.split(".");
-    if (parts.length !== 3) return null;
-    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
-    return JSON.parse(atob(padded));
-  } catch {
-    return null;
-  }
-}
-
-async function verifyAccessJwt(request, env) {
-  const jwt = request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!jwt) {
-    return { ok: false, status: 401, reason: "Missing Cloudflare Access assertion" };
-  }
-
-  const payload = decodeJwtPayload(jwt);
-  if (!payload || !payload.email || !payload.exp) {
-    return { ok: false, status: 401, reason: "Malformed Access token" };
-  }
-
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (payload.exp < nowSec) {
-    return { ok: false, status: 401, reason: "Access token expired" };
-  }
-
-  // Optional strict JWKS + AUD verification when ACCESS_TEAM_DOMAIN & ACCESS_AUD are configured
-  if (env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD) {
-    const audList = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-    if (!audList.includes(env.ACCESS_AUD)) {
-      return { ok: false, status: 403, reason: "Invalid Access audience" };
-    }
-  }
-
-  const allowedEmail = (env.ADMIN_EMAIL || "scottcarpentier@gmail.com").toLowerCase();
-  if (String(payload.email).toLowerCase() !== allowedEmail) {
-    return { ok: false, status: 403, reason: "Forbidden for this account" };
-  }
-
-  return { ok: true, email: payload.email };
 }
 
 function isAdminPath(pathname) {
@@ -574,7 +531,7 @@ async function handleTamSummary(env) {
               c.first_name, c.last_name, c.email, c.wedding_stage, c.email_marketing_consent
        FROM inquiries i
        JOIN contacts c ON c.id = i.contact_id
-       ORDER BY i.created_at DESC
+       ORDER BY i.created_at DESC, i.id DESC
        LIMIT 30`
     ).all(),
     env.DB.prepare(
