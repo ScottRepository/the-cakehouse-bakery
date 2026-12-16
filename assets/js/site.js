@@ -47,48 +47,79 @@
     });
   };
 
-  // Generic CRM dry-run submission handler (CASL consent split)
+  // Generic CRM submission handler (posts to /api/inquiries with CASL consent split)
   window.handleLeadForm = function (form, opts) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
       const fd = new FormData(form);
-      const marketingOptIn = form.querySelector("[data-marketing-consent]")?.checked === true;
+      const consentEl = form.querySelector("[data-marketing-consent]");
+      const marketingOptIn = consentEl?.checked === true;
+      const consentLabel = consentEl?.parentElement?.innerText?.trim() || "";
+      fd.set("intent", opts.intent);
+      fd.set("source", opts.source);
+      fd.set("marketing_consent", marketingOptIn ? "true" : "false");
+      fd.set("consent_snapshot", consentLabel.slice(0, 400));
+
       const email = fd.get("email") || "(none)";
       const name = fd.get("name") || fd.get("first_name") || "Friend";
-      const fileInput = form.querySelector('input[type="file"]');
-      const fileCount = fileInput && fileInput.files ? fileInput.files.length : 0;
-
-      const payload = {
-        brand: "cakehouse",
-        intent: opts.intent,
-        source: opts.source,
-        source_date: new Date().toISOString(),
-        email,
-        marketing_consent: marketingOptIn,
-        consent_type: marketingOptIn ? "express" : "implied_inquiry",
-        shopify_sync: marketingOptIn ? "sync_as_subscribed" : "do_not_subscribe",
-        transactional_email: opts.transactionalTemplate,
-        attachments_selected: fileCount,
-      };
-      console.info("[CakeHouse Prototype CRM Payload — Dry Run]", payload);
-
       const box = form.parentElement.querySelector(".form-result");
-      if (box) {
-        box.innerHTML =
-          `<strong>✓ ${opts.confirmTitle || "Inquiry received (prototype preview)"}</strong><br>` +
-          `Thank you, ${escapeHtml(String(name))}. In production:<br>` +
-          `• <strong>Service email</strong> (<code>${opts.transactionalTemplate}</code>) goes to <code>${escapeHtml(String(email))}</code> and Tam is notified.<br>` +
-          `• <strong>CRM tag:</strong> <code>${opts.source}</code> (intent: <code>${opts.intent}</code>).<br>` +
-          `• <strong>Marketing consent:</strong> ${
-            marketingOptIn
-              ? "<strong>OPTED IN</strong> — syncs to Shopify Messaging as subscribed."
-              : "<strong>NOT opted in</strong> — service replies only; never marked subscribed in Shopify."
-          }` +
-          (fileCount ? `<br>• <strong>${fileCount}</strong> inspiration photo(s) queued for private R2 upload.` : "");
-        box.classList.add("show");
+
+      try {
+        const res = await fetch("/api/inquiries", { method: "POST", body: fd });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          if (box) {
+            box.innerHTML =
+              `<strong>✓ ${opts.confirmTitle || "Inquiry saved"}</strong> (Ref #${data.inquiry_id})<br>` +
+              `Thank you, ${escapeHtml(String(name))}.<br>` +
+              `• <strong>CRM record:</strong> Contact #${data.contact_id} tagged <code>${opts.source}</code>.<br>` +
+              `• <strong>Marketing consent:</strong> ${
+                data.marketing_subscribed
+                  ? "<strong>OPTED IN</strong> — queued for Shopify Messaging."
+                  : "<strong>NOT opted in</strong> — service replies only; never marked subscribed in Shopify."
+              }<br>` +
+              `• <strong>Service email:</strong> ${
+                data.transactional_email?.sent
+                  ? `Confirmation sent to <code>${escapeHtml(String(email))}</code> &amp; Tam notified.`
+                  : `Queued in D1 (<code>${escapeHtml(data.transactional_email?.reason || "EMAIL pending")}</code>).`
+              }` +
+              (data.attachments_uploaded ? `<br>• <strong>${data.attachments_uploaded}</strong> photo(s) uploaded to R2.` : "");
+            box.classList.add("show");
+          }
+          if (opts.onSuccess) opts.onSuccess(data, form);
+          window.showToast("Saved to CakeHouse CRM.");
+        } else if (res.status === 503 && data.code === "DB_NOT_BOUND") {
+          if (box) {
+            box.innerHTML =
+              `<strong>Preview mode (D1 database not bound yet)</strong><br>` +
+              `Worker endpoint reached, but Cloudflare D1 (<code>DB</code>) is not attached in the dashboard yet. No data was stored or emailed.<br>` +
+              `• Intended intent: <code>${opts.intent}</code> • Source: <code>${opts.source}</code> • Marketing opt-in: <strong>${marketingOptIn ? "YES" : "NO"}</strong>.`;
+            box.classList.add("show");
+          }
+          if (opts.onSuccess) opts.onSuccess(data, form);
+          window.showToast("Preview mode — attach D1 to save live leads.");
+        } else {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+      } catch (err) {
+        if (box) {
+          box.innerHTML = `<strong>Could not submit:</strong> ${escapeHtml(err.message || "Network error")}`;
+          box.classList.add("show");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
       }
-      if (opts.onSuccess) opts.onSuccess(payload, form);
-      window.showToast("Saved in prototype preview (no email sent).");
     });
   };
 
