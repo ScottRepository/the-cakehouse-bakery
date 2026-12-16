@@ -12,6 +12,8 @@
  *   - Optional ACCESS_TEAM_DOMAIN, ACCESS_AUD (for full RS256 JWKS verification)
  */
 
+import { ADMIN_HTML } from "./admin-html.js";
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store",
@@ -116,6 +118,16 @@ export default {
             },
           }
         );
+      }
+      if (url.pathname === "/tam-dashboard" || url.pathname === "/tam-dashboard/") {
+        return new Response(ADMIN_HTML, {
+          status: 200,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store",
+            "x-robots-tag": "noindex, nofollow",
+          },
+        });
       }
     }
 
