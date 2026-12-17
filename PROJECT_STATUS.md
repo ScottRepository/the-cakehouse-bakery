@@ -203,19 +203,23 @@ Following our strategy recording and review session with Tam on November 9, 2026
 
 ---
 
-## 4. Dec 16, 2026 — Cloudflare Workers + D1 + R2 Setup & Open Decisions
+## 4. Dec 16, 2026 (Phase 5) — Reveal-Readiness & Hardening Checklist
 
-### Live Infrastructure (Synced in `wrangler.toml`)
-* **Worker:** `the-cakehouse-bakery` (`https://thecakehouse.ca`, `noindex` enabled during preview)
-* **D1 Database:** `cakehouse-crm` (`e83e1ba7-e3bd-4a93-a64b-6197ce5df6f7`, binding `DB`)
-* **R2 Bucket:** `cakehouse-inquiries` (private, binding `UPLOADS`)
-* **Transactional Email:** `email: false` (Cloudflare Email Service not onboarded yet; inquiries save safely in D1 and queue `transactional_sends` honestly)
-* **Admin Lock:** `/tam-dashboard/` and `/api/tam/*` enforce Cloudflare Access JWT + Scott-only `ADMIN_EMAIL` (`401` when signed out)
+### Verified Production State
+* **Site:** `https://thecakehouse.ca/` (`the-cakehouse-bakery`, `noindex, nofollow` enabled sitewide)
+* **D1 & R2 Clean:** All 5 D1 tables (`contacts`, `inquiries`, `consent_events`, `transactional_sends`, `sync_events`) verified at `0` rows and R2 `cakehouse-inquiries` empty (Dec 16 evening cleanup).
+* **Bindings (`/api/health`):** `db: true`, `uploads: true`, `email: false` (email frozen until reveal).
+* **Admin Auth:** Cloudflare Access (`ancient-flower-be6a.cloudflareaccess.com`) + RS256 JWT verification in `src/auth.js` protecting `/tam-dashboard*` and `/api/tam/*`.
+* **Consent & Sync Semantics:** Non-subscriber inquiries record `service` / `inquiry_service_only` (never marketing granted) and queue `0` sync rows; explicit opt-ins queue `to_marketing_pending_decision` (`cakehouse_pending_store_decision`); `PATCH /api/tam/inquiries/:id` enforces status/stage allowlists, `404` on unknown ID, and zero mass-assignment.
 
-### Open Decisions (For Scott & Tam Before Public Launch)
-1. **Shopify store choice:** Second dedicated CakeHouse store vs. collections inside Wayward Gent Shopify store.
-2. **Studio address & hours:** Confirm hiding `4140 HWY 7` and Wed–Sat `10:00–15:00` in favour of "Norwood, Ontario — exact pickup address on confirmation."
-3. **$45 Tasting Box credit:** Confirm whether the $45 tasting box fee is credited toward a booked wedding cake.
-4. **Class rescheduling/refund policy:** Confirm cancellation/transfer window for $60 Town Hall seats.
-5. **GOLD customer rule:** Confirm `booked wedding client OR 3+ Baker's Boxes OR 2+ classes OR $300+ lifetime spend`.
-6. **Zoho Mail vs. Hotmail switch & Flodesk exit:** Complete Zoho alias/forwarding migration and export Wix/Flodesk/Wayward lists before public launch.
+### Reveal-Readiness & Open Decisions
+1. **Scott manual check:** Test authenticated `PATCH` stage update in `/tam-dashboard/` with one fresh inquiry, then delete that test row.
+2. **Scott decision — `workers.dev` route:** `the-cakehouse-bakery.scottcarpentier.workers.dev` is still enabled (`401` signed-out on admin paths); disable in Cloudflare Dashboard when ready.
+3. **Scott decision — Shopify store choice:** On hold (dedicated CakeHouse Shopify store vs. collections inside Wayward Gent store).
+4. **After-reveal — Email freeze lifted on go-ahead:** Choose transactional email provider (Cloudflare Email Service vs. Resend), configure `notify.` / `news.` DNS, and migrate Tam from Hotmail to Zoho Mail (`hello@thecakehouse.ca`).
+5. **Tam decisions (at/after reveal):**
+   * Public studio address & hours visibility (`4140 HWY 7`, Wed–Sat `10:00–15:00` vs. pickup-on-confirmation only).
+   * Whether the `$45` Tasting Box fee is credited toward a booked wedding cake.
+   * Confirm proposed GOLD customer rule (`booked wedding client OR 3+ Baker's Boxes OR 2+ classes OR $300+ lifetime spend`).
+   * Class rescheduling, cancellation, and refund window (`$60/seat`).
+6. **After-reveal — Migration & Cutover:** Export Wix/Flodesk/Wayward CSVs, Tam 2-minute phone task test, `thecakehousebakery.ca` 301 Bulk Redirects, and cancel Wix only on Scott/Tam's explicit go-ahead.

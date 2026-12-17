@@ -1,6 +1,6 @@
 -- The CakeHouse Bakery — Master Customer Record & CRM Schema (Cloudflare D1)
--- Single source of truth across thecakehouse.ca (Cloudflare) + Shopify.
--- Transactional email uses a separate provider (e.g. Resend); marketing sends use Shopify Messaging only.
+-- Single source of truth across thecakehouse.ca (Cloudflare) + future Shopify store.
+-- Transactional email is frozen (off/queued); marketing sender is pending reveal decision (proposed: Shopify Messaging).
 -- NO secrets stored here.
 
 PRAGMA foreign_keys = ON;

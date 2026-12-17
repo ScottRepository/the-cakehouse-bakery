@@ -28,6 +28,22 @@ const ALLOWED_IMAGE_TYPES = new Set([
   "image/heic",
   "image/heif",
 ]);
+const ALLOWED_INQUIRY_STATUSES = new Set([
+  "new",
+  "replied",
+  "follow_up_scheduled",
+  "closed",
+]);
+const ALLOWED_WEDDING_STAGES = new Set([
+  "inquiry",
+  "date_check",
+  "tasting",
+  "quote_sent",
+  "booked",
+  "final_details",
+  "delivered",
+  "anniversary",
+]);
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB per photo
 const MAX_UPLOAD_COUNT = 5;
 
@@ -221,7 +237,7 @@ async function handleInquirySubmit(request, env) {
         source,
         now,
         marketingConsent ? 1 : 0,
-        marketingConsent ? "express" : "implied_inquiry",
+        marketingConsent ? "express" : "service_inquiry_only",
         now,
         source,
         impliedExpiry,
@@ -308,11 +324,24 @@ async function handleInquirySubmit(request, env) {
     });
   }
 
-  // Immutable CASL consent audit event
+  // Immutable CASL audit event:
+  // - Inquiry without opt-in records service/inquiry basis ONLY (never marketing granted)
+  // - Suppressed contacts attempting opt-in record 'blocked_suppressed'
+  // - Explicit opt-in records 'express_opt_in' on channel 'email'
+  const isSuppressed = existing && existing.suppressed === 1;
+  const auditChannel = isSuppressed ? "email" : marketingConsent ? "email" : "service";
+  const auditEventType = isSuppressed
+    ? marketingConsent
+      ? "blocked_suppressed"
+      : "inquiry_service_only"
+    : marketingConsent
+      ? "express_opt_in"
+      : "inquiry_service_only";
+
   await env.DB.prepare(
-    "INSERT INTO consent_events (contact_id, channel, event_type, source, form_text_snapshot) VALUES (?, 'email', ?, ?, ?)"
+    "INSERT INTO consent_events (contact_id, channel, event_type, source, form_text_snapshot) VALUES (?, ?, ?, ?, ?)"
   )
-    .bind(contactId, marketingConsent ? "express_opt_in" : "implied_inquiry", source, consentSnapshot)
+    .bind(contactId, auditChannel, auditEventType, source, consentSnapshot)
     .run();
 
   // Upload validated photos to private R2
@@ -352,14 +381,17 @@ async function handleInquirySubmit(request, env) {
     .run();
   const inquiryId = inqRes.meta.last_row_id;
 
-  // Queue Shopify sync ONLY if marketing consent is active and not suppressed
+  // Queue marketing sync ONLY when explicit marketing consent is active and not suppressed.
+  // Queued-only until Shopify store & Shopify Messaging decision is finalized after reveal.
   if (effectiveMarketingConsent) {
     await env.DB.prepare(
-      "INSERT INTO sync_events (direction, store, contact_id, payload_json) VALUES ('to_shopify', 'cakehouse', ?, ?)"
+      "INSERT INTO sync_events (direction, store, contact_id, payload_json) VALUES ('to_marketing_pending_decision', 'cakehouse_pending_store_decision', ?, ?)"
     )
       .bind(
         contactId,
         JSON.stringify({
+          target: "shopify_messaging_pending_store_decision",
+          status: "queued_pending_decision",
           email,
           first_name: firstName,
           tags: [intent, source, "marketing_opted_in"],
@@ -564,22 +596,48 @@ async function handleTamSummary(env) {
 
 async function handleTamInquiryUpdate(id, request, env) {
   if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
-  if (!id || Number.isNaN(id)) return json({ ok: false, error: "Invalid inquiry id" }, 400);
+  if (!Number.isInteger(id) || id <= 0) {
+    return json({ ok: false, error: "Invalid inquiry id" }, 400);
+  }
 
-  const body = await request.json();
-  const status = cleanText(body.status, 40);
-  const weddingStage = cleanText(body.wedding_stage, 40);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "Invalid JSON body" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "Invalid request payload" }, 400);
+  }
 
-  if (status) {
+  const hasStatus = Object.prototype.hasOwnProperty.call(body, "status") && body.status !== undefined && body.status !== "";
+  const hasStage = Object.prototype.hasOwnProperty.call(body, "wedding_stage") && body.wedding_stage !== undefined && body.wedding_stage !== "";
+  if (!hasStatus && !hasStage) {
+    return json({ ok: false, error: "Provide status or wedding_stage to update" }, 400);
+  }
+
+  const status = hasStatus ? cleanText(body.status, 40) : null;
+  const weddingStage = hasStage ? cleanText(body.wedding_stage, 40) : null;
+
+  if (status !== null && !ALLOWED_INQUIRY_STATUSES.has(status)) {
+    return json({ ok: false, error: `Invalid status. Allowed: ${[...ALLOWED_INQUIRY_STATUSES].join(", ")}` }, 400);
+  }
+  if (weddingStage !== null && !ALLOWED_WEDDING_STAGES.has(weddingStage)) {
+    return json({ ok: false, error: `Invalid wedding_stage. Allowed: ${[...ALLOWED_WEDDING_STAGES].join(", ")}` }, 400);
+  }
+
+  const existing = await env.DB.prepare("SELECT id, contact_id FROM inquiries WHERE id = ?").bind(id).first();
+  if (!existing) {
+    return json({ ok: false, error: "Inquiry not found" }, 404);
+  }
+
+  if (status !== null) {
     await env.DB.prepare("UPDATE inquiries SET status = ? WHERE id = ?").bind(status, id).run();
   }
-  if (weddingStage) {
-    const inq = await env.DB.prepare("SELECT contact_id FROM inquiries WHERE id = ?").bind(id).first();
-    if (inq) {
-      await env.DB.prepare("UPDATE contacts SET wedding_stage = ?, updated_at = datetime('now') WHERE id = ?")
-        .bind(weddingStage, inq.contact_id)
-        .run();
-    }
+  if (weddingStage !== null) {
+    await env.DB.prepare("UPDATE contacts SET wedding_stage = ?, updated_at = datetime('now') WHERE id = ?")
+      .bind(weddingStage, existing.contact_id)
+      .run();
   }
-  return json({ ok: true, id });
+  return json({ ok: true, id, status, wedding_stage: weddingStage });
 }
