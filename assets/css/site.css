@@ -646,3 +646,58 @@ body.theme-weddings .badge-gold {
   .wedding-hero-sparkle { animation: none !important; }
   .reveal-up { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ==========================================================================
+   THREE DOORS ACCENTS, BREADCRUMBS, CALCULATOR-LITE & FAQ
+   ========================================================================== */
+body.theme-club {
+  --bg: #fffdf9;
+  --surface: #faf4ec;
+  --border: #eadfd1;
+}
+body.theme-school {
+  --bg: #ffffff;
+  --surface: #f4f6f4;
+  --border: #dde3de;
+}
+.breadcrumb {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { color: var(--sage); }
+
+.calc-box {
+  background: #fff;
+  border: 1px solid var(--gold, var(--border));
+  padding: 26px;
+}
+.calc-output {
+  background: var(--surface);
+  border-left: 3px solid var(--gold-dark, var(--sage));
+  padding: 16px 18px;
+}
+.faq-list {
+  display: grid;
+  gap: 14px;
+}
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+}
+.faq-item summary {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-family: var(--sans); font-size: 1rem; color: var(--muted); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: 10px 0 0; font-size: 13px; color: var(--muted); }

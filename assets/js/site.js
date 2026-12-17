@@ -391,4 +391,27 @@
       reveals.forEach((el) => rio.observe(el));
     }
   }
+
+  // Weddings Investment Calculator-Lite (pure client-side, zero D1 writes)
+  const calcGuests = document.getElementById("calc-guests");
+  const calcFlavour = document.getElementById("calc-flavour");
+  const calcFinish = document.getElementById("calc-finish");
+  const calcEstimate = document.getElementById("calc-estimate");
+  const calcRate = document.getElementById("calc-rate");
+  if (calcGuests && calcFlavour && calcFinish && calcEstimate) {
+    function updateCalc() {
+      const guests = Math.max(20, Math.min(300, Number(calcGuests.value) || 100));
+      const isElevated = calcFlavour.value === "elevated";
+      const isFondant = calcFinish.value === "fondant";
+      const perServing = isElevated ? (isFondant ? 14 : 12) : (isFondant ? 10 : 8);
+      const low = guests * perServing;
+      const high = Math.round(low * 1.25);
+      calcRate.textContent = `$${perServing} CAD / serving (${isElevated ? "Elevated" : "Timeless"} ${isFondant ? "Fondant" : "Buttercream"})`;
+      calcEstimate.textContent = `From $${low.toLocaleString("en-CA")} – $${high.toLocaleString("en-CA")} CAD`;
+    }
+    calcGuests.addEventListener("input", updateCalc);
+    calcFlavour.addEventListener("change", updateCalc);
+    calcFinish.addEventListener("change", updateCalc);
+    updateCalc();
+  }
 })();

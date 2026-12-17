@@ -223,3 +223,27 @@ Following our strategy recording and review session with Tam on November 9, 2026
    * Confirm proposed GOLD customer rule (`booked wedding client OR 3+ Baker's Boxes OR 2+ classes OR $300+ lifetime spend`).
    * Class rescheduling, cancellation, and refund window (`$60/seat`).
 6. **After-reveal — Migration & Cutover:** Export Wix/Flodesk/Wayward CSVs, Tam 2-minute phone task test, `thecakehousebakery.ca` 301 Bulk Redirects, and cancel Wix only on Scott/Tam's explicit go-ahead.
+
+---
+
+## 5. Dec 17, 2026 (Phase 7) — Three Doors, Weddings Depth & SEO/AI-Search Readiness
+
+### Built in Source (Not Yet Activated — `noindex, nofollow` Remains Sitewide)
+* **Three Doors Brand Architecture:** Realigned nav (`Weddings | Baker's Box | School | About Tam | Contact`) and homepage (`"One baker. Three ways to celebrate."`) around the 3 core experiences, with Custom Cakes & Shows as secondary supporting pages.
+* **Weddings Depth:** 5-step process, verified FAQ + matching `FAQPage` JSON-LD, client-side Investment Calculator-Lite (`$8/$10/$12/$14`), regional delivery copy (Peterborough, Kawartha Lakes, PEC, Norwood), and real-photo gallery.
+* **SEO & AI Search:** Unique titles/descriptions/canonicals/OG/Twitter per page, `width`/`height` on all `<img>` tags, truthful JSON-LD (`Bakery`, `Service`, `Product`, `Course`, `FAQPage`, `Review` with no invented ratings), `llms.txt`, and `robots.txt` (`/tam-dashboard/` & `/api/` disallowed).
+
+### Tam-to-Confirm Policy List (Never Published as Promises)
+1. Public street address (`4140 HWY 7`) and Wed–Sat `10:00–3:00` shop hours vs. pickup-on-confirmation only.
+2. Whether the `$45` Wedding Tasting Box fee is credited toward a booked wedding cake.
+3. Wedding deposit/retainer %, booking lead time, delivery fee schedule, and limited-commissions / consultation wording.
+4. Dietary & allergen options (vegan / gluten-friendly cake availability).
+5. Class rescheduling, cancellation, and refund policy (`$60/seat`).
+6. GOLD customer definition (`booked wedding client OR 3+ Baker's Boxes OR 2+ classes OR $300+ lifetime spend`) and any early-access perks.
+
+### Go-Live SEO Activation Checklist (Do Only on Scott/Tam Go-Ahead)
+1. Remove `<meta name="robots" content="noindex, nofollow" />` and `X-Robots-Tag: noindex, nofollow` from HTML, `_headers`, and `src/worker.js`.
+2. Submit `https://thecakehouse.ca/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+3. Update Google Business Profile and Instagram links to `https://thecakehouse.ca`.
+4. Enable Cloudflare Bulk Redirects for all old Wix URLs in `_redirects` (including all 10 `/post/*` wedding blog posts).
+5. Add verified Google/Wix review links and any additional real wedding gallery photos with Tam's approved captions.
