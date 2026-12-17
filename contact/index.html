@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3" />
   
   
 </head>
@@ -55,9 +55,9 @@
 
     <section class="section-tight" style="border-bottom:1px solid var(--border);">
       <div class="container text-center">
-        <div class="eyebrow">Routed to One Inbox</div>
+        <div class="eyebrow">Inquiries in Writing</div>
         <h1 class="mt-2">Contact The CakeHouse</h1>
-        <p class="lede mx-auto mt-2">Choose your topic so Tam can reply with the right details within 48 hours. <em>No live chat — Tam is usually baking!</em></p>
+        <p class="lede mx-auto mt-2">Choose your topic below so nothing gets skipped during your order. <em>No live chat — Tam is usually baking in the studio!</em></p>
       </div>
     </section>
 
@@ -69,7 +69,7 @@
               <span class="lbl">How can Tam help? *</span>
               <select name="intent_topic" id="contact-topic">
                 <option value="wedding">Wedding date check &amp; quote</option>
-                <option value="custom_cake">Custom celebration cake / cookies</option>
+                <option value="custom_cake">Custom celebration cake / sweet table</option>
                 <option value="class">Class question or private workshop</option>
                 <option value="pantry">Pantry order / subscription help</option>
                 <option value="vendor">Venue / vendor partnership</option>
@@ -87,7 +87,7 @@
         </form>
         <div class="form-result" role="status"></div>
         <div class="note mt-3">
-          <strong>Studio policy:</strong> Health-inspected home studio in Norwood, Ontario. <strong>Strictly by appointment only — no walk-ins.</strong> Exact pickup location is shared in your order confirmation email.
+          <strong>Studio policy:</strong> Dedicated health-inspected home studio in Norwood, Ontario. <strong>Strictly by appointment only — no walk-ins.</strong> Exact pickup location is shared on confirmation.
         </div>
       </div>
     </section>
@@ -118,7 +118,7 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener">Instagram (@cakehouse.ca)</a>
-        <span class="tiny mt-1" style="display:block;">Exact pickup address provided on order confirmation.</span>
+        <span class="tiny mt-2" style="display:block;">Exact pickup address provided on order confirmation.</span>
       </div>
     </div>
     <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -138,10 +138,10 @@
       intent: "contact",
       source: "contact_hub",
       transactionalTemplate: "contact_auto_reply",
-      confirmTitle: "Message received",
+      confirmTitle: "Message saved",
     });
   });
 </script>
-  <script src="/assets/js/site.js?v=2"></script>
+  <script src="/assets/js/site.js?v=3"></script>
 </body>
 </html>

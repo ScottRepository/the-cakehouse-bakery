@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3" />
   
   
 </head>
@@ -57,7 +57,7 @@
       <div class="container text-center">
         <div class="eyebrow">Cake House School • Norwood Town Hall</div>
         <h1 class="mt-2">Decorating Classes</h1>
-        <p class="lede mx-auto mt-2">Fun, hands-on 2-hour workshops with Tam. Every seat includes cookies, royal icing, piping tools, take-home box, and our hot chocolate bar. <strong>No shipping — in-person only.</strong></p>
+        <p class="lede mx-auto mt-2">Fun, hands-on 2-hour workshops with Tam. Every seat includes cookies, royal icing, piping tools, take-home box, and our hot chocolate bar. <strong>In-person only.</strong></p>
       </div>
     </section>
 
@@ -65,7 +65,7 @@
       <div class="container">
         <div class="grid grid-3">
           <article class="card">
-            <div class="card-media-wide"><img src="/assets/images/class-workshop.jpg" alt="Cookie decorating class" /></div>
+            <div class="card-media-wide"><img src="/assets/images/class-workshop.jpg" alt="Cookie decorating class" loading="lazy" /></div>
             <div class="card-body">
               <div class="flex-between">
                 <span class="badge badge-sage">Waitlist Open</span>
@@ -73,13 +73,13 @@
               </div>
               <h3>Seasonal Royal Icing Workshop</h3>
               <div class="price-anchor">$60 / seat</div>
-              <p class="small">Norwood Town Hall • 2-Hour Hands-On Session • Join the waitlist below to be notified as soon as new dates open.</p>
+              <p class="small">Norwood Town Hall • 2-Hour Hands-On Session • Join the waitlist below to hear when new dates open.</p>
               <a href="#class-waitlist-form" class="btn btn-sage btn-block mt-2">Join Waitlist →</a>
             </div>
           </article>
 
           <article class="card">
-            <div class="card-media-wide"><img src="/assets/images/decorated-cookies.jpg" alt="Spring floral cookie class" /></div>
+            <div class="card-media-wide"><img src="/assets/images/decorated-cookies.jpg" alt="Spring floral cookie class" loading="lazy" /></div>
             <div class="card-body">
               <div class="flex-between">
                 <span class="badge badge-sage">Upcoming</span>
@@ -87,19 +87,19 @@
               </div>
               <h3>Spring Floral Sugar Cookies</h3>
               <div class="price-anchor">$60 / seat</div>
-              <p class="small">Norwood Town Hall • 2-Hour Beginner Friendly • All supplies &amp; hot chocolate bar included.</p>
+              <p class="small">Norwood Town Hall • Beginner Friendly • All supplies &amp; hot chocolate bar included.</p>
               <a href="#class-waitlist-form" class="btn btn-outline btn-block mt-2">Join Waitlist →</a>
             </div>
           </article>
 
           <article class="card">
-            <div class="card-media-wide"><img src="/assets/images/cupcake-box.jpg" alt="Private group workshop" /></div>
+            <div class="card-media-wide"><img src="/assets/images/cupcake-box.jpg" alt="Private group workshop" loading="lazy" /></div>
             <div class="card-body">
               <span class="badge badge-blush" style="align-self:flex-start;">Groups &amp; Gift Cards</span>
               <h3>Private Class or Gift a Seat</h3>
               <div class="price-anchor">Custom / $60</div>
-              <p class="small">Book a private bridal shower or team evening — or send a digital gift card for any upcoming class date.</p>
-              <a href="/contact/?intent=class" class="btn btn-outline btn-block mt-2">Inquire or Gift →</a>
+              <p class="small">Book a private bridal shower or team evening, or inquire about gifting a seat for an upcoming class.</p>
+              <a href="/contact/?intent=class" class="btn btn-outline btn-block mt-2">Inquire →</a>
             </div>
           </article>
         </div>
@@ -111,7 +111,7 @@
         <div class="text-center">
           <div class="eyebrow">Never Miss a Date</div>
           <h2 class="mt-1">Join the Class Waitlist</h2>
-          <p class="small mt-1">GOLD customers receive 48-hour early access before seats go public.</p>
+          <p class="small mt-1">Sign up below to be notified as soon as upcoming Norwood Town Hall class dates are announced.</p>
         </div>
         <form id="class-waitlist-form" class="card mt-3" style="padding:24px;">
           <div class="form-grid cols-2">
@@ -119,7 +119,7 @@
             <label class="field"><span class="lbl">Email *</span><input type="email" name="email" required /></label>
             <div class="consent-box" style="grid-column:1 / -1;">
               <input type="checkbox" id="cl-consent" data-marketing-consent />
-              <label for="cl-consent"><strong>Optional:</strong> Also send me broader bakery drop &amp; Pantry news beyond future class-date alerts.</label>
+              <label for="cl-consent"><strong>Optional:</strong> Also send me broader bakery drop &amp; Pantry news beyond class-date alerts.</label>
             </div>
             <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-sage btn-block">Join Class Waitlist</button></div>
           </div>
@@ -154,7 +154,7 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener">Instagram (@cakehouse.ca)</a>
-        <span class="tiny mt-1" style="display:block;">Exact pickup address provided on order confirmation.</span>
+        <span class="tiny mt-2" style="display:block;">Exact pickup address provided on order confirmation.</span>
       </div>
     </div>
     <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -169,10 +169,10 @@
       intent: "class_waitlist",
       source: "classes_waitlist_form",
       transactionalTemplate: "class_waitlist_ack",
-      confirmTitle: "You're on the class waitlist",
+      confirmTitle: "Added to class waitlist",
     });
   });
 </script>
-  <script src="/assets/js/site.js?v=2"></script>
+  <script src="/assets/js/site.js?v=3"></script>
 </body>
 </html>

@@ -321,4 +321,74 @@
 
     renderCart();
   }
+
+  // Weddings hero crossfade, gentle parallax, and scroll fade-up (respects prefers-reduced-motion)
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".wedding-hero");
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll(".wedding-hero-slide"));
+    let idx = 0;
+    let heroTimer = null;
+    let heroInView = true;
+
+    function nextSlide() {
+      if (reducedMotion || !heroInView || document.hidden || slides.length < 2) return;
+      slides[idx].classList.remove("is-active");
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add("is-active");
+    }
+
+    function syncAnimationState() {
+      const pause = reducedMotion || !heroInView || document.hidden;
+      hero.classList.toggle("is-paused", pause);
+      if (pause && heroTimer) {
+        clearInterval(heroTimer);
+        heroTimer = null;
+      } else if (!pause && !heroTimer && slides.length > 1) {
+        heroTimer = setInterval(nextSlide, 5500);
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        heroInView = entries[0]?.isIntersecting ?? true;
+        syncAnimationState();
+      }, { threshold: 0.05 });
+      io.observe(hero);
+    }
+    document.addEventListener("visibilitychange", syncAnimationState);
+    syncAnimationState();
+
+    if (!reducedMotion) {
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (!heroInView || ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const offset = Math.min(window.scrollY * 0.14, 70);
+          const slidesWrap = hero.querySelector(".wedding-hero-slides");
+          if (slidesWrap) slidesWrap.style.transform = `translate3d(0, ${offset}px, 0)`;
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
+
+  // Scroll fade-up observer
+  const reveals = document.querySelectorAll(".reveal-up");
+  if (reveals.length) {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const rio = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach((el) => rio.observe(el));
+    }
+  }
 })();

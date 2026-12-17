@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weddings | The CakeHouse Bakery</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Bespoke wedding cakes in Norwood, Peterborough & Kawartha Lakes. Check your date, explore 8 flavours, view investment rates, and reserve a $45 tasting box." />
+  <meta name="description" content="Bespoke wedding cakes in Norwood, Peterborough & Kawartha Lakes. Explore Timeless & Elevated flavours, investment rates, and check your wedding date." />
   <link rel="canonical" href="https://thecakehouse.ca/weddings/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Weddings | The CakeHouse Bakery" />
-  <meta property="og:description" content="Bespoke wedding cakes in Norwood, Peterborough & Kawartha Lakes. Check your date, explore 8 flavours, view investment rates, and reserve a $45 tasting box." />
+  <meta property="og:description" content="Bespoke wedding cakes in Norwood, Peterborough & Kawartha Lakes. Explore Timeless & Elevated flavours, investment rates, and check your wedding date." />
   <meta property="og:url" content="https://thecakehouse.ca/weddings/" />
   <meta property="og:image" content="https://thecakehouse.ca/assets/images/hero-cakehouse.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3" />
   
   
 </head>
-<body>
+<body class="theme-weddings">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
@@ -53,74 +53,181 @@
 
   <main>
 
+    <!-- 1. FULL-BLEED CINEMATIC HERO (Self-hosted wedding images, Ken Burns + crossfade) -->
+    <section class="wedding-hero" aria-label="The CakeHouse Weddings Showcase">
+      <div class="wedding-hero-slides" aria-hidden="true">
+        <div class="wedding-hero-slide is-active"><img src="/assets/images/bespoke-wedding-cake.jpg" alt="Bespoke three-tier wedding cake" /></div>
+        <div class="wedding-hero-slide"><img src="/assets/images/tiered-cake.jpg" alt="Textured floral wedding cake" /></div>
+        <div class="wedding-hero-slide"><img src="/assets/images/croquembouche.jpg" alt="Classic French croquembouche tower" /></div>
+        <div class="wedding-hero-slide"><img src="/assets/images/dessert-table.jpg" alt="Artisanal wedding dessert bar" /></div>
+      </div>
+      <div class="wedding-hero-scrim" aria-hidden="true"></div>
+      <div class="wedding-hero-sparkle" aria-hidden="true"></div>
+      <div class="wedding-hero-content">
+        <div class="eyebrow">The CakeHouse Weddings • 2026 &amp; 2027 Celebrations</div>
+        <h1 class="mt-2">Where Dessert Becomes Art</h1>
+        <p class="mt-2" style="font-size:1.05rem;">
+          Bespoke tiered wedding cakes, French croquembouche towers, and abundant sweet tables crafted from scratch in Norwood for unforgettable Ontario receptions.
+        </p>
+        <div class="flex-gap mt-3" style="justify-content:center;">
+          <a href="#check-date" class="btn btn-gold">Check Your Date →</a>
+          <a href="#flavours" class="btn btn-light">Explore Flavours</a>
+        </div>
+      </div>
+    </section>
+
     <div class="subnav">
       <div class="subnav-inner">
-        <a href="#check-date" class="primary">Check Your Date</a>
+        <a href="#gallery">Real Weddings</a>
         <a href="#flavours">Flavours &amp; Fillings</a>
         <a href="#investment">Investment</a>
         <a href="#tasting-box">Tasting Box ($45)</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#vendors">Venues</a>
+        <a href="#process">Our Process</a>
+        <a href="#check-date" class="primary">Check Your Date</a>
       </div>
     </div>
 
-    <section class="section-tight" style="border-bottom:1px solid var(--border);">
-      <div class="container text-center">
-        <div class="eyebrow">The CakeHouse Weddings • 2026 &amp; 2027 Celebrations</div>
-        <h1 class="mt-2">Bespoke Wedding Cakes</h1>
-        <p class="font-serif" style="font-style:italic;font-size:1.45rem;color:var(--sage);margin-top:8px;">
-          Crafted from scratch for unforgettable Ontario receptions.
-        </p>
-        <div class="flex-gap mt-3" style="justify-content:center;">
-          <a href="#check-date" class="btn btn-sage">Check Your Date →</a>
-          <a href="#investment" class="btn btn-outline">See Investment Guide</a>
-        </div>
-        <p class="tiny mt-2">Serving Peterborough, Kawartha Lakes, Norwood, Campbellford &amp; Prince Edward County.</p>
-      </div>
-    </section>
-
-    <section class="section-tight">
+    <!-- 2. REAL WEDDINGS GALLERY + WORD ON THE STREET -->
+    <section id="gallery" class="section reveal-up">
       <div class="container">
-        <div style="overflow:hidden;border:1px solid var(--border);">
-          <img src="/assets/images/bespoke-wedding-cake.jpg" alt="Three-tier bespoke wedding cake" style="width:100%;max-height:460px;object-fit:cover;" />
+        <div class="text-center">
+          <div class="eyebrow">Portfolio</div>
+          <h2 class="mt-1">Real Weddings &amp; Showpieces</h2>
+        </div>
+        <div class="filter-row mt-3">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="tiered">Tiered Cakes</button>
+          <button class="pill" data-filter="croquembouche">Croquembouche</button>
+          <button class="pill" data-filter="table">Dessert Tables &amp; Favours</button>
+        </div>
+        <div class="grid grid-3 mt-4">
+          <article class="card gallery-item" data-cat="tiered"><div class="card-media"><img src="/assets/images/tiered-cake.jpg" alt="Tiered floral wedding cake" loading="lazy" /></div><div class="card-body"><h3>Modern Textured Floral 3-Tier</h3><span class="tiny">Tiered Cake</span></div></article>
+          <article class="card gallery-item" data-cat="croquembouche"><div class="card-media"><img src="/assets/images/croquembouche.jpg" alt="French croquembouche tower" loading="lazy" /></div><div class="card-body"><h3>Classic French Croquembouche</h3><span class="tiny">Showpiece Tower</span></div></article>
+          <article class="card gallery-item" data-cat="table"><div class="card-media"><img src="/assets/images/dessert-table.jpg" alt="Artisanal wedding dessert bar" loading="lazy" /></div><div class="card-body"><h3>Artisanal Wedding Dessert Bar</h3><span class="tiny">Dessert Table</span></div></article>
+          <article class="card gallery-item" data-cat="tiered"><div class="card-media"><img src="/assets/images/minimalist-cake.jpg" alt="Minimalist single-tier cutting cake" loading="lazy" /></div><div class="card-body"><h3>Minimalist Cutting Cake</h3><span class="tiny">Single-Tier</span></div></article>
+          <article class="card gallery-item" data-cat="table"><div class="card-media"><img src="/assets/images/decorated-cookies.jpg" alt="Custom monogram sugar cookie favours" loading="lazy" /></div><div class="card-body"><h3>Monogram Cookie Favours</h3><span class="tiny">Heat-Sealed Favours</span></div></article>
+          <article class="card gallery-item" data-cat="tiered"><div class="card-media"><img src="/assets/images/celebration-tier.jpg" alt="Artisan celebration tier" loading="lazy" /></div><div class="card-body"><h3>Romantic Celebration Tier</h3><span class="tiny">Tiered Cake</span></div></article>
+        </div>
+
+        <div class="mt-4" style="padding-top:28px;border-top:1px solid var(--border);text-align:center;">
+          <div class="eyebrow">Word on the Street</div>
+          <p class="lede mx-auto mt-1">Serving Peterborough, Kawartha Lakes, Norwood, Campbellford &amp; Prince Edward County. Verified couple reviews will be featured here soon.</p>
         </div>
       </div>
     </section>
 
-    <!-- TWO-STEP DATE CHECK & INQUIRY -->
-    <section id="check-date" class="section section-surface">
+    <!-- 3. FULL FLAVOUR MENU (Exact Live Wix Timeless + Elevated + Fillings) -->
+    <section id="flavours" class="section section-surface reveal-up">
+      <div class="container">
+        <div class="text-center">
+          <div class="eyebrow">Imported Chocolate • Imported Vanilla • Local Fruits</div>
+          <h2 class="mt-1">Flavours &amp; Fillings</h2>
+          <p class="lede mx-auto mt-1">Tam’s full wedding and celebration cake menu — house-infused honey, butters, and scratch-made fruit compotes.</p>
+        </div>
+        <div class="filter-row mt-3">
+          <button class="pill active" data-filter="all">All (17)</button>
+          <button class="pill" data-filter="timeless">Timeless Flavours (10)</button>
+          <button class="pill" data-filter="elevated">Elevated Flavours (7)</button>
+          <button class="pill" data-filter="fillings">House Fillings</button>
+        </div>
+
+        <div class="grid grid-3 mt-4">
+          <!-- TIMELESS -->
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Traditional Wedding Cake</h3><p class="small">Almond-scented vanilla buttermilk sponge wrapped in almond vanilla buttercream. Simple and classic.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Vanilla</h3><p class="small">Vanilla buttermilk cake topped with vanilla buttercream. An elegant, simple runner-up to traditional.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Vanilla Toffee</h3><p class="small">Vanilla buttermilk cake with shards of toffee melted into the sponge, swathed in vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Chocolate</h3><p class="small">Rich chocolate buttermilk cake iced with vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Double Chocolate</h3><p class="small">Chocolate buttermilk cake draped in chocolate buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless • 20+ Servings</span><h3>Marble</h3><p class="small">CakeHouse vanilla and chocolate cake swirled together, wrapped in vanilla buttercream. (20+ servings only.)</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Red Velvet</h3><p class="small">Super moist red velvet buttermilk cake enveloped in cream cheese or vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Coconut</h3><p class="small">Coconut buttermilk cake covered in coconut buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Birthday Cake</h3><p class="small">Buttery vanilla buttermilk cake speckled with sprinkles and slathered in vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="timeless"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless</span><h3>Chocolate Peanut Butter</h3><p class="small">Chocolate buttermilk cake with peanut butter buttercream filling, wrapped in vanilla buttercream.</p></div></article>
+
+          <!-- ELEVATED -->
+          <article class="card flavour-item" data-cat="elevated"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated</span><h3>Vanilla Bean</h3><p class="small">Vanilla bean buttermilk cake cloaked in vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="elevated"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated</span><h3>Salted Caramel</h3><p class="small">Housemade salted caramel sandwiched between vanilla toffee cake, engulfed in vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="elevated"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated</span><h3>Olive Oil Lemon</h3><p class="small">Olive oil lemon cake filled with housemade lemon curd, frosted with lemon-scented vanilla buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="elevated"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated</span><h3>Pistachio Cream</h3><p class="small">Vanilla buttermilk cake speckled with roasted pistachios and paired with vanilla cream cheese buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="elevated"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated</span><h3>Pink Champagne</h3><p class="small">Champagne cake (pink or natural) — slightly floral and pairs with coconut, vanilla, or cream cheese buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="elevated"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated</span><h3>Lemon Curd</h3><p class="small">Vanilla cake filled with housemade lemon curd, hidden in lemon-scented buttercream.</p></div></article>
+          <article class="card flavour-item" data-cat="elevated fillings"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated • Fruit</span><h3>Fruit Filled Cake</h3><p class="small">Layered vanilla cake filled with housemade fruit compote, iced with vanilla buttercream.</p><p class="tiny mt-1"><strong>Fillings:</strong> Raspberry Strawberry · Blueberry Lavender · Red Wine Cherry · Mixed Berry (blueberry, raspberry, cherry, strawberry)</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INVESTMENT EXAMPLES -->
+    <section id="investment" class="section reveal-up">
+      <div class="container">
+        <div class="text-center">
+          <div class="eyebrow">Transparent Planning Guide</div>
+          <h2 class="mt-1">Wedding Investment Examples</h2>
+          <p class="lede mx-auto mt-1">Starting per-serving rates before delivery, setup, and intricate custom work (sculpting, 3D, airbrushing, or hand-painting).</p>
+        </div>
+        <div class="grid grid-4 mt-4">
+          <div class="card"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Timeless Buttercream</span><div class="price-anchor">$8 / serving</div><p class="small">100 guests ≈ <strong>$800</strong> before delivery &amp; custom design.</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge" style="align-self:flex-start;">Timeless Fondant</span><div class="price-anchor">$10 / serving</div><p class="small">100 guests ≈ <strong>$1,000</strong> before delivery &amp; custom design.</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge badge-gold" style="align-self:flex-start;">Elevated Buttercream</span><div class="price-anchor">$12 / serving</div><p class="small">100 guests ≈ <strong>$1,200</strong> before delivery &amp; custom design.</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge badge-dark" style="align-self:flex-start;">Elevated Fondant</span><div class="price-anchor">$14 / serving</div><p class="small">100 guests ≈ <strong>$1,400</strong> before delivery &amp; custom design.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. $45 TASTING BOX -->
+    <section id="tasting-box" class="section section-surface reveal-up">
+      <div class="container">
+        <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border:1px solid var(--gold);">
+          <div class="card-media-wide" style="aspect-ratio:auto;min-height:280px;">
+            <img src="/assets/images/dessert-table.jpg" alt="Quarterly wedding cake tasting box" loading="lazy" />
+          </div>
+          <div class="card-body" style="padding:32px;justify-content:center;">
+            <span class="badge badge-gold" style="align-self:flex-start;">Quarterly Release</span>
+            <h2 class="mt-1">$45 Wedding Tasting Box</h2>
+            <p class="small">Sample 6 miniature signature cake pairings with Swiss meringue buttercream and house fillings at home. Released in limited quarterly batches.</p>
+            <p class="small"><strong>Fulfilment:</strong> Scheduled Norwood studio pickup (exact address on confirmation) or Canada-wide tracked shipping.</p>
+            <div class="flex-gap mt-2">
+              <a href="#check-date" class="btn btn-gold">Check Your Date First →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR PROCESS -->
+    <section id="process" class="section reveal-up">
+      <div class="container">
+        <div class="text-center">
+          <div class="eyebrow">How It Works</div>
+          <h2 class="mt-1">From First Date Check to Cutting the Cake</h2>
+        </div>
+        <div class="grid grid-4 mt-4">
+          <div class="pipeline-step"><strong>1. Check Your Date</strong>Share your date, venue, and guest count below.</div>
+          <div class="pipeline-step"><strong>2. Taste &amp; Dream</strong>Reserve a quarterly $45 tasting box and narrow down flavours.</div>
+          <div class="pipeline-step"><strong>3. Design &amp; Quote</strong>Receive a clear quote tailored to your style and budget.</div>
+          <div class="pipeline-step"><strong>4. Bake &amp; Deliver</strong>Baked fresh from scratch and set up at your venue.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TWO-STEP DATE CHECK & INQUIRY FORM -->
+    <section id="check-date" class="section section-surface reveal-up">
       <div class="container-narrow">
         <div class="text-center">
-          <div class="eyebrow">Step 1 — Availability First</div>
+          <div class="eyebrow">Availability First</div>
           <h2 class="mt-1">Check Your Wedding Date</h2>
-          <p class="small mt-1">Start with your date and guest count. Tam replies personally within 48 hours with availability and next steps.</p>
-          <p id="wedding-step-label" class="badge badge-sage mt-2">Step 1 of 2 — Date &amp; Basics</p>
+          <p class="small mt-1">Start with your date and guest count. Everything is kept in writing so nothing is missed.</p>
+          <p id="wedding-step-label" class="badge badge-gold mt-2">Step 1 of 2 — Date &amp; Basics</p>
         </div>
 
         <form id="wedding-inquiry-form" class="card mt-3" style="padding:26px;">
           <div id="wedding-step-1" class="form-grid cols-2">
-            <label class="field">
-              <span class="lbl">Wedding Date *</span>
-              <input type="date" name="wedding_date" required />
-            </label>
-            <label class="field">
-              <span class="lbl">Estimated Servings / Guests *</span>
-              <input type="number" name="servings" min="10" max="500" placeholder="e.g. 100" required />
-            </label>
-            <label class="field" style="grid-column:1 / -1;">
-              <span class="lbl">Venue Name &amp; Town *</span>
-              <input type="text" name="venue" placeholder="e.g. The Stone Barn, Keene" required />
-            </label>
-            <label class="field">
-              <span class="lbl">Couple Name(s) *</span>
-              <input type="text" name="name" placeholder="e.g. Jamie &amp; Alex" required />
-            </label>
-            <label class="field">
-              <span class="lbl">Email Address *</span>
-              <input type="email" name="email" placeholder="you@email.com" required />
-            </label>
+            <label class="field"><span class="lbl">Wedding Date *</span><input type="date" name="wedding_date" required /></label>
+            <label class="field"><span class="lbl">Estimated Servings / Guests *</span><input type="number" name="servings" min="10" max="500" placeholder="e.g. 100" required /></label>
+            <label class="field" style="grid-column:1 / -1;"><span class="lbl">Venue Name &amp; Town *</span><input type="text" name="venue" placeholder="e.g. Keene, Peterborough, PEC" required /></label>
+            <label class="field"><span class="lbl">Couple Name(s) *</span><input type="text" name="name" placeholder="e.g. Jamie &amp; Alex" required /></label>
+            <label class="field"><span class="lbl">Email Address *</span><input type="email" name="email" placeholder="you@email.com" required /></label>
             <div style="grid-column:1 / -1;margin-top:6px;">
-              <button type="button" id="wedding-next-btn" class="btn btn-sage btn-block">Continue to Style &amp; Flavours →</button>
+              <button type="button" id="wedding-next-btn" class="btn btn-gold btn-block">Continue to Style &amp; Flavours →</button>
             </div>
           </div>
 
@@ -131,7 +238,7 @@
                 <option>Modern Textured Buttercream</option>
                 <option>Classic Smooth Fondant</option>
                 <option>French Croquembouche Tower</option>
-                <option>Cutting Cake + Dessert Table</option>
+                <option>Cutting Cake + Sweet Table</option>
                 <option>Minimalist Single-Tier</option>
               </select>
             </label>
@@ -144,24 +251,15 @@
                 <option>$1,500+</option>
               </select>
             </label>
-            <label class="field" style="grid-column:1 / -1;">
-              <span class="lbl">Flavours Catching Your Eye</span>
-              <input type="text" name="flavours" placeholder="e.g. Earl Grey Lavender, Lemon Wild Berry" />
-            </label>
-            <label class="field" style="grid-column:1 / -1;">
-              <span class="lbl">Inspiration Photos (Optional)</span>
-              <input type="file" name="photos" accept="image/*" multiple />
-              <span class="tiny">Stored privately for your quote only (Cloudflare R2).</span>
-            </label>
+            <label class="field" style="grid-column:1 / -1;"><span class="lbl">Flavours Catching Your Eye</span><input type="text" name="flavours" placeholder="e.g. Traditional Wedding Cake, Salted Caramel, Pink Champagne" /></label>
+            <label class="field" style="grid-column:1 / -1;"><span class="lbl">Inspiration Photos (Optional)</span><input type="file" name="photos" accept="image/*" multiple /></label>
             <div class="consent-box" style="grid-column:1 / -1;">
               <input type="checkbox" id="w-consent" data-marketing-consent />
-              <label for="w-consent">
-                <strong>Optional:</strong> Yes, send me seasonal wedding tasting-box announcements and cake notes from The CakeHouse. I understand submitting an inquiry does <strong>not</strong> subscribe me to marketing emails, and I can unsubscribe anytime.
-              </label>
+              <label for="w-consent"><strong>Optional:</strong> Yes, send me seasonal tasting-box announcements from The CakeHouse. Submitting an inquiry does <strong>not</strong> subscribe me to marketing emails.</label>
             </div>
             <div class="flex-gap" style="grid-column:1 / -1;justify-content:space-between;">
               <button type="button" id="wedding-back-btn" class="btn btn-outline">← Back</button>
-              <button type="submit" class="btn btn-sage">Submit Wedding Inquiry</button>
+              <button type="submit" class="btn btn-gold">Submit Wedding Inquiry</button>
             </div>
           </div>
         </form>
@@ -169,115 +267,18 @@
       </div>
     </section>
 
-    <!-- FLAVOURS & FILLINGS -->
-    <section id="flavours" class="section">
-      <div class="container">
-        <div class="text-center">
-          <div class="eyebrow">Real Ingredients • Swiss Meringue Buttercream</div>
-          <h2 class="mt-1">Flavours &amp; Fillings</h2>
-          <p class="lede mx-auto mt-1">Eight signature pairings baked fresh from scratch. Filter by style or dietary preference below.</p>
-        </div>
-        <div class="filter-row mt-3">
-          <button class="pill active" data-filter="all">All Pairings (8)</button>
-          <button class="pill" data-filter="signature">Signature</button>
-          <button class="pill" data-filter="citrus">Citrus &amp; Fruit</button>
-          <button class="pill" data-filter="rich">Decadent &amp; Spiced</button>
-          <button class="pill" data-filter="dietary">Vegan &amp; Gluten-Friendly</button>
-        </div>
-        <div class="grid grid-4 mt-4">
-          <article class="card flavour-item" data-cat="signature"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Signature</span><h3>Madagascar Vanilla Bean</h3><p class="small">Tender vanilla bean sponge, silky Swiss meringue buttercream &amp; house strawberry compote.</p></div></article>
-          <article class="card flavour-item" data-cat="signature rich"><div class="card-body"><span class="badge" style="align-self:flex-start;">Decadent</span><h3>Dark Chocolate Caramel</h3><p class="small">Belgian dark cocoa cake, espresso buttercream, salted caramel &amp; dark ganache core.</p></div></article>
-          <article class="card flavour-item" data-cat="signature citrus"><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Citrus &amp; Fruit</span><h3>Meyer Lemon &amp; Wild Berry</h3><p class="small">Citrus-zest butter sponge, whipped lemon buttercream &amp; Ontario berry reduction.</p></div></article>
-          <article class="card flavour-item" data-cat="signature rich"><div class="card-body"><span class="badge" style="align-self:flex-start;">Spiced</span><h3>Spiced Carrot &amp; Pecan</h3><p class="small">Brown sugar carrot cake, toasted pecans, cream cheese Swiss meringue &amp; apple compote.</p></div></article>
-          <article class="card flavour-item" data-cat="signature citrus"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Botanical</span><h3>Earl Grey Lavender Honey</h3><p class="small">Bergamot tea sponge, local Kawartha lavender honey buttercream &amp; blackberry coulis.</p></div></article>
-          <article class="card flavour-item" data-cat="signature citrus"><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Classic</span><h3>Almond Amaretto Raspberry</h3><p class="small">Delicate almond genoise, subtle amaretto buttercream &amp; tart red raspberry coulis.</p></div></article>
-          <article class="card flavour-item" data-cat="dietary"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Vegan</span><h3>Vegan Chocolate Ganache</h3><p class="small">Dairy- and egg-free dark cocoa sponge with whipped plant-based fudge ganache &amp; raspberry.</p></div></article>
-          <article class="card flavour-item" data-cat="dietary"><div class="card-body"><span class="badge" style="align-self:flex-start;">Gluten-Friendly</span><h3>Flourless Almond &amp; Citrus</h3><p class="small">Naturally gluten-free almond flour &amp; orange zest cake with passionfruit buttercream. (Non-celiac studio.)</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- INVESTMENT EXAMPLES (Aligned to Live Wix Pricing) -->
-    <section id="investment" class="section section-surface">
-      <div class="container">
-        <div class="text-center">
-          <div class="eyebrow">Transparent Planning Guide</div>
-          <h2 class="mt-1">Wedding Investment Examples</h2>
-          <p class="lede mx-auto mt-1">Starting rates per serving before delivery, setup, and intricate custom design work.</p>
-        </div>
-        <div class="grid grid-4 mt-4">
-          <div class="card"><div class="card-body"><span class="badge badge-sage" style="align-self:flex-start;">Buttercream</span><div class="price-anchor">$8 / serving</div><p class="small">Classic flavours, smooth or textured finish. 100 guests ≈ <strong>$800</strong>.</p></div></div>
-          <div class="card"><div class="card-body"><span class="badge" style="align-self:flex-start;">Fondant</span><div class="price-anchor">$10 / serving</div><p class="small">Classic flavours with crisp fondant finish. 100 guests ≈ <strong>$1,000</strong>.</p></div></div>
-          <div class="card"><div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Elevated Buttercream</span><div class="price-anchor">$12 / serving</div><p class="small">Elevated fillings &amp; botanicals. 100 guests ≈ <strong>$1,200</strong>.</p></div></div>
-          <div class="card"><div class="card-body"><span class="badge badge-dark" style="align-self:flex-start;">Elevated Fondant</span><div class="price-anchor">$14 / serving</div><p class="small">Elevated flavours in fondant. 100 guests ≈ <strong>$1,400</strong>.</p></div></div>
-        </div>
-        <div class="note mt-3">
-          <strong>Good to know:</strong> Delivery &amp; setup fees are quoted by venue distance across Peterborough, Kawartha Lakes, and Prince Edward County. Final quotes confirm deposit, balance schedule, and booking lead times (6–12 months recommended for peak summer dates).
-        </div>
-      </div>
-    </section>
-
-    <!-- $45 TASTING BOX (After Date Check) -->
-    <section id="tasting-box" class="section">
-      <div class="container">
-        <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border:2px solid var(--sage);">
-          <div class="card-media-wide" style="aspect-ratio:auto;min-height:280px;">
-            <img src="/assets/images/dessert-table.jpg" alt="Quarterly wedding cake tasting box" />
-          </div>
-          <div class="card-body" style="padding:32px;justify-content:center;">
-            <span class="badge badge-sage" style="align-self:flex-start;">After Date Check • Quarterly Release</span>
-            <h2 class="mt-1">$45 Wedding Tasting Box</h2>
-            <p class="small">Sample 6 miniature signature cake pairings with Swiss meringue buttercreams and fillings at home. Released in limited quarterly batches to keep everything fresh.</p>
-            <p class="small"><strong>Fulfilment:</strong> Scheduled Norwood studio pickup (exact address on confirmation) or Canada-wide tracked shipping.</p>
-            <div class="flex-gap mt-2">
-              <a href="/shop/" class="btn btn-sage">Reserve in Shop →</a>
-              <a href="#check-date" class="btn btn-outline">Check Date First</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="gallery" class="section section-surface">
-      <div class="container">
-        <div class="text-center">
-          <div class="eyebrow">Portfolio</div>
-          <h2 class="mt-1">Recent Celebrations</h2>
-        </div>
-        <div class="filter-row mt-3">
-          <button class="pill active" data-filter="all">All</button>
-          <button class="pill" data-filter="tiered">Tiered Cakes</button>
-          <button class="pill" data-filter="croquembouche">Croquembouche</button>
-          <button class="pill" data-filter="table">Dessert Tables &amp; Favours</button>
-        </div>
-        <div class="grid grid-3 mt-4">
-          <article class="card gallery-item" data-cat="tiered"><div class="card-media"><img src="/assets/images/tiered-cake.jpg" alt="Tiered floral wedding cake" /></div><div class="card-body"><h3>Modern Textured Floral 3-Tier</h3><span class="tiny">Tiered Cake</span></div></article>
-          <article class="card gallery-item" data-cat="croquembouche"><div class="card-media"><img src="/assets/images/croquembouche.jpg" alt="French croquembouche tower" /></div><div class="card-body"><h3>Classic French Croquembouche</h3><span class="tiny">Showpiece Tower</span></div></article>
-          <article class="card gallery-item" data-cat="table"><div class="card-media"><img src="/assets/images/dessert-table.jpg" alt="Artisanal wedding dessert bar" /></div><div class="card-body"><h3>Artisanal Wedding Dessert Bar</h3><span class="tiny">Dessert Table</span></div></article>
-          <article class="card gallery-item" data-cat="tiered"><div class="card-media"><img src="/assets/images/minimalist-cake.jpg" alt="Minimalist single-tier cutting cake" /></div><div class="card-body"><h3>Minimalist Cutting Cake</h3><span class="tiny">Single-Tier</span></div></article>
-          <article class="card gallery-item" data-cat="table"><div class="card-media"><img src="/assets/images/decorated-cookies.jpg" alt="Custom monogram sugar cookie favours" /></div><div class="card-body"><h3>Monogram Cookie Favours</h3><span class="tiny">Heat-Sealed Favours</span></div></article>
-          <article class="card gallery-item" data-cat="tiered"><div class="card-media"><img src="/assets/images/celebration-tier.jpg" alt="Artisan celebration tier" /></div><div class="card-body"><h3>Romantic Celebration Tier</h3><span class="tiny">Tiered Cake</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- VENDOR PARTNERSHIPS (SECONDARY) -->
+    <!-- 8. VENUE & VENDOR PARTNERSHIPS (SECONDARY) -->
     <section id="vendors" class="section-tight">
       <div class="container text-center">
         <div class="eyebrow eyebrow-dark">For Venues &amp; Planners</div>
         <h3 class="mt-1">Venue &amp; Vendor Partnerships</h3>
-        <p class="small mx-auto mt-1" style="max-width:560px;">Hosting weddings across the Kawarthas or Prince Edward County? Reach out to discuss preferred dessert partner packages.</p>
+        <p class="small mx-auto mt-1" style="max-width:560px;">Hosting weddings across the Kawarthas or Prince Edward County? Inquire about preferred dessert partner packages.</p>
         <a href="/contact/?intent=vendor" class="btn btn-sm btn-outline mt-2">Inquire About Partnerships</a>
       </div>
     </section>
 
     <div class="sticky-mobile-cta">
-      <div>
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">2026 &amp; 2027 Dates</div>
-        <div class="tiny">From $8/serving • Replies in 48h</div>
-      </div>
-      <a href="#check-date" class="btn btn-sm btn-sage">Check Your Date</a>
+      <a href="#check-date" class="btn btn-gold btn-block">Check Your Date</a>
     </div>
 
   </main>
@@ -306,7 +307,7 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <a href="https://www.instagram.com/cakehouse.ca" target="_blank" rel="noopener">Instagram (@cakehouse.ca)</a>
-        <span class="tiny mt-1" style="display:block;">Exact pickup address provided on order confirmation.</span>
+        <span class="tiny mt-2" style="display:block;">Exact pickup address provided on order confirmation.</span>
       </div>
     </div>
     <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -323,10 +324,10 @@
       intent: "wedding",
       source: "weddings_page_2step",
       transactionalTemplate: "wedding_inquiry_ack",
-      confirmTitle: "Wedding date check received",
+      confirmTitle: "Wedding date check saved",
     });
   });
 </script>
-  <script src="/assets/js/site.js?v=2"></script>
+  <script src="/assets/js/site.js?v=3"></script>
 </body>
 </html>

@@ -513,3 +513,136 @@ table.clean th { font-size: 10px; letter-spacing: 0.12em; text-transform: upperc
   transition: opacity 0.2s, transform 0.2s;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==========================================================================
+   THE CAKEHOUSE WEDDINGS — Distinct Editorial World (Ivory / Blush / Soft Gold)
+   ========================================================================== */
+body.theme-weddings {
+  --bg: #fcfaf7;
+  --surface: #f7f1ed;
+  --surface-alt: #f2e6e2;
+  --ink: #1c1917;
+  --muted: #615853;
+  --border: #e6dcd6;
+  --gold: #b89b6a;
+  --gold-dark: #8f7344;
+}
+body.theme-weddings .site-header {
+  background: rgba(252, 250, 247, 0.96);
+}
+body.theme-weddings .btn-gold {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+  color: #fff;
+}
+body.theme-weddings .btn-gold:hover {
+  background: #775e35;
+  border-color: #775e35;
+}
+body.theme-weddings .eyebrow { color: var(--gold-dark); }
+body.theme-weddings .badge-gold {
+  background: #f3ece0;
+  color: #6b532b;
+  border: 1px solid #dfd0b8;
+}
+
+/* Full-Bleed Cinematic Wedding Hero */
+.wedding-hero {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1c1917;
+  color: #fff;
+}
+@media (min-width: 860px) {
+  .wedding-hero { min-height: 84vh; }
+}
+.wedding-hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.wedding-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2.2s ease-in-out;
+  will-change: opacity, transform;
+}
+.wedding-hero-slide.is-active {
+  opacity: 1;
+}
+.wedding-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 16s ease-out;
+}
+.wedding-hero-slide.is-active img {
+  transform: scale(1.06);
+}
+.wedding-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(22, 18, 16, 0.45) 0%, rgba(22, 18, 16, 0.62) 100%);
+}
+/* Subtle warm-gold light shimmer overlay */
+.wedding-hero-sparkle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 25% 30%, rgba(235, 207, 155, 0.16), transparent 45%),
+              radial-gradient(circle at 78% 68%, rgba(244, 218, 214, 0.14), transparent 50%);
+  animation: sparkleDrift 14s ease-in-out infinite alternate;
+}
+@keyframes sparkleDrift {
+  0% { opacity: 0.55; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.9; transform: translate3d(-1.5%, 1.5%, 0); }
+}
+.wedding-hero.is-paused .wedding-hero-sparkle {
+  animation-play-state: paused;
+}
+.wedding-hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 56px 20px;
+  max-width: 780px;
+}
+.wedding-hero-content h1 {
+  font-size: clamp(2.8rem, 6.2vw, 4.9rem);
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+.wedding-hero-content .eyebrow {
+  color: #ead7b7;
+}
+.wedding-hero-content p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Scroll Reveal (fade-up) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect prefers-reduced-motion: static hero, no animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wedding-hero-slide { transition: none !important; }
+  .wedding-hero-slide img { transform: none !important; transition: none !important; }
+  .wedding-hero-sparkle { animation: none !important; }
+  .reveal-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
