@@ -884,8 +884,10 @@ section[id], div[id] { scroll-margin-top: 132px; }
 }
 .flash-recipe-media img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  display: block;
 }
 .flash-recipe-body {
   display: flex;

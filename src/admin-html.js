@@ -8,7 +8,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=7" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -90,7 +90,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=7"></script>
+  <script src="/assets/js/site.js?v=8"></script>
   <script>
     (async function () {
       const badge = document.getElementById("tam-binding-status");
