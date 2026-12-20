@@ -701,3 +701,185 @@ body.theme-school {
 .faq-item summary::after { content: "+"; font-family: var(--sans); font-size: 1rem; color: var(--muted); }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+/* Anchor clearance under fixed header + sticky subnav */
+section[id], div[id] { scroll-margin-top: 132px; }
+
+/* ==========================================================================
+   PHASE 8: THREE-PANEL SPLASH TRIPTYCH (Above-the-fold Desktop + Mobile)
+   ========================================================================== */
+.splash-triptych-section {
+  padding: 14px 0 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.splash-header h1 {
+  font-size: clamp(1.75rem, 3.8vw, 3.1rem);
+  line-height: 1.08;
+}
+.triptych-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.triptych-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 178px;
+  height: 178px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  background: #1a1a1a;
+  transition: flex-grow 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+.triptych-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.triptych-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 17, 0.14) 0%, rgba(20, 18, 17, 0.78) 100%);
+  z-index: 1;
+}
+.triptych-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 14px 16px;
+}
+.triptych-kicker {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ead7b7;
+}
+.triptych-content h2 {
+  font-size: 1.45rem;
+  color: #fff;
+  margin-top: 2px;
+}
+.triptych-promise {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.triptych-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.triptych-price {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.triptych-panel:hover .triptych-img,
+.triptych-panel:focus-within .triptych-img,
+.triptych-panel.is-tapped .triptych-img {
+  transform: scale(1.04);
+}
+.triptych-panel.is-tapped {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+@media (min-width: 860px) {
+  .splash-triptych-section { padding: 20px 0 28px; }
+  .triptych-grid {
+    flex-direction: row;
+    gap: 14px;
+    height: clamp(390px, 56vh, 520px);
+  }
+  .triptych-panel {
+    flex: 1 1 0%;
+    height: 100%;
+    min-height: 390px;
+  }
+  .triptych-panel:hover,
+  .triptych-panel:focus-within,
+  .triptych-panel.is-tapped {
+    flex: 1.28 1 0%;
+  }
+  .triptych-content { padding: 22px; }
+  .triptych-content h2 { font-size: 1.85rem; }
+  .triptych-promise { font-size: 12.5px; -webkit-line-clamp: 3; }
+}
+
+/* ==========================================================================
+   PHASE 8: DELAYED NEWSLETTER / SPECIAL-OFFERS POPUP (Bottom-Sheet Mobile)
+   ========================================================================== */
+.offer-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(20, 18, 17, 0.54);
+}
+.offer-popup.open { display: flex; }
+.offer-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  padding: 26px 24px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  animation: offerSlideUp 0.25s ease;
+}
+@keyframes offerSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 639px) {
+  .offer-popup {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .offer-popup-card {
+    max-width: 100%;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    padding: 22px 18px 24px;
+    max-height: 78vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .triptych-panel,
+  .triptych-img {
+    transition: none !important;
+    transform: none !important;
+  }
+  .triptych-panel:hover,
+  .triptych-panel:focus-within,
+  .triptych-panel.is-tapped {
+    flex: 1 1 0% !important;
+    transform: none !important;
+  }
+  .offer-popup-card { animation: none !important; }
+}

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=4" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=5" />
   
 </head>
 <body>
@@ -38,7 +38,7 @@
 <a class="nav-link" href="/about-tam/">About Tam</a>
 <a class="nav-link" href="/contact/">Contact</a></nav>
       <div class="header-actions">
-        <a href="/shop/" class="btn btn-sm btn-outline">Baker's Box</a>
+        
         <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
       </div>
     </div>
@@ -143,6 +143,27 @@
     </div>
   </footer>
 
+  <div id="offer-popup" class="offer-popup" role="dialog" aria-modal="true" aria-labelledby="offer-popup-title" aria-hidden="true">
+    <div class="offer-popup-card">
+      <button type="button" id="offer-popup-close" class="close-btn" aria-label="Close popup">✕</button>
+      <div class="eyebrow">From Tam’s Norwood Kitchen</div>
+      <h3 id="offer-popup-title" class="mt-1">Get Tam’s Oreo Brookie Recipe</h3>
+      <p class="small mt-1">Join the list for Tam’s Oreo Brookie recipe plus alerts for Norwood flash sales, new CakeHouse School dates, and Baker’s Box drops.</p>
+      <form id="offer-popup-form" class="form-grid mt-2">
+        <input type="text" name="name" placeholder="First name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+        <label class="consent-box">
+          <input type="checkbox" data-marketing-consent />
+          <span>Yes, email me the Oreo Brookie recipe plus flash-sale, class-date, and Baker’s Box drop alerts. (You can unsubscribe anytime.)</span>
+        </label>
+        <div class="flex-gap mt-1">
+          <button type="submit" class="btn btn-sage btn-sm" style="flex:1;">Send Me the Recipe</button>
+          <button type="button" id="offer-popup-dismiss" class="btn btn-outline btn-sm">No thanks</button>
+        </div>
+      </form>
+      <div class="form-result" role="status"></div>
+    </div>
+  </div>
   <script>
   document.addEventListener("DOMContentLoaded", () => {
     handleLeadForm(document.getElementById("custom-cake-form"), {
@@ -153,6 +174,6 @@
     });
   });
 </script>
-  <script src="/assets/js/site.js?v=4"></script>
+  <script src="/assets/js/site.js?v=5"></script>
 </body>
 </html>

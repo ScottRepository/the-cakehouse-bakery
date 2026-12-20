@@ -247,3 +247,10 @@ Following our strategy recording and review session with Tam on November 9, 2026
 3. Update Google Business Profile and Instagram links to `https://thecakehouse.ca`.
 4. Enable Cloudflare Bulk Redirects for all old Wix URLs in `_redirects` (including all 10 `/post/*` wedding blog posts).
 5. Add verified Google/Wix review links and any additional real wedding gallery photos with Tam's approved captions.
+
+---
+
+## 6. Dec 20, 2026 (Phase 8) — Splash Three Doors, Nav Dedupe & Delayed Offer Popup
+* **Splash Above the Fold (`/`):** Replaced the tasting-box graphic hero with a three-panel triptych (`CakeHouse Weddings` | `The Baker’s Box` | `CakeHouse School`) under `"One baker. Three ways to celebrate."`, visible without scrolling on both desktop and `390×844` mobile, with subtle hover/tap expansion and static `prefers-reduced-motion` fallback.
+* **Nav Dedupe:** Removed the duplicate top-right `Baker's Box` button; header nav is `Weddings | Baker's Box | School | About Tam | Contact` (with `Cart` button shown only on `/shop/`).
+* **Delayed Newsletter / Special-Offers Popup:** Triggers at 12s or 50% scroll (whichever first) on eligible pages; excluded on `/weddings/`, `/shop/`, `/contact/`, and `/tam-dashboard*`; offers Tam's Oreo Brookie recipe + flash-sale/class-date/Baker's Box drop alerts (no unconfirmed discount/GOLD claims); unchecked marketing consent, `Esc`/focus-trap, mobile bottom-sheet, and `localStorage` cap (once per 30 days, never again after signup or 2 closes).

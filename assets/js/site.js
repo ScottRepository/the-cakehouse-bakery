@@ -414,4 +414,147 @@
     calcFinish.addEventListener("change", updateCalc);
     updateCalc();
   }
+
+  // Phase 8: Triptych tap-expand on touch devices (static under reduced-motion)
+  const triptychPanels = document.querySelectorAll(".triptych-panel");
+  if (triptychPanels.length && !reducedMotion) {
+    triptychPanels.forEach((panel) => {
+      panel.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        const already = panel.classList.contains("is-tapped");
+        triptychPanels.forEach((p) => p.classList.remove("is-tapped"));
+        if (!already) panel.classList.add("is-tapped");
+      });
+    });
+  }
+
+  // Phase 8: Delayed Newsletter / Special-Offers Popup (12s OR 50% scroll, capped, excluded on /weddings/, /shop/, /contact/, /tam-dashboard)
+  const offerPopup = document.getElementById("offer-popup");
+  const path = window.location.pathname || "/";
+  const isExcludedPath =
+    path.startsWith("/weddings") ||
+    path.startsWith("/tam-dashboard") ||
+    path.startsWith("/contact") ||
+    path.startsWith("/shop");
+
+  if (offerPopup && !isExcludedPath) {
+    const STORAGE_KEY = "cakehouse_offer_popup_v1";
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+    function readPopupState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function writePopupState(patch) {
+      try {
+        const next = { ...readPopupState(), ...patch };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    const st = readPopupState();
+    const recentlyShown = st.lastShownAt && Date.now() - st.lastShownAt < THIRTY_DAYS_MS;
+    const cappedOut = st.subscribed === true || (st.dismissCount || 0) >= 2 || recentlyShown;
+
+    if (!cappedOut) {
+      let triggered = false;
+      let timerId = null;
+      let prevFocus = null;
+
+      const card = offerPopup.querySelector(".offer-popup-card");
+      const closeBtn = document.getElementById("offer-popup-close");
+      const dismissBtn = document.getElementById("offer-popup-dismiss");
+      const offerForm = document.getElementById("offer-popup-form");
+
+      function getFocusable() {
+        return Array.from(
+          card.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.offsetParent !== null);
+      }
+
+      function onKeyDown(e) {
+        if (!offerPopup.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closePopup(true);
+          return;
+        }
+        if (e.key === "Tab") {
+          const items = getFocusable();
+          if (!items.length) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      function openPopup() {
+        if (triggered) return;
+        triggered = true;
+        clearTimeout(timerId);
+        window.removeEventListener("scroll", onScrollCheck);
+        prevFocus = document.activeElement;
+        writePopupState({ lastShownAt: Date.now() });
+        offerPopup.classList.add("open");
+        offerPopup.setAttribute("aria-hidden", "false");
+        document.addEventListener("keydown", onKeyDown);
+        const focusables = getFocusable();
+        if (focusables.length) focusables[0].focus();
+      }
+
+      function closePopup(countDismiss) {
+        offerPopup.classList.remove("open");
+        offerPopup.setAttribute("aria-hidden", "true");
+        document.removeEventListener("keydown", onKeyDown);
+        if (countDismiss) {
+          const cur = readPopupState();
+          writePopupState({ dismissCount: (cur.dismissCount || 0) + 1 });
+        }
+        if (prevFocus && typeof prevFocus.focus === "function") {
+          prevFocus.focus();
+        }
+      }
+
+      function onScrollCheck() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        if (maxScroll > 0 && window.scrollY / maxScroll >= 0.5) {
+          openPopup();
+        }
+      }
+
+      timerId = setTimeout(openPopup, 12000);
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+
+      closeBtn?.addEventListener("click", () => closePopup(true));
+      dismissBtn?.addEventListener("click", () => closePopup(true));
+      offerPopup.addEventListener("click", (e) => {
+        if (e.target === offerPopup) closePopup(true);
+      });
+
+      if (offerForm) {
+        window.handleLeadForm(offerForm, {
+          intent: "newsletter_offer",
+          source: "delayed_offer_popup",
+          transactionalTemplate: "oreo_brookie_recipe",
+          confirmTitle: "Request saved",
+          onSuccess: () => {
+            writePopupState({ subscribed: true });
+          },
+        });
+      }
+    }
+  }
 })();
