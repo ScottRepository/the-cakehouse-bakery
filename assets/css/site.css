@@ -706,28 +706,42 @@ body.theme-school {
 section[id], div[id] { scroll-margin-top: 132px; }
 
 /* ==========================================================================
-   PHASE 8: THREE-PANEL SPLASH TRIPTYCH (Above-the-fold Desktop + Mobile)
+   PHASE 8: SPLIT INTRO + THREE-PANEL SPLASH TRIPTYCH (Desktop + Mobile)
    ========================================================================== */
 .splash-triptych-section {
-  padding: 14px 0 22px;
+  padding: 12px 0 18px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
-.splash-header h1 {
-  font-size: clamp(1.75rem, 3.8vw, 3.1rem);
-  line-height: 1.08;
+.splash-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.splash-intro h1 {
+  font-size: clamp(1.65rem, 4.4vw, 2.85rem);
+  line-height: 1.06;
+}
+.splash-summary {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 639px) {
+  .splash-actions { display: none; }
 }
 .triptych-grid {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .triptych-panel {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  min-height: 178px;
-  height: 178px;
+  min-height: 148px;
+  height: 148px;
   display: flex;
   align-items: flex-end;
   color: #fff;
@@ -745,14 +759,14 @@ section[id], div[id] { scroll-margin-top: 132px; }
 .triptych-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 18, 17, 0.14) 0%, rgba(20, 18, 17, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(20, 18, 17, 0.14) 0%, rgba(20, 18, 17, 0.82) 100%);
   z-index: 1;
 }
 .triptych-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 14px 16px;
+  padding: 12px 14px;
 }
 .triptych-kicker {
   display: block;
@@ -763,14 +777,14 @@ section[id], div[id] { scroll-margin-top: 132px; }
   color: #ead7b7;
 }
 .triptych-content h2 {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   color: #fff;
   margin-top: 2px;
 }
 .triptych-promise {
-  margin: 4px 0 0;
-  font-size: 11.5px;
-  line-height: 1.35;
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.32;
   color: rgba(255, 255, 255, 0.92);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -782,7 +796,7 @@ section[id], div[id] { scroll-margin-top: 132px; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 7px;
   flex-wrap: wrap;
 }
 .triptych-price {
@@ -801,26 +815,37 @@ section[id], div[id] { scroll-margin-top: 132px; }
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
-@media (min-width: 860px) {
-  .splash-triptych-section { padding: 20px 0 28px; }
+@media (min-width: 960px) {
+  .splash-triptych-section { padding: 26px 0 32px; }
+  .splash-split {
+    grid-template-columns: 1fr 1.85fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .splash-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .splash-summary { font-size: 13.5px; line-height: 1.6; }
   .triptych-grid {
     flex-direction: row;
-    gap: 14px;
-    height: clamp(390px, 56vh, 520px);
+    gap: 12px;
+    height: clamp(410px, 58vh, 520px);
   }
   .triptych-panel {
     flex: 1 1 0%;
     height: 100%;
-    min-height: 390px;
+    min-height: 410px;
   }
   .triptych-panel:hover,
   .triptych-panel:focus-within,
   .triptych-panel.is-tapped {
-    flex: 1.28 1 0%;
+    flex: 1.32 1 0%;
   }
-  .triptych-content { padding: 22px; }
-  .triptych-content h2 { font-size: 1.85rem; }
-  .triptych-promise { font-size: 12.5px; -webkit-line-clamp: 3; }
+  .triptych-content { padding: 18px 16px; }
+  .triptych-content h2 { font-size: 1.55rem; }
+  .triptych-promise { font-size: 11.5px; -webkit-line-clamp: 3; }
 }
 
 /* ==========================================================================

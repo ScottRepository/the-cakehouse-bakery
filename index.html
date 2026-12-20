@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=5" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=6" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -118,78 +118,63 @@
 
     <section class="splash-triptych-section">
       <div class="container">
-        <div class="splash-header text-center">
-          <div class="eyebrow">The CakeHouse • Norwood, Ontario • By Appointment Only</div>
-          <h1 class="mt-1">One baker. Three ways to celebrate.</h1>
-        </div>
-
-        <div id="three-doors" class="triptych-grid mt-2" aria-label="Three Doors">
-          <article class="triptych-panel triptych-weddings">
-            <img src="/assets/images/bespoke-wedding-cake.jpg" width="1200" height="896" alt="Three-tier bespoke floral wedding cake by CakeHouse Weddings" class="triptych-img" />
-            <div class="triptych-scrim" aria-hidden="true"></div>
-            <div class="triptych-content">
-              <span class="triptych-kicker">Door 1 • The Experience</span>
-              <h2>CakeHouse Weddings</h2>
-              <p class="triptych-promise">Bespoke tiered wedding cakes &amp; sweet tables across Peterborough, Kawarthas &amp; PEC.</p>
-              <div class="triptych-meta">
-                <span class="triptych-price">From $8 / serving</span>
-                <a href="/weddings/#check-date" class="btn btn-light btn-sm">Check Your Date →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="triptych-panel triptych-box">
-            <img src="/assets/images/bakers-box.jpg" width="1200" height="896" alt="The Monthly Baker's Box stuffed cookies and fudge brownies" class="triptych-img" />
-            <div class="triptych-scrim" aria-hidden="true"></div>
-            <div class="triptych-content">
-              <span class="triptych-kicker">Door 2 • The Club</span>
-              <h2>The Baker’s Box</h2>
-              <p class="triptych-promise">6 giant stuffed cookies &amp; 6 fudge brownies shipped monthly across Canada.</p>
-              <div class="triptych-meta">
-                <span class="triptych-price">$48 / mo · $52 Gift</span>
-                <a href="/shop/" class="btn btn-light btn-sm">Explore Baker’s Box →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="triptych-panel triptych-school">
-            <img src="/assets/images/class-workshop.jpg" width="800" height="800" alt="CakeHouse School hands-on baking and decorating workshops in Norwood" class="triptych-img" />
-            <div class="triptych-scrim" aria-hidden="true"></div>
-            <div class="triptych-content">
-              <span class="triptych-kicker">Door 3 • The Gathering</span>
-              <h2>CakeHouse School</h2>
-              <p class="triptych-promise">Fun 2-hour hands-on cookie decorating workshops at Norwood Town Hall.</p>
-              <div class="triptych-meta">
-                <span class="triptych-price">$60 / seat</span>
-                <a href="/classes/" class="btn btn-light btn-sm">Join Waitlist →</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="grid grid-2" style="align-items:center;gap:32px;">
-          <div>
-            <div class="eyebrow">Meet the Baker</div>
-            <h2 class="mt-1">Baked from scratch in Norwood, Ontario</h2>
-            <p class="lede mt-2">
-              I’m Tammy — a one-woman custom bakery in a dedicated, health-inspected Norwood kitchen serving Peterborough, the Kawartha Lakes, and Prince Edward County. Whether you’re planning a wedding showpiece, unboxing cookies across Canada, or decorating together at Town Hall, it’s all made from scratch here.
+        <div class="splash-split">
+          <div class="splash-intro">
+            <div class="eyebrow">The CakeHouse • Norwood, Ontario</div>
+            <h1 class="mt-1">One baker.<br>Three ways to celebrate.</h1>
+            <p class="splash-summary mt-2">
+              I’m Tammy — a one-woman custom bakery in a dedicated, health-inspected Norwood kitchen serving Peterborough, the Kawartha Lakes, and Prince Edward County. Pick how you’d like to celebrate:
             </p>
-            <div class="flex-gap mt-3">
-              <a href="/about-tam/" class="btn btn-sage">Meet Tammy</a>
-              <a href="/custom-cakes/" class="btn btn-outline">Custom Cakes &amp; Sweet Tables</a>
-              <a href="/shows/" class="btn btn-outline">Shows &amp; Markets</a>
+            <div class="splash-actions flex-gap mt-2">
+              <a href="/about-tam/" class="btn btn-outline btn-sm">Meet Tammy</a>
+              <a href="/custom-cakes/" class="btn btn-outline btn-sm">Custom Cakes</a>
+              <a href="/shows/" class="btn btn-outline btn-sm">Shows &amp; Markets</a>
             </div>
-            <p class="tiny mt-2">Strictly by appointment only — exact studio pickup address shared upon confirmation.</p>
+            <p class="tiny splash-appt mt-2">Strictly by appointment only — exact studio pickup address shared upon confirmation.</p>
           </div>
-          <div class="card" style="padding:26px;background:var(--surface);">
-            <div class="eyebrow eyebrow-dark">Three Ways to Celebrate</div>
-            <p class="small mt-2"><strong>Weddings:</strong> Consultation-led wedding cakes, croquembouche, macarons, meringues &amp; favours.</p>
-            <p class="small mt-1"><strong>The Baker’s Box:</strong> Monthly Canada-wide cookie &amp; brownie subscription, plus Norwood pickup drops.</p>
-            <p class="small mt-1"><strong>CakeHouse School:</strong> Seasonal decorating classes at Norwood Town Hall with hot chocolate bar &amp; supplies included.</p>
+
+          <div id="three-doors" class="triptych-grid" aria-label="Three Doors">
+            <article class="triptych-panel triptych-weddings">
+              <img src="/assets/images/bespoke-wedding-cake.jpg" width="1200" height="896" alt="Three-tier bespoke floral wedding cake by CakeHouse Weddings" class="triptych-img" />
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-content">
+                <span class="triptych-kicker">Door 1 • The Experience</span>
+                <h2>CakeHouse Weddings</h2>
+                <p class="triptych-promise">Bespoke tiered wedding cakes &amp; sweet tables across Peterborough, Kawarthas &amp; PEC.</p>
+                <div class="triptych-meta">
+                  <span class="triptych-price">From $8 / serving</span>
+                  <a href="/weddings/#check-date" class="btn btn-light btn-sm">Check Your Date →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="triptych-panel triptych-box">
+              <img src="/assets/images/bakers-box.jpg" width="1200" height="896" alt="The Monthly Baker's Box stuffed cookies and fudge brownies" class="triptych-img" />
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-content">
+                <span class="triptych-kicker">Door 2 • The Club</span>
+                <h2>The Baker’s Box</h2>
+                <p class="triptych-promise">6 giant stuffed cookies &amp; 6 fudge brownies shipped monthly across Canada.</p>
+                <div class="triptych-meta">
+                  <span class="triptych-price">$48 / mo · $52 Gift</span>
+                  <a href="/shop/" class="btn btn-light btn-sm">Explore Baker’s Box →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="triptych-panel triptych-school">
+              <img src="/assets/images/class-workshop.jpg" width="800" height="800" alt="CakeHouse School hands-on baking and decorating workshops in Norwood" class="triptych-img" />
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-content">
+                <span class="triptych-kicker">Door 3 • The Gathering</span>
+                <h2>CakeHouse School</h2>
+                <p class="triptych-promise">Fun 2-hour hands-on cookie decorating workshops at Norwood Town Hall.</p>
+                <div class="triptych-meta">
+                  <span class="triptych-price">$60 / seat</span>
+                  <a href="/classes/" class="btn btn-light btn-sm">Join Waitlist →</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -335,6 +320,6 @@
     }
   });
 </script>
-  <script src="/assets/js/site.js?v=5"></script>
+  <script src="/assets/js/site.js?v=6"></script>
 </body>
 </html>
