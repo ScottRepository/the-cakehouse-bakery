@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=7" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -133,12 +133,12 @@
             <p class="tiny splash-appt mt-2">Strictly by appointment only — exact studio pickup address shared upon confirmation.</p>
           </div>
 
-          <div id="three-doors" class="triptych-grid" aria-label="Three Doors">
+          <div id="three-doors" class="triptych-grid" aria-label="Three Experiences">
             <article class="triptych-panel triptych-weddings">
               <img src="/assets/images/bespoke-wedding-cake.jpg" width="1200" height="896" alt="Three-tier bespoke floral wedding cake by CakeHouse Weddings" class="triptych-img" />
               <div class="triptych-scrim" aria-hidden="true"></div>
               <div class="triptych-content">
-                <span class="triptych-kicker">Door 1 • The Experience</span>
+                <span class="triptych-kicker">The Experience</span>
                 <h2>CakeHouse Weddings</h2>
                 <p class="triptych-promise">Bespoke tiered wedding cakes &amp; sweet tables across Peterborough, Kawarthas &amp; PEC.</p>
                 <div class="triptych-meta">
@@ -152,11 +152,11 @@
               <img src="/assets/images/bakers-box.jpg" width="1200" height="896" alt="The Monthly Baker's Box stuffed cookies and fudge brownies" class="triptych-img" />
               <div class="triptych-scrim" aria-hidden="true"></div>
               <div class="triptych-content">
-                <span class="triptych-kicker">Door 2 • The Club</span>
+                <span class="triptych-kicker">The Club</span>
                 <h2>The Baker’s Box</h2>
                 <p class="triptych-promise">6 giant stuffed cookies &amp; 6 fudge brownies shipped monthly across Canada.</p>
                 <div class="triptych-meta">
-                  <span class="triptych-price">$48 / mo · $52 Gift</span>
+                  <span class="triptych-price">$48/mo · $52 gift</span>
                   <a href="/shop/" class="btn btn-light btn-sm">Explore Baker’s Box →</a>
                 </div>
               </div>
@@ -166,7 +166,7 @@
               <img src="/assets/images/class-workshop.jpg" width="800" height="800" alt="CakeHouse School hands-on baking and decorating workshops in Norwood" class="triptych-img" />
               <div class="triptych-scrim" aria-hidden="true"></div>
               <div class="triptych-content">
-                <span class="triptych-kicker">Door 3 • The Gathering</span>
+                <span class="triptych-kicker">The Gathering</span>
                 <h2>CakeHouse School</h2>
                 <p class="triptych-promise">Fun 2-hour hands-on cookie decorating workshops at Norwood Town Hall.</p>
                 <div class="triptych-meta">
@@ -203,34 +203,36 @@
 
     <section class="section">
       <div class="container">
-        <div class="grid grid-2" style="gap:32px;align-items:center;">
-          <div>
-            <div class="eyebrow">What’s New &amp; Flash Sales</div>
-            <h2 class="mt-1">Pop-Up Flash Sales &amp; Markets</h2>
-            <p class="small mt-2">While there’s no daily walk-in storefront, Tammy announces occasional Norwood flash sales throughout the year with plenty of notice so you can zip in for fresh bakes.</p>
+        <div class="flash-sales-grid">
+          <div class="card flash-info-card">
+            <div>
+              <div class="eyebrow">What’s New &amp; Flash Sales</div>
+              <h2 class="mt-1">Pop-Up Flash Sales &amp; Markets</h2>
+              <p class="small mt-2">While there’s no daily walk-in storefront, Tammy announces occasional Norwood flash sales throughout the year with plenty of notice so you can zip in for fresh bakes.</p>
+            </div>
             <div class="flex-gap mt-3">
               <a href="/shows/" class="btn btn-outline btn-sm">See Shows &amp; Markets →</a>
               <a href="/custom-cakes/" class="btn btn-sm">Custom Cake Pricing →</a>
             </div>
           </div>
-          <div class="card" style="padding:26px;background:var(--sage-dark);color:#fff;border-color:var(--sage-dark);">
-            <div class="grid grid-2" style="gap:18px;align-items:center;">
-              <div style="overflow:hidden;"><img src="/assets/images/oreo-brookie.jpg" width="600" height="800" alt="Oreo Brookie Recipe by Tammy" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;" /></div>
-              <div>
-                <span class="badge badge-blush">Snag Your Free Gift</span>
-                <h3 class="mt-1" style="color:#fff;">Love Baking?</h3>
-                <p class="small mt-1" style="color:#e5ece6;">Request Tammy’s <strong>Oreo Brookie Recipe</strong> and stay in the loop for flash sales.</p>
-                <form id="home-brookie-form" class="form-grid mt-2">
-                  <input type="text" name="name" placeholder="First name" required />
-                  <input type="email" name="email" placeholder="Email address" required />
-                  <label class="consent-box" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:#fff;">
-                    <input type="checkbox" data-marketing-consent />
-                    <span>Yes, email me the Oreo Brookie recipe and flash-sale updates.</span>
-                  </label>
-                  <button type="submit" class="btn btn-light btn-sm btn-block">Request Recipe</button>
-                </form>
-                <div class="form-result" role="status" style="color:#1a1a1a;"></div>
-              </div>
+          <div class="card flash-recipe-card">
+            <div class="flash-recipe-media">
+              <img src="/assets/images/oreo-brookie.jpg" width="600" height="800" alt="Oreo Brookie Recipe by Tammy" loading="lazy" />
+            </div>
+            <div class="flash-recipe-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Free Recipe</span>
+              <h3 class="mt-1" style="color:#fff;">Love Baking?</h3>
+              <p class="small mt-1" style="color:#e5ece6;">Request Tammy’s <strong>Oreo Brookie Recipe</strong> and stay in the loop for flash-sale announcements.</p>
+              <form id="home-brookie-form" class="form-grid mt-2">
+                <input type="text" name="name" placeholder="First name" required />
+                <input type="email" name="email" placeholder="Email address" required />
+                <label class="consent-box" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:#fff;">
+                  <input type="checkbox" data-marketing-consent />
+                  <span>Yes, email me the Oreo Brookie recipe and flash-sale updates.</span>
+                </label>
+                <button type="submit" class="btn btn-light btn-sm btn-block">Request Recipe</button>
+              </form>
+              <div class="form-result" role="status" style="color:#1a1a1a;"></div>
             </div>
           </div>
         </div>
@@ -320,6 +322,6 @@
     }
   });
 </script>
-  <script src="/assets/js/site.js?v=6"></script>
+  <script src="/assets/js/site.js?v=7"></script>
 </body>
 </html>

@@ -796,14 +796,19 @@ section[id], div[id] { scroll-margin-top: 132px; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 7px;
-  flex-wrap: wrap;
+  margin-top: 8px;
+  flex-wrap: nowrap;
 }
 .triptych-price {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: #fff;
+  white-space: nowrap;
+}
+.triptych-meta .btn-sm {
+  white-space: nowrap;
+  padding: 8px 12px;
 }
 .triptych-panel:hover .triptych-img,
 .triptych-panel:focus-within .triptych-img,
@@ -845,7 +850,58 @@ section[id], div[id] { scroll-margin-top: 132px; }
   }
   .triptych-content { padding: 18px 16px; }
   .triptych-content h2 { font-size: 1.55rem; }
-  .triptych-promise { font-size: 11.5px; -webkit-line-clamp: 3; }
+  .triptych-promise { font-size: 11.5px; -webkit-line-clamp: 3; min-height: 3.96em; }
+  .triptych-meta { flex-direction: column; align-items: flex-start; gap: 7px; }
+}
+
+/* What's New & Flash Sales unified grid */
+.flash-sales-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.flash-info-card {
+  padding: 28px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.flash-recipe-card {
+  padding: 28px;
+  background: var(--sage-dark);
+  color: #fff;
+  border-color: var(--sage-dark);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.flash-recipe-media {
+  overflow: hidden;
+  border-radius: 2px;
+}
+.flash-recipe-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.flash-recipe-body {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 640px) {
+  .flash-recipe-card {
+    grid-template-columns: 175px 1fr;
+    gap: 22px;
+  }
+}
+@media (min-width: 960px) {
+  .flash-sales-grid {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 28px;
+  }
 }
 
 /* ==========================================================================
