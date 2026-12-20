@@ -740,8 +740,8 @@ section[id], div[id] { scroll-margin-top: 132px; }
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  min-height: 148px;
-  height: 148px;
+  min-height: 158px;
+  height: auto;
   display: flex;
   align-items: flex-end;
   color: #fff;
