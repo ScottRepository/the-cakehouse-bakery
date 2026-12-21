@@ -16,14 +16,22 @@ import { ADMIN_HTML } from "./admin-html.js";
 import { verifyAccessJwt } from "./auth.js";
 import {
   deleteBlogPost,
+  deleteProduct,
+  deleteWhatsNew,
+  duplicateProduct,
   getAdminCmsState,
   getAnalyticsSummary,
   getPublicSiteContent,
   listBlogPosts,
   listMediaAssets,
+  listProducts,
+  listWhatsNew,
   recordAnalyticsMetric,
+  restoreWhatsNewVersion,
   saveAdminCmsEdit,
   saveBlogPost,
+  saveProduct,
+  saveWhatsNew,
   uploadMediaAsset,
 } from "./cms.js";
 
@@ -171,6 +179,28 @@ export default {
       return json({ ok: true, posts });
     }
 
+    if (url.pathname === "/api/products" && request.method === "GET") {
+      if (!env.DB) return json({ ok: true, products: [] });
+      let includeDrafts = false;
+      if (url.searchParams.get("preview") === "1") {
+        const auth = await verifyAccessJwt(request, env);
+        includeDrafts = auth.ok;
+      }
+      const products = await listProducts(env.DB, { publicOnly: true, includeDrafts });
+      return json({ ok: true, preview: includeDrafts, products });
+    }
+
+    if (url.pathname === "/api/whats-new" && request.method === "GET") {
+      if (!env.DB) return json({ ok: true, months: [] });
+      let includeDrafts = false;
+      if (url.searchParams.get("preview") === "1") {
+        const auth = await verifyAccessJwt(request, env);
+        includeDrafts = auth.ok;
+      }
+      const months = await listWhatsNew(env.DB, { publicOnly: true, includeDrafts });
+      return json({ ok: true, preview: includeDrafts, months });
+    }
+
     if (url.pathname === "/api/metrics" && request.method === "POST") {
       if (!env.DB) return json({ ok: true, recorded: 0 });
       try {
@@ -264,6 +294,58 @@ export default {
     if (url.pathname === "/api/admin/analytics" && request.method === "GET") {
       if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
       return json({ ok: true, ...(await getAnalyticsSummary(env.DB)) });
+    }
+
+    // Products Catalogue CRUD
+    if (url.pathname === "/api/admin/products" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      return json({ ok: true, products: await listProducts(env.DB, { publicOnly: false }) });
+    }
+
+    if (url.pathname === "/api/admin/products" && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const body = await request.json().catch(() => null);
+      const res = await saveProduct(env.DB, body, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname.startsWith("/api/admin/products/") && url.pathname.endsWith("/duplicate") && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const parts = url.pathname.split("/");
+      const id = Number(parts[4]);
+      const res = await duplicateProduct(env.DB, id, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname.startsWith("/api/admin/products/") && request.method === "DELETE") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const id = Number(url.pathname.split("/").pop());
+      const res = await deleteProduct(env.DB, id);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    // What's New ("This Month at CakeHouse") CRUD & Undo
+    if (url.pathname === "/api/admin/whats-new" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      return json({ ok: true, months: await listWhatsNew(env.DB, { publicOnly: false }) });
+    }
+
+    if (url.pathname === "/api/admin/whats-new" && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const body = await request.json().catch(() => null);
+      if (body?.action === "restore" && body?.id && body?.version_id) {
+        const res = await restoreWhatsNewVersion(env.DB, Number(body.id), Number(body.version_id), adminEmail);
+        return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+      }
+      const res = await saveWhatsNew(env.DB, body, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname.startsWith("/api/admin/whats-new/") && request.method === "DELETE") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const id = Number(url.pathname.split("/").pop());
+      const res = await deleteWhatsNew(env.DB, id);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
     }
 
     // 6. Serve static assets with noindex header during preview

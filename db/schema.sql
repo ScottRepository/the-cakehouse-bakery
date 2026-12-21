@@ -163,3 +163,48 @@ CREATE TABLE IF NOT EXISTS analytics_daily (
   count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, metric_key)
 );
+
+-- 10. Products & Offerings Catalogue (Draft/Preview/Publish + future Shopify fields)
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL, -- 'Box' | 'Class' | 'Recipe' | 'Pickup Drop' | 'Tasting Box' | 'Custom & Sweet Table' | 'Wayward Add-On' | 'Gift Card' | 'Other'
+  description TEXT NOT NULL DEFAULT '',
+  price_text TEXT NOT NULL DEFAULT '',
+  variants_text TEXT NOT NULL DEFAULT '',
+  fulfilment TEXT NOT NULL DEFAULT 'pickup', -- 'ship' | 'pickup' | 'digital' | 'class_seat' | 'inquiry'
+  inventory_or_seats INTEGER,
+  class_dates TEXT NOT NULL DEFAULT '',
+  photo_url TEXT NOT NULL DEFAULT '',
+  photo_alt TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'draft', -- 'live' | 'draft' | 'hidden' | 'sample'
+  shopify_status TEXT NOT NULL DEFAULT 'not_connected', -- 'not_connected' | 'linked' | 'not_applicable'
+  shopify_url TEXT NOT NULL DEFAULT '',
+  shopify_handle TEXT NOT NULL DEFAULT '',
+  shopify_sku TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 100,
+  updated_by TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- 11. What's New — This Month at CakeHouse
+CREATE TABLE IF NOT EXISTS whats_new_months (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  month_label TEXT NOT NULL,
+  title TEXT NOT NULL,
+  photo_url TEXT NOT NULL DEFAULT '',
+  photo_alt TEXT NOT NULL DEFAULT '',
+  story_text TEXT NOT NULL DEFAULT '',
+  flash_sale_dates TEXT NOT NULL DEFAULT '',
+  class_dates TEXT NOT NULL DEFAULT '',
+  box_flavour TEXT NOT NULL DEFAULT '',
+  show_dates TEXT NOT NULL DEFAULT '',
+  recipe_of_month TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'draft', -- 'draft' | 'published' | 'archived'
+  updated_by TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  published_at TEXT
+);

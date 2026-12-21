@@ -24,7 +24,9 @@ function createMockDb() {
     blog_posts: [],
     media_assets: [],
     analytics_daily: [],
-    seq: { contacts: 0, consent_events: 0, inquiries: 0, transactional_sends: 0, sync_events: 0, site_content_versions: 0, blog_posts: 0, media_assets: 0 },
+    products: [],
+    whats_new_months: [],
+    seq: { contacts: 0, consent_events: 0, inquiries: 0, transactional_sends: 0, sync_events: 0, site_content_versions: 0, blog_posts: 0, media_assets: 0, products: 0, whats_new_months: 0 },
   };
 
   function prepare(sql) {
@@ -133,6 +135,36 @@ function createMockDb() {
     if (s.startsWith("SELECT metric_key, SUM(count) AS total FROM analytics_daily")) {
       return state.analytics_daily.map((a) => ({ metric_key: a.metric_key, total: a.count }));
     }
+    if (s.startsWith("SELECT COUNT(*) AS cnt FROM products")) {
+      return [{ cnt: state.products.length }];
+    }
+    if (s.startsWith("SELECT * FROM products WHERE status IN ('live', 'draft', 'sample')")) {
+      return state.products.filter((p) => ["live", "draft", "sample"].includes(p.status));
+    }
+    if (s.startsWith("SELECT * FROM products WHERE status = 'live'")) {
+      return state.products.filter((p) => p.status === "live");
+    }
+    if (s.startsWith("SELECT * FROM products ORDER BY")) {
+      return state.products.slice();
+    }
+    if (s.startsWith("SELECT * FROM products WHERE id = ?")) {
+      return state.products.filter((p) => p.id === args[0]);
+    }
+    if (s.startsWith("SELECT * FROM whats_new_months WHERE status IN ('published', 'draft')")) {
+      return state.whats_new_months.filter((w) => ["published", "draft"].includes(w.status));
+    }
+    if (s.startsWith("SELECT * FROM whats_new_months WHERE status = 'published'")) {
+      return state.whats_new_months.filter((w) => w.status === "published");
+    }
+    if (s.startsWith("SELECT * FROM whats_new_months ORDER BY")) {
+      return state.whats_new_months.slice().sort((a, b) => b.id - a.id);
+    }
+    if (s.startsWith("SELECT * FROM whats_new_months WHERE id = ?")) {
+      return state.whats_new_months.filter((w) => w.id === args[0]);
+    }
+    if (s.startsWith("SELECT * FROM site_content_versions WHERE id = ? AND content_key = ?")) {
+      return state.site_content_versions.filter((v) => v.id === args[0] && v.content_key === args[1]);
+    }
     throw new Error("Unhandled mock SELECT: " + s);
   }
 
@@ -195,6 +227,66 @@ function createMockDb() {
       if (row) row.count += 1;
       else state.analytics_daily.push({ day, metric_key, count: 1 });
       return { meta: { changes: 1 } };
+    }
+    if (s.startsWith("INSERT OR IGNORE INTO products")) {
+      if (!state.products.some((p) => p.slug === args[0])) {
+        const id = ++state.seq.products;
+        state.products.push({
+          id, slug: args[0], name: args[1], category: args[2], description: args[3], price_text: args[4],
+          variants_text: args[5], fulfilment: args[6], inventory_or_seats: args[7], class_dates: args[8],
+          photo_url: args[9], photo_alt: args[10], status: args[11], shopify_status: args[12], sort_order: args[13],
+          shopify_url: "", shopify_handle: "", shopify_sku: "",
+        });
+      }
+      return { meta: { changes: 1 } };
+    }
+    if (s.startsWith("INSERT INTO products")) {
+      const id = ++state.seq.products;
+      state.products.push({
+        id, slug: args[0], name: args[1], category: args[2], description: args[3], price_text: args[4],
+        variants_text: args[5], fulfilment: args[6], inventory_or_seats: args[7], class_dates: args[8],
+        photo_url: args[9], photo_alt: args[10], status: args[11], shopify_status: args[12],
+        shopify_url: args[13], shopify_handle: args[14], shopify_sku: args[15], sort_order: 90, updated_by: args[16],
+      });
+      return { meta: { changes: 1, last_row_id: id } };
+    }
+    if (s.startsWith("UPDATE products SET")) {
+      const p = state.products.find((x) => x.id === args[16]);
+      if (p) {
+        p.name = args[0]; p.category = args[1]; p.description = args[2]; p.price_text = args[3];
+        p.variants_text = args[4]; p.fulfilment = args[5]; p.inventory_or_seats = args[6]; p.class_dates = args[7];
+        p.photo_url = args[8]; p.photo_alt = args[9]; p.status = args[10]; p.shopify_status = args[11];
+        p.shopify_url = args[12]; p.shopify_handle = args[13]; p.shopify_sku = args[14]; p.updated_by = args[15];
+      }
+      return { meta: { changes: p ? 1 : 0 } };
+    }
+    if (s.startsWith("DELETE FROM products WHERE id = ?")) {
+      const before = state.products.length;
+      state.products = state.products.filter((x) => x.id !== args[0]);
+      return { meta: { changes: before - state.products.length } };
+    }
+    if (s.startsWith("INSERT INTO whats_new_months")) {
+      const id = ++state.seq.whats_new_months;
+      state.whats_new_months.push({
+        id, month_label: args[0], title: args[1], photo_url: args[2], photo_alt: args[3], story_text: args[4],
+        flash_sale_dates: args[5], class_dates: args[6], box_flavour: args[7], show_dates: args[8],
+        recipe_of_month: args[9], status: args[10], updated_by: args[11], published_at: args[12],
+      });
+      return { meta: { changes: 1, last_row_id: id } };
+    }
+    if (s.startsWith("UPDATE whats_new_months SET")) {
+      const w = state.whats_new_months.find((x) => x.id === args[12]);
+      if (w) {
+        w.month_label = args[0]; w.title = args[1]; w.photo_url = args[2]; w.photo_alt = args[3];
+        w.story_text = args[4]; w.flash_sale_dates = args[5]; w.class_dates = args[6]; w.box_flavour = args[7];
+        w.show_dates = args[8]; w.recipe_of_month = args[9]; w.status = args[10]; w.updated_by = args[11];
+      }
+      return { meta: { changes: w ? 1 : 0 } };
+    }
+    if (s.startsWith("DELETE FROM whats_new_months WHERE id = ?")) {
+      const before = state.whats_new_months.length;
+      state.whats_new_months = state.whats_new_months.filter((x) => x.id !== args[0]);
+      return { meta: { changes: before - state.whats_new_months.length } };
     }
     if (s.startsWith("INSERT INTO contacts")) {
       const id = ++state.seq.contacts;
@@ -598,6 +690,48 @@ test("Tammy Admin (/admin): auth gate, CMS draft/preview/publish/undo, blog, med
     }), env);
     const stats = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/analytics", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json();
     assert.equal(stats.pageViews["/weddings/"], 1);
+
+    // 7. Products Catalogue: seed + draft/preview/publish/hide/duplicate/delete + Weddings never Shopify
+    const seeded = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/products", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json();
+    assert.ok(seeded.products.length >= 16);
+    const weddingTasting = seeded.products.find((p) => p.category === "Tasting Box");
+    assert.equal(weddingTasting.shopify_status, "not_applicable");
+
+    const pDraft = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/products", {
+      method: "POST", headers: authJson, body: JSON.stringify({ name: "Test Maple Buns", category: "Pickup Drop", price_text: "$26.00 CAD", status: "draft" }),
+    }), env)).json();
+    assert.equal(pDraft.ok, true);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/products"), env)).json()).products.some((p) => p.id === pDraft.id), false);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/products?preview=1", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json()).products.some((p) => p.id === pDraft.id), true);
+
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/products", {
+      method: "POST", headers: authJson, body: JSON.stringify({ id: pDraft.id, name: "Test Maple Buns", category: "Pickup Drop", price_text: "$26.00 CAD", status: "live" }),
+    }), env);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/products"), env)).json()).products.some((p) => p.id === pDraft.id), true);
+
+    const pDup = await (await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/products/${pDraft.id}/duplicate`, {
+      method: "POST", headers: { "Cf-Access-Jwt-Assertion": jwt },
+    }), env)).json();
+    assert.equal(pDup.ok, true);
+    await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/products/${pDup.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
+    await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/products/${pDraft.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
+
+    // 8. What's New ("This Month at CakeHouse"): draft -> publish -> undo -> delete
+    const wn1 = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/whats-new", {
+      method: "POST", headers: authJson, body: JSON.stringify({ month_label: "Jan 2027", title: "Winter Drop", story_text: "Fresh buns", status: "published" }),
+    }), env)).json();
+    assert.equal(wn1.ok, true);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/whats-new"), env)).json()).months.length, 1);
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/whats-new", {
+      method: "POST", headers: authJson, body: JSON.stringify({ id: wn1.id, month_label: "Jan 2027", title: "Winter Drop V2", story_text: "Updated", status: "published" }),
+    }), env);
+    const allVers = (await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json()).versions;
+    const v1 = allVers.find((v) => v.content_key === `whats_new:${wn1.id}` && v.value.includes('"Winter Drop"'));
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/whats-new", {
+      method: "POST", headers: authJson, body: JSON.stringify({ id: wn1.id, action: "restore", version_id: v1.id }),
+    }), env);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/whats-new"), env)).json()).months[0].title, "Winter Drop");
+    await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/whats-new/${wn1.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
   } finally {
     globalThis.fetch = origFetch;
   }

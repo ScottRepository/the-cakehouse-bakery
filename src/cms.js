@@ -24,6 +24,9 @@ export const ALLOWED_CMS_KEYS = new Map([
   ["seo_home_desc", { label: "Home SEO Description", max: 200 }],
   ["seo_weddings_title", { label: "Weddings SEO Title", max: 120 }],
   ["seo_weddings_desc", { label: "Weddings SEO Description", max: 200 }],
+  ["popup_enabled", { label: "Popup Enabled (true/false)", max: 10 }],
+  ["popup_delay_sec", { label: "Popup Delay (seconds)", max: 10 }],
+  ["popup_snooze_days", { label: "Popup Snooze After Close (days)", max: 10 }],
 ]);
 
 const ALLOWED_METRIC_PREFIXES = ["pv:", "form_start:", "form_submit:", "src:", "popup_signup"];
@@ -82,6 +85,47 @@ export async function ensureCmsSchema(db) {
       metric_key TEXT NOT NULL,
       count INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (day, metric_key)
+    )`,
+    `CREATE TABLE IF NOT EXISTS products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT NOT NULL UNIQUE,
+      name TEXT NOT NULL,
+      category TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      price_text TEXT NOT NULL DEFAULT '',
+      variants_text TEXT NOT NULL DEFAULT '',
+      fulfilment TEXT NOT NULL DEFAULT 'pickup',
+      inventory_or_seats INTEGER,
+      class_dates TEXT NOT NULL DEFAULT '',
+      photo_url TEXT NOT NULL DEFAULT '',
+      photo_alt TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'draft',
+      shopify_status TEXT NOT NULL DEFAULT 'not_connected',
+      shopify_url TEXT NOT NULL DEFAULT '',
+      shopify_handle TEXT NOT NULL DEFAULT '',
+      shopify_sku TEXT NOT NULL DEFAULT '',
+      sort_order INTEGER NOT NULL DEFAULT 100,
+      updated_by TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )`,
+    `CREATE TABLE IF NOT EXISTS whats_new_months (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      month_label TEXT NOT NULL,
+      title TEXT NOT NULL,
+      photo_url TEXT NOT NULL DEFAULT '',
+      photo_alt TEXT NOT NULL DEFAULT '',
+      story_text TEXT NOT NULL DEFAULT '',
+      flash_sale_dates TEXT NOT NULL DEFAULT '',
+      class_dates TEXT NOT NULL DEFAULT '',
+      box_flavour TEXT NOT NULL DEFAULT '',
+      show_dates TEXT NOT NULL DEFAULT '',
+      recipe_of_month TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'draft',
+      updated_by TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      published_at TEXT
     )`,
   ];
   for (const sql of stmts) {
@@ -362,4 +406,216 @@ export async function getAnalyticsSummary(db) {
   }
 
   return { pageViews, formStarts, formSubmits, sources, popupSignups };
+}
+
+// Seed catalogue from verified existing site content only (never invent offers/prices)
+const SEED_PRODUCTS = [
+  { slug: "bakers-box-subscription", name: "Monthly Baker's Box Subscription", category: "Box", description: "6 giant NYC stuffed cookies & 6 fudge brownies, shipped Canada-wide.", price_text: "$48.00 CAD / mo", variants_text: "Classic | Non-Celiac GF (+$6) | Vegan-Friendly", fulfilment: "ship", inventory_or_seats: 50, photo_url: "/assets/images/bakers-box.jpg", photo_alt: "Monthly Baker's Box stuffed cookies and fudge brownies", status: "live", shopify_status: "not_connected", sort_order: 10 },
+  { slug: "bakers-box-gift", name: "Baker's Box One-Time Gift", category: "Box", description: "One-time gift box of 6 giant stuffed cookies & 6 fudge brownies, shipped Canada-wide.", price_text: "$52.00 CAD", variants_text: "Classic | Non-Celiac GF (+$6) | Vegan-Friendly", fulfilment: "ship", inventory_or_seats: null, photo_url: "/assets/images/bakers-box.jpg", photo_alt: "Baker's Box one-time gift box", status: "live", shopify_status: "not_connected", sort_order: 15 },
+  { slug: "class-royal-icing", name: "Seasonal Royal Icing Workshop", category: "Class", description: "2-hour hands-on cookie decorating class at Norwood Town Hall. All supplies & hot chocolate bar included.", price_text: "$60.00 / seat", variants_text: "Single Seat", fulfilment: "class_seat", inventory_or_seats: null, class_dates: "Waitlist open — dates coming soon", photo_url: "/assets/images/class-workshop.jpg", photo_alt: "CakeHouse School baking and decorating class", status: "live", shopify_status: "not_connected", sort_order: 20 },
+  { slug: "class-spring-floral", name: "Spring Floral Sugar Cookies", category: "Class", description: "2-hour small-group decorating class at Norwood Town Hall.", price_text: "$60.00 / seat", variants_text: "Single Seat", fulfilment: "class_seat", inventory_or_seats: null, class_dates: "Upcoming — dates coming soon", photo_url: "/assets/images/hero-cakehouse.jpg", photo_alt: "Floral decorating class inspiration", status: "live", shopify_status: "not_connected", sort_order: 25 },
+  { slug: "pickup-classic-buns", name: "Classic Brioche Cinnamon Buns (6-pack)", category: "Pickup Drop", description: "Bi-weekly Norwood studio pickup drop.", price_text: "$24.00 CAD", variants_text: "6-pack", fulfilment: "pickup", inventory_or_seats: null, photo_url: "/assets/images/ig-gingerbread-eggnog-buns.jpg", photo_alt: "Brioche cinnamon buns", status: "live", shopify_status: "not_connected", sort_order: 30 },
+  { slug: "pickup-gourmet-buns", name: "Gourmet Assorted Buns (6-pack)", category: "Pickup Drop", description: "Bi-weekly Norwood studio pickup drop.", price_text: "$28.00 CAD", variants_text: "6-pack", fulfilment: "pickup", inventory_or_seats: null, photo_url: "/assets/images/ig-gingerbread-eggnog-buns.jpg", photo_alt: "Gourmet assorted cinnamon buns", status: "live", shopify_status: "not_connected", sort_order: 32 },
+  { slug: "pickup-market-cookies", name: "Market Cookie 6-Pack", category: "Pickup Drop", description: "Bi-weekly Norwood studio pickup drop.", price_text: "$22.00 CAD", variants_text: "6-pack", fulfilment: "pickup", inventory_or_seats: null, photo_url: "/assets/images/bakers-box.jpg", photo_alt: "Market cookie 6-pack", status: "live", shopify_status: "not_connected", sort_order: 34 },
+  { slug: "wayward-old-fashioned", name: "Wayward Gent Old Fashioned Infusion Jar", category: "Wayward Add-On", description: "Artisan cocktail infusion jar (also available as +$18 Baker's Box add-on).", price_text: "$18.00 CAD", variants_text: "Single Jar", fulfilment: "ship", inventory_or_seats: null, photo_url: "/assets/images/bakers-box.jpg", photo_alt: "Wayward Gent Old Fashioned infusion jar", status: "live", shopify_status: "not_connected", sort_order: 40 },
+  { slug: "wayward-wild-berry-mule", name: "Wayward Gent Wild Berry Mule Infusion Jar", category: "Wayward Add-On", description: "Artisan cocktail infusion jar.", price_text: "$18.00 CAD", variants_text: "Single Jar", fulfilment: "ship", inventory_or_seats: null, photo_url: "/assets/images/bakers-box.jpg", photo_alt: "Wayward Gent Wild Berry Mule jar", status: "live", shopify_status: "not_connected", sort_order: 42 },
+  { slug: "wayward-rimmer-tin", name: "Wayward Gent Cocktail Rimmer Tin", category: "Wayward Add-On", description: "Handcrafted cocktail glass rimmer tin.", price_text: "$10.00 CAD", variants_text: "Single Tin", fulfilment: "ship", inventory_or_seats: null, photo_url: "/assets/images/bakers-box.jpg", photo_alt: "Wayward Gent cocktail rimmer tin", status: "live", shopify_status: "not_connected", sort_order: 44 },
+  { slug: "wedding-tasting-box", name: "Wedding Cake Tasting Box (6 pairings)", category: "Tasting Box", description: "Quarterly wedding tasting box (studio pickup or Canada-wide shipping). Weddings stay inquiry-led, never Shopify.", price_text: "$45.00 CAD", variants_text: "6 miniature pairings", fulfilment: "inquiry", inventory_or_seats: null, photo_url: "/assets/images/bespoke-wedding-cake.jpg", photo_alt: "Wedding cake tasting box", status: "live", shopify_status: "not_applicable", sort_order: 50 },
+  { slug: "custom-celebration-cakes", name: "Custom Celebration Cakes", category: "Custom & Sweet Table", description: "Bespoke celebration cakes by inquiry.", price_text: "From $85", variants_text: "Custom sizing", fulfilment: "inquiry", inventory_or_seats: null, photo_url: "/assets/images/hero-cakehouse.jpg", photo_alt: "Custom celebration cakes", status: "live", shopify_status: "not_applicable", sort_order: 60 },
+  { slug: "sweet-table-cupcakes", name: "Artisanal Cupcakes", category: "Custom & Sweet Table", description: "Hand-piped floral & classic cupcakes.", price_text: "$2.00 – $4.50 each", variants_text: "Per cupcake", fulfilment: "inquiry", inventory_or_seats: null, photo_url: "/assets/images/hero-cakehouse.jpg", photo_alt: "Hand-piped floral cupcakes", status: "live", shopify_status: "not_applicable", sort_order: 62 },
+  { slug: "sweet-table-macarons", name: "Macarons & Macaron Towers", category: "Custom & Sweet Table", description: "French macarons and tiered display towers.", price_text: "$42/doz · Towers $275–$570", variants_text: "Dozen / Tower", fulfilment: "inquiry", inventory_or_seats: null, photo_url: "/assets/images/bespoke-wedding-cake.jpg", photo_alt: "Macarons and towers", status: "live", shopify_status: "not_applicable", sort_order: 64 },
+  { slug: "sweet-table-croquembouche", name: "Croquembouche", category: "Custom & Sweet Table", description: "Choux pastry tower spun with caramel.", price_text: "$36/doz · Towers $220–$475", variants_text: "Dozen / Tower", fulfilment: "inquiry", inventory_or_seats: null, photo_url: "/assets/images/bespoke-wedding-cake.jpg", photo_alt: "Croquembouche tower", status: "live", shopify_status: "not_applicable", sort_order: 66 },
+  { slug: "sweet-table-meringues-tarts", name: "Meringues, Cream Tarts & Brioche Donuts", category: "Custom & Sweet Table", description: "Meringues ($24/doz, towers $175–$350), Cream Tarts ($150–$450), Brioche Donuts ($48–$60/doz), Gourmet & Decorated Cookies ($24–$85/doz).", price_text: "$24 – $450", variants_text: "By inquiry", fulfilment: "inquiry", inventory_or_seats: null, photo_url: "/assets/images/ig-holiday-cookies.jpg", photo_alt: "Decorated sugar cookies", status: "live", shopify_status: "not_applicable", sort_order: 68 },
+  { slug: "recipe-oreo-brookie-sample", name: "Tammy's Oreo Brookie Recipe (SAMPLE)", category: "Recipe", description: "Lead-magnet recipe PDF sample (captured via email signup; sending paused until reveal).", price_text: "Free with signup", variants_text: "Digital PDF", fulfilment: "digital", inventory_or_seats: null, photo_url: "/assets/images/oreo-brookie.jpg", photo_alt: "Oreo Brookie Recipe", status: "sample", shopify_status: "not_applicable", sort_order: 80 },
+];
+
+export async function ensureSeedProducts(db) {
+  await ensureCmsSchema(db);
+  const cnt = await db.prepare("SELECT COUNT(*) AS cnt FROM products").first();
+  if (Number(cnt?.cnt || 0) > 0) return;
+  for (const p of SEED_PRODUCTS) {
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO products (slug, name, category, description, price_text, variants_text, fulfilment, inventory_or_seats, class_dates, photo_url, photo_alt, status, shopify_status, sort_order, updated_by)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'system_seed')`
+      )
+      .bind(
+        p.slug, p.name, p.category, p.description, p.price_text, p.variants_text, p.fulfilment,
+        p.inventory_or_seats ?? null, p.class_dates || "", p.photo_url, p.photo_alt,
+        p.status, p.shopify_status, p.sort_order
+      )
+      .run();
+  }
+}
+
+export async function listProducts(db, { publicOnly = false, includeDrafts = false } = {}) {
+  await ensureSeedProducts(db);
+  const sql = publicOnly
+    ? includeDrafts
+      ? "SELECT * FROM products WHERE status IN ('live', 'draft', 'sample') ORDER BY sort_order ASC, id DESC"
+      : "SELECT * FROM products WHERE status = 'live' ORDER BY sort_order ASC, id DESC"
+    : "SELECT * FROM products ORDER BY sort_order ASC, id DESC";
+  const res = await db.prepare(sql).all();
+  return res.results || [];
+}
+
+export async function saveProduct(db, body, actorEmail) {
+  await ensureSeedProducts(db);
+  const name = clean(body?.name, 140);
+  const category = clean(body?.category || "Other", 60);
+  if (!name) return { ok: false, status: 400, error: "Product name is required" };
+
+  const description = clean(body?.description, 1000);
+  const priceText = clean(body?.price_text, 80);
+  const variantsText = clean(body?.variants_text, 240);
+  const fulfilment = clean(body?.fulfilment || "pickup", 40);
+  const inv = body?.inventory_or_seats === "" || body?.inventory_or_seats === null || body?.inventory_or_seats === undefined
+    ? null
+    : Number(body.inventory_or_seats);
+  const classDates = clean(body?.class_dates, 160);
+  const photoUrl = clean(body?.photo_url, 300);
+  const photoAlt = clean(body?.photo_alt, 200);
+  const allowedStatuses = new Set(["live", "draft", "hidden", "sample"]);
+  const status = allowedStatuses.has(body?.status) ? body.status : "draft";
+  const isWedding = category === "Tasting Box" || category === "Wedding";
+  const shopifyStatus = isWedding ? "not_applicable" : clean(body?.shopify_status || "not_connected", 40);
+  const shopifyUrl = clean(body?.shopify_url, 300);
+  const shopifyHandle = clean(body?.shopify_handle, 120);
+  const shopifySku = clean(body?.shopify_sku, 80);
+  const id = Number(body?.id);
+
+  if (Number.isInteger(id) && id > 0) {
+    const existing = await db.prepare("SELECT * FROM products WHERE id = ?").bind(id).first();
+    if (!existing) return { ok: false, status: 404, error: "Product not found" };
+    await db
+      .prepare(
+        `UPDATE products SET name=?, category=?, description=?, price_text=?, variants_text=?, fulfilment=?, inventory_or_seats=?, class_dates=?, photo_url=?, photo_alt=?, status=?, shopify_status=?, shopify_url=?, shopify_handle=?, shopify_sku=?, updated_by=?, updated_at=datetime('now') WHERE id=?`
+      )
+      .bind(name, category, description, priceText, variantsText, fulfilment, inv, classDates, photoUrl, photoAlt, status, shopifyStatus, shopifyUrl, shopifyHandle, shopifySku, actorEmail, id)
+      .run();
+    await db
+      .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
+      .bind(`product:${id}`, JSON.stringify({ name, category, description, price_text: priceText, variants_text: variantsText, fulfilment, inventory_or_seats: inv, class_dates: classDates, photo_url: photoUrl, photo_alt: photoAlt, status }), status, actorEmail)
+      .run();
+    return { ok: true, id, status };
+  }
+
+  const slug = `${slugify(name) || "item"}-${Date.now().toString(36).slice(-4)}`;
+  const res = await db
+    .prepare(
+      `INSERT INTO products (slug, name, category, description, price_text, variants_text, fulfilment, inventory_or_seats, class_dates, photo_url, photo_alt, status, shopify_status, shopify_url, shopify_handle, shopify_sku, sort_order, updated_by)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 90, ?)`
+    )
+    .bind(slug, name, category, description, priceText, variantsText, fulfilment, inv, classDates, photoUrl, photoAlt, status, shopifyStatus, shopifyUrl, shopifyHandle, shopifySku, actorEmail)
+    .run();
+  const newId = res.meta.last_row_id;
+  await db
+    .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
+    .bind(`product:${newId}`, JSON.stringify({ name, category, description, price_text: priceText, variants_text: variantsText, fulfilment, inventory_or_seats: inv, class_dates: classDates, photo_url: photoUrl, photo_alt: photoAlt, status }), status, actorEmail)
+    .run();
+  return { ok: true, id: newId, slug, status };
+}
+
+export async function duplicateProduct(db, id, actorEmail) {
+  await ensureSeedProducts(db);
+  const src = await db.prepare("SELECT * FROM products WHERE id = ?").bind(id).first();
+  if (!src) return { ok: false, status: 404, error: "Product not found" };
+  const newSlug = `${src.slug}-copy-${Date.now().toString(36).slice(-4)}`;
+  const res = await db
+    .prepare(
+      `INSERT INTO products (slug, name, category, description, price_text, variants_text, fulfilment, inventory_or_seats, class_dates, photo_url, photo_alt, status, shopify_status, shopify_url, shopify_handle, shopify_sku, sort_order, updated_by)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?)`
+    )
+    .bind(newSlug, `${src.name} (Copy)`, src.category, src.description, src.price_text, src.variants_text, src.fulfilment, src.inventory_or_seats, src.class_dates, src.photo_url, src.photo_alt, src.shopify_status, src.shopify_url, src.shopify_handle, src.shopify_sku, src.sort_order + 1, actorEmail)
+    .run();
+  return { ok: true, id: res.meta.last_row_id, status: "draft" };
+}
+
+export async function deleteProduct(db, id) {
+  await ensureSeedProducts(db);
+  if (!Number.isInteger(id) || id <= 0) return { ok: false, status: 400, error: "Invalid product id" };
+  const res = await db.prepare("DELETE FROM products WHERE id = ?").bind(id).run();
+  if (!res.meta.changes) return { ok: false, status: 404, error: "Product not found" };
+  return { ok: true, deleted: id };
+}
+
+export async function listWhatsNew(db, { publicOnly = false, includeDrafts = false } = {}) {
+  await ensureCmsSchema(db);
+  const sql = publicOnly
+    ? includeDrafts
+      ? "SELECT * FROM whats_new_months WHERE status IN ('published', 'draft') ORDER BY id DESC LIMIT 10"
+      : "SELECT * FROM whats_new_months WHERE status = 'published' ORDER BY published_at DESC, id DESC LIMIT 5"
+    : "SELECT * FROM whats_new_months ORDER BY id DESC LIMIT 20";
+  const res = await db.prepare(sql).all();
+  return res.results || [];
+}
+
+export async function saveWhatsNew(db, body, actorEmail) {
+  await ensureCmsSchema(db);
+  const monthLabel = clean(body?.month_label, 60);
+  const title = clean(body?.title, 160);
+  if (!monthLabel || !title) return { ok: false, status: 400, error: "Month label and headline are required" };
+
+  const photoUrl = clean(body?.photo_url, 300);
+  const photoAlt = clean(body?.photo_alt, 200);
+  const storyText = clean(body?.story_text, 2000);
+  const flashDates = clean(body?.flash_sale_dates, 300);
+  const classDates = clean(body?.class_dates, 300);
+  const boxFlavour = clean(body?.box_flavour, 200);
+  const showDates = clean(body?.show_dates, 300);
+  const recipeMonth = clean(body?.recipe_of_month, 200);
+  const allowed = new Set(["draft", "published", "archived"]);
+  const status = allowed.has(body?.status) ? body.status : "draft";
+  const id = Number(body?.id);
+
+  if (Number.isInteger(id) && id > 0) {
+    const existing = await db.prepare("SELECT * FROM whats_new_months WHERE id = ?").bind(id).first();
+    if (!existing) return { ok: false, status: 404, error: "Month entry not found" };
+    const pubAt = status === "published" ? existing.published_at || new Date().toISOString() : existing.published_at;
+    await db
+      .prepare(
+        `UPDATE whats_new_months SET month_label=?, title=?, photo_url=?, photo_alt=?, story_text=?, flash_sale_dates=?, class_dates=?, box_flavour=?, show_dates=?, recipe_of_month=?, status=?, updated_by=?, updated_at=datetime('now'), published_at=? WHERE id=?`
+      )
+      .bind(monthLabel, title, photoUrl, photoAlt, storyText, flashDates, classDates, boxFlavour, showDates, recipeMonth, status, actorEmail, pubAt, id)
+      .run();
+    await db
+      .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
+      .bind(`whats_new:${id}`, JSON.stringify({ month_label: monthLabel, title, photo_url: photoUrl, photo_alt: photoAlt, story_text: storyText, flash_sale_dates: flashDates, class_dates: classDates, box_flavour: boxFlavour, show_dates: showDates, recipe_of_month: recipeMonth, status }), status, actorEmail)
+      .run();
+    return { ok: true, id, status };
+  }
+
+  const pubAt = status === "published" ? new Date().toISOString() : null;
+  const res = await db
+    .prepare(
+      `INSERT INTO whats_new_months (month_label, title, photo_url, photo_alt, story_text, flash_sale_dates, class_dates, box_flavour, show_dates, recipe_of_month, status, updated_by, published_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .bind(monthLabel, title, photoUrl, photoAlt, storyText, flashDates, classDates, boxFlavour, showDates, recipeMonth, status, actorEmail, pubAt)
+    .run();
+  const newId = res.meta.last_row_id;
+  await db
+    .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
+    .bind(`whats_new:${newId}`, JSON.stringify({ month_label: monthLabel, title, photo_url: photoUrl, photo_alt: photoAlt, story_text: storyText, flash_sale_dates: flashDates, class_dates: classDates, box_flavour: boxFlavour, show_dates: showDates, recipe_of_month: recipeMonth, status }), status, actorEmail)
+    .run();
+  return { ok: true, id: newId, status };
+}
+
+export async function restoreWhatsNewVersion(db, id, versionId, actorEmail) {
+  await ensureCmsSchema(db);
+  const ver = await db
+    .prepare("SELECT * FROM site_content_versions WHERE id = ? AND content_key = ?")
+    .bind(versionId, `whats_new:${id}`)
+    .first();
+  if (!ver) return { ok: false, status: 404, error: "Version not found" };
+  const d = JSON.parse(ver.value);
+  return saveWhatsNew(db, { ...d, id }, actorEmail);
+}
+
+export async function deleteWhatsNew(db, id) {
+  await ensureCmsSchema(db);
+  if (!Number.isInteger(id) || id <= 0) return { ok: false, status: 400, error: "Invalid id" };
+  const res = await db.prepare("DELETE FROM whats_new_months WHERE id = ?").bind(id).run();
+  if (!res.meta.changes) return { ok: false, status: 404, error: "Month entry not found" };
+  return { ok: true, deleted: id };
 }

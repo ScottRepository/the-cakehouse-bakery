@@ -8,10 +8,12 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=8" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9" />
   <style>
     .adm-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (min-width: 760px) { .adm-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 760px) { .adm-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .prod-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .prod-thumb { width:54px; height:54px; object-fit:cover; border:1px solid var(--border); flex-shrink:0; }
     .adm-card-btn {
       display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
       text-align: left; padding: 18px; min-height: 112px; background: #fff;
@@ -66,9 +68,27 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 
     <section class="section-tight">
       <div class="container">
+        <div class="card" style="padding:18px;margin-bottom:16px;background:var(--surface);">
+          <div class="flex-between">
+            <div class="grid grid-4" style="flex:1;gap:10px;">
+              <div class="pipeline-step"><strong>Products</strong><span id="home-prod-count">0 live / 0 draft</span></div>
+              <div class="pipeline-step"><strong>Classes</strong><span id="home-class-count">0</span></div>
+              <div class="pipeline-step"><strong>New Inquiries</strong><span id="home-inq-count">0</span></div>
+              <div class="pipeline-step"><strong>What’s New</strong><span id="home-wn-status">Default</span></div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sage adm-btn-lg" data-jump-panel="panel-products">+ Add Product</button>
+              <button type="button" class="btn btn-outline adm-btn-lg" data-jump-panel="panel-whats-new" id="quick-new-month">+ New Month</button>
+              <button type="button" class="btn btn-outline adm-btn-lg" data-jump-panel="panel-classes">+ Add Class</button>
+            </div>
+          </div>
+        </div>
+
         <div class="adm-cards" role="tablist" aria-label="Admin sections">
           <button type="button" class="adm-card-btn active" data-panel="panel-inquiries"><strong>New Inquiries</strong><span class="sub">Weddings, cakes &amp; waitlists</span></button>
-          <button type="button" class="adm-card-btn" data-panel="panel-website"><strong>Update Website</strong><span class="sub">Words, prices, SEO &amp; undo</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-products"><strong>Products</strong><span class="sub">Catalogue, prices &amp; drafts</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-whats-new"><strong>What’s New</strong><span class="sub">This month at CakeHouse</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-website"><strong>Update Website</strong><span class="sub">Words, popup, SEO &amp; undo</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-classes"><strong>Classes &amp; Seats</strong><span class="sub">Quick-add class dates</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-box"><strong>Baker’s Box</strong><span class="sub">Monthly treats &amp; pricing</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-flash"><strong>Flash Sales</strong><span class="sub">Announce Norwood drops</span></button>
@@ -116,6 +136,87 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- 1B. PRODUCTS CATALOGUE -->
+        <div id="panel-products" class="adm-panel">
+          <div class="card" style="padding:22px;">
+            <div class="flex-between">
+              <div>
+                <h2 style="font-size:1.6rem;">Products &amp; Offerings Catalogue</h2>
+                <p class="small">Manage Baker’s Box, Classes, Pickup Drops, Recipes, and Sweet Table items. Checkout links connect to Shopify after store setup (Weddings stay inquiry-led).</p>
+              </div>
+              <button type="button" id="prod-reset-btn" class="btn btn-outline adm-btn-lg">+ New Product</button>
+            </div>
+            <input type="hidden" id="prod-id" />
+            <div class="grid grid-3 mt-3">
+              <div class="adm-field"><label for="prod-name">Product Name</label><input id="prod-name" placeholder="e.g. Maple Pecan Cinnamon Buns" /></div>
+              <div class="adm-field"><label for="prod-cat">Category</label><select id="prod-cat"><option>Box</option><option>Class</option><option>Pickup Drop</option><option>Recipe</option><option>Tasting Box</option><option>Custom &amp; Sweet Table</option><option>Wayward Add-On</option><option>Gift Card</option><option>Other</option></select></div>
+              <div class="adm-field"><label for="prod-price">Price</label><input id="prod-price" placeholder="e.g. $26.00 CAD" /></div>
+              <div class="adm-field"><label for="prod-fulfil">Fulfilment</label><select id="prod-fulfil"><option value="ship">Ship Canada-wide</option><option value="pickup">Norwood pickup</option><option value="class_seat">Class seat</option><option value="digital">Digital / Recipe</option><option value="inquiry">Inquiry only</option></select></div>
+              <div class="adm-field"><label for="prod-variants">Variants / Options</label><input id="prod-variants" placeholder="e.g. Classic | Gluten-Friendly +$6" /></div>
+              <div class="adm-field"><label for="prod-seats">Inventory / Seats</label><input id="prod-seats" type="number" min="0" placeholder="Optional" /></div>
+              <div class="adm-field"><label for="prod-dates">Class / Pickup Dates</label><input id="prod-dates" placeholder="Optional (if class or drop)" /></div>
+              <div class="adm-field"><label for="prod-photo">Photo Link (or upload below)</label><input id="prod-photo" placeholder="/media/... or /assets/images/..." /></div>
+              <div class="adm-field"><label for="prod-alt">Photo Description (Alt Text)</label><input id="prod-alt" placeholder="Describe the photo" /></div>
+            </div>
+            <div class="grid grid-2">
+              <div class="adm-field"><label for="prod-desc">Description</label><textarea id="prod-desc" rows="2" placeholder="Short plain-language description"></textarea></div>
+              <div class="adm-field">
+                <label for="prod-file">Upload Photo from Phone (auto-compressed)</label>
+                <input id="prod-file" type="file" accept="image/*" />
+                <div class="grid grid-3 mt-1" style="gap:8px;">
+                  <input id="prod-sh-url" placeholder="Shopify URL (later)" />
+                  <input id="prod-sh-handle" placeholder="Shopify Handle" />
+                  <input id="prod-sh-sku" placeholder="SKU" />
+                </div>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" id="prod-save-draft" class="btn btn-outline adm-btn-lg">Save Draft</button>
+              <button type="button" id="prod-publish" class="btn btn-sage adm-btn-lg">Publish Live</button>
+              <a href="/shop/?preview=1" target="_blank" rel="noopener" class="btn btn-outline adm-btn-lg">Preview Shop →</a>
+              <button type="button" class="btn btn-outline adm-btn-lg" disabled title="Connects after store setup">Connect Shopify (After Setup)</button>
+            </div>
+            <span id="prod-msg" class="small mt-2" style="display:block;"></span>
+            <hr class="divider" />
+            <div id="prod-list"><p class="small">Loading products...</p></div>
+          </div>
+        </div>
+
+        <!-- 1C. WHAT'S NEW — THIS MONTH AT CAKEHOUSE -->
+        <div id="panel-whats-new" class="adm-panel">
+          <div class="card" style="padding:22px;">
+            <div class="flex-between">
+              <div>
+                <h2 style="font-size:1.6rem;">This Month at CakeHouse</h2>
+                <p class="small">Manage your monthly homepage highlight, flash-sale dates, box flavour, and recipe of the month.</p>
+              </div>
+              <button type="button" id="wn-new-month-btn" class="btn btn-outline adm-btn-lg">+ New Month (Prefill)</button>
+            </div>
+            <input type="hidden" id="wn-id" />
+            <div class="grid grid-2 mt-3">
+              <div class="adm-field"><label for="wn-month">Month Label</label><input id="wn-month" placeholder="e.g. January 2027" /></div>
+              <div class="adm-field"><label for="wn-title">Headline</label><input id="wn-title" placeholder="e.g. Winter Warmers &amp; Cinnamon Bun Drops" /></div>
+              <div class="adm-field"><label for="wn-photo">Photo Link</label><input id="wn-photo" placeholder="/assets/images/oreo-brookie.jpg" /></div>
+              <div class="adm-field"><label for="wn-alt">Photo Description</label><input id="wn-alt" placeholder="Describe the photo" /></div>
+              <div class="adm-field"><label for="wn-flash">Flash-Sale Dates</label><input id="wn-flash" placeholder="Optional dates" /></div>
+              <div class="adm-field"><label for="wn-class">Class Dates</label><input id="wn-class" placeholder="Optional class dates" /></div>
+              <div class="adm-field"><label for="wn-box">Box Flavour of the Month</label><input id="wn-box" placeholder="Optional flavour highlight" /></div>
+              <div class="adm-field"><label for="wn-show">Market / Show Dates</label><input id="wn-show" placeholder="Optional market dates" /></div>
+            </div>
+            <div class="adm-field"><label for="wn-recipe">Recipe of the Month</label><input id="wn-recipe" placeholder="e.g. Oreo Brookie Recipe" /></div>
+            <div class="adm-field"><label for="wn-story">Story Text</label><textarea id="wn-story" rows="3" placeholder="Write this month's announcement..."></textarea></div>
+            <div class="flex-gap">
+              <button type="button" id="wn-save-draft" class="btn btn-outline adm-btn-lg">Save Draft</button>
+              <button type="button" id="wn-publish" class="btn btn-sage adm-btn-lg">Publish Live</button>
+              <button type="button" id="wn-archive" class="btn btn-outline adm-btn-lg">Archive</button>
+              <a href="/?preview=1" target="_blank" rel="noopener" class="btn btn-outline adm-btn-lg">Preview Home →</a>
+            </div>
+            <span id="wn-msg" class="small mt-2" style="display:block;"></span>
+            <hr class="divider" />
+            <div id="wn-list"><p class="small">No monthly highlights saved yet.</p></div>
+          </div>
+        </div>
+
         <!-- 2. UPDATE WEBSITE (Draft -> Preview -> Publish + Autosave + Undo) -->
         <div id="panel-website" class="adm-panel">
           <div class="card" style="padding:22px;">
@@ -160,6 +261,15 @@ export const ADMIN_HTML = `<!DOCTYPE html>
                   <button type="button" id="cms-save-draft" class="btn btn-outline adm-btn-lg">Save Draft</button>
                   <button type="button" id="cms-publish" class="btn btn-sage adm-btn-lg">Publish Live</button>
                 </div>
+                <hr class="divider" />
+                <strong style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;">Oreo Brookie Popup Settings</strong>
+                <div class="grid grid-3 mt-2">
+                  <div class="adm-field"><label for="pop-enabled">Popup</label><select id="pop-enabled"><option value="true">On</option><option value="false">Off</option></select></div>
+                  <div class="adm-field"><label for="pop-delay">Delay (sec)</label><input id="pop-delay" type="number" min="3" max="60" value="12" /></div>
+                  <div class="adm-field"><label for="pop-snooze">Snooze (days)</label><input id="pop-snooze" type="number" min="1" max="30" value="7" /></div>
+                </div>
+                <button type="button" id="pop-save-btn" class="btn btn-outline adm-btn-lg">Save Popup Settings</button>
+                <span id="pop-save-msg" class="small" style="margin-left:8px;"></span>
               </div>
               <div>
                 <strong style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;">Undo / Version History</strong>
@@ -279,18 +389,20 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=8"></script>
+  <script src="/assets/js/site.js?v=9"></script>
   <script>
     (function () {
       const cardBtns = document.querySelectorAll(".adm-card-btn");
       const panels = document.querySelectorAll(".adm-panel");
+      function openPanel(panelId) {
+        cardBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-panel") === panelId));
+        panels.forEach((p) => p.classList.toggle("active", p.id === panelId));
+      }
       cardBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          cardBtns.forEach((b) => b.classList.remove("active"));
-          panels.forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById(btn.getAttribute("data-panel"))?.classList.add("active");
-        });
+        btn.addEventListener("click", () => openPanel(btn.getAttribute("data-panel")));
+      });
+      document.querySelectorAll("[data-jump-panel]").forEach((btn) => {
+        btn.addEventListener("click", () => openPanel(btn.getAttribute("data-jump-panel")));
       });
 
       const badge = document.getElementById("tam-binding-status");
@@ -310,6 +422,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           document.getElementById("m-weddings").textContent = data.counts?.weddingInquiries ?? 0;
           document.getElementById("m-gold").textContent = data.counts?.goldContacts ?? 0;
           document.getElementById("m-subs").textContent = data.counts?.marketing_subscribers ?? 0;
+          document.getElementById("home-inq-count").textContent = data.counts?.total_inquiries ?? 0;
           if (!data.inquiries.length) {
             tbody.innerHTML = '<tr><td colspan="5" class="small">No inquiries yet.</td></tr>';
             return;
@@ -515,8 +628,196 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           "<div class='pipeline-step'><strong>Popup Signups</strong><div class='small mt-1'>" + (r.popupSignups || 0) + "</div></div>";
       }
 
+      // Popup settings
+      document.getElementById("pop-save-btn")?.addEventListener("click", async () => {
+        const msg = document.getElementById("pop-save-msg");
+        msg.textContent = "Saving...";
+        await fetch("/api/admin/cms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: "popup_enabled", value: document.getElementById("pop-enabled").value, action: "publish" }) });
+        await fetch("/api/admin/cms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: "popup_delay_sec", value: document.getElementById("pop-delay").value, action: "publish" }) });
+        const r = await fetch("/api/admin/cms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: "popup_snooze_days", value: document.getElementById("pop-snooze").value, action: "publish" }) }).then((x) => x.json());
+        msg.textContent = r.ok ? "Saved!" : "Error";
+      });
+
+      // Products Catalogue
+      let productsCache = [];
+      function fillProductForm(p) {
+        document.getElementById("prod-id").value = p?.id || "";
+        document.getElementById("prod-name").value = p?.name || "";
+        document.getElementById("prod-cat").value = p?.category || "Box";
+        document.getElementById("prod-price").value = p?.price_text || "";
+        document.getElementById("prod-fulfil").value = p?.fulfilment || "pickup";
+        document.getElementById("prod-variants").value = p?.variants_text || "";
+        document.getElementById("prod-seats").value = p?.inventory_or_seats ?? "";
+        document.getElementById("prod-dates").value = p?.class_dates || "";
+        document.getElementById("prod-photo").value = p?.photo_url || "";
+        document.getElementById("prod-alt").value = p?.photo_alt || "";
+        document.getElementById("prod-desc").value = p?.description || "";
+        document.getElementById("prod-sh-url").value = p?.shopify_url || "";
+        document.getElementById("prod-sh-handle").value = p?.shopify_handle || "";
+        document.getElementById("prod-sh-sku").value = p?.shopify_sku || "";
+      }
+      document.getElementById("prod-reset-btn")?.addEventListener("click", () => fillProductForm(null));
+
+      async function loadProducts() {
+        const r = await fetch("/api/admin/products").then((x) => x.json()).catch(() => null);
+        const list = document.getElementById("prod-list");
+        if (!r?.ok) { list.innerHTML = '<p class="small">Could not load products.</p>'; return; }
+        productsCache = r.products || [];
+        const liveCnt = productsCache.filter((p) => p.status === "live").length;
+        const draftCnt = productsCache.filter((p) => p.status === "draft").length;
+        const classCnt = productsCache.filter((p) => p.category === "Class" && p.status === "live").length;
+        document.getElementById("home-prod-count").textContent = liveCnt + " live / " + draftCnt + " draft";
+        document.getElementById("home-class-count").textContent = String(classCnt);
+
+        const groups = {};
+        productsCache.forEach((p) => { (groups[p.category] = groups[p.category] || []).push(p); });
+        list.innerHTML = Object.entries(groups).map(([cat, items]) =>
+          "<div class='mt-3'><strong>" + cat + " (" + items.length + ")</strong>" +
+          items.map((p) =>
+            "<div class='prod-row'><div style='display:flex;align-items:center;gap:12px;'>" +
+            (p.photo_url ? "<img class='prod-thumb' src='" + p.photo_url + "' alt='' />" : "") +
+            "<div><strong>" + p.name + "</strong> <span class='badge'>" + p.status + "</span> <span class='tiny'>• " + (p.shopify_status === "not_applicable" ? "Inquiry only" : (p.shopify_status === "linked" ? "Shopify linked" : "Shopify not connected")) + "</span>" +
+            "<div class='small'>" + (p.price_text || "Price to set") + (p.class_dates ? " • " + p.class_dates : "") + "</div></div></div>" +
+            "<div class='flex-gap'>" +
+            "<button type='button' class='btn btn-sm btn-outline' data-pedit='" + p.id + "'>Edit</button>" +
+            "<button type='button' class='btn btn-sm btn-outline' data-phide='" + p.id + "'>" + (p.status === "hidden" ? "Show" : "Hide") + "</button>" +
+            "<button type='button' class='btn btn-sm btn-outline' data-pdup='" + p.id + "'>Duplicate</button>" +
+            "<button type='button' class='btn btn-sm btn-outline' data-pdel='" + p.id + "'>Delete</button>" +
+            "</div></div>"
+          ).join("") + "</div>"
+        ).join("");
+
+        list.querySelectorAll("[data-pedit]").forEach((b) => b.addEventListener("click", () => {
+          const item = productsCache.find((x) => x.id === Number(b.getAttribute("data-pedit")));
+          if (item) { fillProductForm(item); document.getElementById("prod-name").focus(); }
+        }));
+        list.querySelectorAll("[data-phide]").forEach((b) => b.addEventListener("click", async () => {
+          const item = productsCache.find((x) => x.id === Number(b.getAttribute("data-phide")));
+          if (!item) return;
+          await fetch("/api/admin/products", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...item, status: item.status === "hidden" ? "live" : "hidden" }) });
+          loadProducts();
+        }));
+        list.querySelectorAll("[data-pdup]").forEach((b) => b.addEventListener("click", async () => {
+          await fetch("/api/admin/products/" + b.getAttribute("data-pdup") + "/duplicate", { method: "POST" });
+          loadProducts();
+        }));
+        list.querySelectorAll("[data-pdel]").forEach((b) => b.addEventListener("click", async () => {
+          await fetch("/api/admin/products/" + b.getAttribute("data-pdel"), { method: "DELETE" });
+          loadProducts();
+        }));
+      }
+
+      async function saveProd(status) {
+        const msg = document.getElementById("prod-msg");
+        const fEl = document.getElementById("prod-file");
+        let photoUrl = document.getElementById("prod-photo").value.trim();
+        let photoAlt = document.getElementById("prod-alt").value.trim();
+        if (fEl.files?.[0]) {
+          if (!photoAlt) { msg.textContent = "Please add a photo description before uploading."; return; }
+          msg.textContent = "Uploading photo...";
+          const compressed = await compressImage(fEl.files[0]);
+          const fd = new FormData();
+          fd.append("file", compressed);
+          fd.append("alt_text", photoAlt);
+          const up = await fetch("/api/admin/media", { method: "POST", body: fd }).then((x) => x.json());
+          if (!up.ok) { msg.textContent = up.error || "Photo upload failed"; return; }
+          photoUrl = up.url;
+          fEl.value = "";
+        }
+        const payload = {
+          id: Number(document.getElementById("prod-id").value) || undefined,
+          name: document.getElementById("prod-name").value.trim(),
+          category: document.getElementById("prod-cat").value,
+          price_text: document.getElementById("prod-price").value.trim(),
+          fulfilment: document.getElementById("prod-fulfil").value,
+          variants_text: document.getElementById("prod-variants").value.trim(),
+          inventory_or_seats: document.getElementById("prod-seats").value,
+          class_dates: document.getElementById("prod-dates").value.trim(),
+          photo_url: photoUrl,
+          photo_alt: photoAlt,
+          description: document.getElementById("prod-desc").value.trim(),
+          shopify_url: document.getElementById("prod-sh-url").value.trim(),
+          shopify_handle: document.getElementById("prod-sh-handle").value.trim(),
+          shopify_sku: document.getElementById("prod-sh-sku").value.trim(),
+          status,
+        };
+        const r = await fetch("/api/admin/products", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) }).then((x) => x.json());
+        msg.textContent = r.ok ? (status === "live" ? "Published!" : "Draft saved.") : (r.error || "Save failed");
+        if (r.ok) { fillProductForm(null); loadProducts(); loadMedia(); }
+      }
+      document.getElementById("prod-save-draft")?.addEventListener("click", () => saveProd("draft"));
+      document.getElementById("prod-publish")?.addEventListener("click", () => saveProd("live"));
+
+      // What's New ("This Month at CakeHouse")
+      let wnCache = [];
+      function fillWnForm(m, asNew = false) {
+        document.getElementById("wn-id").value = asNew ? "" : (m?.id || "");
+        document.getElementById("wn-month").value = asNew ? "" : (m?.month_label || "");
+        document.getElementById("wn-title").value = m?.title || "";
+        document.getElementById("wn-photo").value = m?.photo_url || "/assets/images/oreo-brookie.jpg";
+        document.getElementById("wn-alt").value = m?.photo_alt || "";
+        document.getElementById("wn-flash").value = m?.flash_sale_dates || "";
+        document.getElementById("wn-class").value = m?.class_dates || "";
+        document.getElementById("wn-box").value = m?.box_flavour || "";
+        document.getElementById("wn-show").value = m?.show_dates || "";
+        document.getElementById("wn-recipe").value = m?.recipe_of_month || "Oreo Brookie Recipe";
+        document.getElementById("wn-story").value = m?.story_text || "";
+      }
+      document.getElementById("wn-new-month-btn")?.addEventListener("click", () => fillWnForm(wnCache[0] || null, true));
+      document.getElementById("quick-new-month")?.addEventListener("click", () => fillWnForm(wnCache[0] || null, true));
+
+      async function loadWhatsNew() {
+        const r = await fetch("/api/admin/whats-new").then((x) => x.json()).catch(() => null);
+        const list = document.getElementById("wn-list");
+        if (!r?.ok || !r.months?.length) {
+          document.getElementById("home-wn-status").textContent = "Default";
+          list.innerHTML = '<p class="small">No monthly highlights saved yet.</p>';
+          return;
+        }
+        wnCache = r.months;
+        const pub = wnCache.find((x) => x.status === "published");
+        document.getElementById("home-wn-status").textContent = pub ? ("Live: " + pub.month_label) : "Draft only";
+        list.innerHTML = wnCache.map((m) =>
+          "<div class='prod-row'><div><strong>" + m.month_label + " — " + m.title + "</strong> <span class='badge'>" + m.status + "</span></div>" +
+          "<div class='flex-gap'><button type='button' class='btn btn-sm btn-outline' data-wnedit='" + m.id + "'>Edit</button>" +
+          "<button type='button' class='btn btn-sm btn-outline' data-wndel='" + m.id + "'>Delete</button></div></div>"
+        ).join("");
+        list.querySelectorAll("[data-wnedit]").forEach((b) => b.addEventListener("click", () => {
+          const item = wnCache.find((x) => x.id === Number(b.getAttribute("data-wnedit")));
+          if (item) fillWnForm(item, false);
+        }));
+        list.querySelectorAll("[data-wndel]").forEach((b) => b.addEventListener("click", async () => {
+          await fetch("/api/admin/whats-new/" + b.getAttribute("data-wndel"), { method: "DELETE" });
+          loadWhatsNew();
+        }));
+      }
+      async function saveWn(status) {
+        const payload = {
+          id: Number(document.getElementById("wn-id").value) || undefined,
+          month_label: document.getElementById("wn-month").value.trim(),
+          title: document.getElementById("wn-title").value.trim(),
+          photo_url: document.getElementById("wn-photo").value.trim(),
+          photo_alt: document.getElementById("wn-alt").value.trim(),
+          flash_sale_dates: document.getElementById("wn-flash").value.trim(),
+          class_dates: document.getElementById("wn-class").value.trim(),
+          box_flavour: document.getElementById("wn-box").value.trim(),
+          show_dates: document.getElementById("wn-show").value.trim(),
+          recipe_of_month: document.getElementById("wn-recipe").value.trim(),
+          story_text: document.getElementById("wn-story").value.trim(),
+          status,
+        };
+        const r = await fetch("/api/admin/whats-new", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) }).then((x) => x.json());
+        document.getElementById("wn-msg").textContent = r.ok ? ("Saved (" + status + ")!") : (r.error || "Save failed");
+        if (r.ok) { fillWnForm(null, true); loadWhatsNew(); }
+      }
+      document.getElementById("wn-save-draft")?.addEventListener("click", () => saveWn("draft"));
+      document.getElementById("wn-publish")?.addEventListener("click", () => saveWn("published"));
+      document.getElementById("wn-archive")?.addEventListener("click", () => saveWn("archived"));
+
       loadHealthAndInquiries();
       loadCms();
+      loadProducts();
+      loadWhatsNew();
       loadMedia();
       loadBlog();
       loadNumbers();

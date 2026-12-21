@@ -428,18 +428,22 @@
     });
   }
 
-  // Phase 8: Delayed Newsletter / Special-Offers Popup (12s OR 50% scroll, capped, excluded on /weddings/, /shop/, /contact/, /tam-dashboard)
+  // Phase 11: Delayed Newsletter / Special-Offers Popup (12s OR 50% scroll, 7-day snooze on close, 1x/session, signup=never, ?popup=1 override)
   const offerPopup = document.getElementById("offer-popup");
   const path = window.location.pathname || "/";
   const isExcludedPath =
     path.startsWith("/weddings") ||
+    path.startsWith("/admin") ||
     path.startsWith("/tam-dashboard") ||
     path.startsWith("/contact") ||
     path.startsWith("/shop");
+  const forcePopup = new URLSearchParams(window.location.search).get("popup") === "1";
 
   if (offerPopup && !isExcludedPath) {
-    const STORAGE_KEY = "cakehouse_offer_popup_v1";
-    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+    const STORAGE_KEY = "cakehouse_offer_popup_v2";
+    const SESSION_KEY = "cakehouse_offer_shown_session";
+    let snoozeDays = 7;
+    let delayMs = 12000;
 
     function readPopupState() {
       try {
@@ -453,14 +457,15 @@
       try {
         const next = { ...readPopupState(), ...patch };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage errors in restricted contexts
-      }
+      } catch {}
     }
 
     const st = readPopupState();
-    const recentlyShown = st.lastShownAt && Date.now() - st.lastShownAt < THIRTY_DAYS_MS;
-    const cappedOut = st.subscribed === true || (st.dismissCount || 0) >= 2 || recentlyShown;
+    const snoozed = st.snoozedUntil && Date.now() < st.snoozedUntil;
+    const shownThisSession = (() => {
+      try { return sessionStorage.getItem(SESSION_KEY) === "1"; } catch { return false; }
+    })();
+    const cappedOut = !forcePopup && (st.subscribed === true || snoozed || shownThisSession);
 
     if (!cappedOut) {
       let triggered = false;
@@ -506,7 +511,7 @@
         clearTimeout(timerId);
         window.removeEventListener("scroll", onScrollCheck);
         prevFocus = document.activeElement;
-        writePopupState({ lastShownAt: Date.now() });
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
         offerPopup.classList.add("open");
         offerPopup.setAttribute("aria-hidden", "false");
         document.addEventListener("keydown", onKeyDown);
@@ -518,9 +523,8 @@
         offerPopup.classList.remove("open");
         offerPopup.setAttribute("aria-hidden", "true");
         document.removeEventListener("keydown", onKeyDown);
-        if (countDismiss) {
-          const cur = readPopupState();
-          writePopupState({ dismissCount: (cur.dismissCount || 0) + 1 });
+        if (countDismiss && !forcePopup) {
+          writePopupState({ snoozedUntil: Date.now() + snoozeDays * 24 * 60 * 60 * 1000 });
         }
         if (prevFocus && typeof prevFocus.focus === "function") {
           prevFocus.focus();
@@ -535,8 +539,24 @@
         }
       }
 
-      timerId = setTimeout(openPopup, 12000);
-      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      window.__startOfferPopup = function (cfg) {
+        if (!forcePopup && cfg?.popup_enabled === "false") return;
+        if (Number(cfg?.popup_delay_sec) >= 3) delayMs = Number(cfg.popup_delay_sec) * 1000;
+        if (Number(cfg?.popup_snooze_days) >= 1) snoozeDays = Number(cfg.popup_snooze_days);
+        if (forcePopup) {
+          setTimeout(openPopup, 150);
+          return;
+        }
+        timerId = setTimeout(openPopup, delayMs);
+        window.addEventListener("scroll", onScrollCheck, { passive: true });
+      };
+
+      if (forcePopup) {
+        window.__startOfferPopup({});
+      } else {
+        timerId = setTimeout(openPopup, delayMs);
+        window.addEventListener("scroll", onScrollCheck, { passive: true });
+      }
 
       closeBtn?.addEventListener("click", () => closePopup(true));
       dismissBtn?.addEventListener("click", () => closePopup(true));
@@ -559,7 +579,7 @@
     }
   }
 
-  // Phase 9: Live CMS hydration (drafts only when ?preview=1 & authenticated) + privacy-safe page view counter
+  // Phase 9/11: Live CMS + What's New hydration (drafts only when ?preview=1 & authenticated) + privacy-safe page view counter
   const curPath = window.location.pathname || "/";
   if (!curPath.startsWith("/admin") && !curPath.startsWith("/tam-dashboard")) {
     const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
@@ -571,8 +591,25 @@
           const k = el.getAttribute("data-cms-key");
           if (k && content[k]) el.textContent = content[k];
         });
+        if (content.popup_enabled === "false" && !forcePopup) {
+          offerPopup?.classList.remove("open");
+        }
       })
       .catch(() => {});
+
+    if (curPath === "/") {
+      fetch("/api/whats-new" + (isPreview ? "?preview=1" : ""))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          const m = (res?.months || [])[0];
+          if (!m) return;
+          const tEl = document.querySelector('[data-cms-key="flash_sales_title"]');
+          const cEl = document.querySelector('[data-cms-key="flash_sales_copy"]');
+          if (tEl && m.title) tEl.textContent = (m.month_label ? m.month_label + ": " : "") + m.title;
+          if (cEl && m.story_text) cEl.textContent = m.story_text;
+        })
+        .catch(() => {});
+    }
 
     // Privacy-safe page view counter (no PII, no cookies)
     if (!isPreview) {
