@@ -240,6 +240,7 @@ Following our strategy recording and review session with Tam on November 9, 2026
 4. Dietary & allergen options (vegan / gluten-friendly cake availability).
 5. Class rescheduling, cancellation, and refund policy (`$60/seat`).
 6. GOLD customer definition (`booked wedding client OR 3+ Baker's Boxes OR 2+ classes OR $300+ lifetime spend`) and any early-access perks.
+7. Whether to design a real "CakeHouse Certified Baking Expert" program/certification for CakeHouse School (held until Tammy designs a real program).
 
 ### Go-Live SEO Activation Checklist (Do Only on Scott/Tam Go-Ahead)
 1. Remove `<meta name="robots" content="noindex, nofollow" />` and `X-Robots-Tag: noindex, nofollow` from HTML, `_headers`, and `src/worker.js`.
@@ -253,4 +254,10 @@ Following our strategy recording and review session with Tam on November 9, 2026
 ## 6. Dec 20, 2026 (Phase 8) — Splash Three Doors, Nav Dedupe & Delayed Offer Popup
 * **Splash Above the Fold (`/`):** Replaced the tasting-box graphic hero with a three-panel triptych (`CakeHouse Weddings` | `The Baker’s Box` | `CakeHouse School`) under `"One baker. Three ways to celebrate."`, visible without scrolling on both desktop and `390×844` mobile, with subtle hover/tap expansion and static `prefers-reduced-motion` fallback.
 * **Nav Dedupe:** Removed the duplicate top-right `Baker's Box` button; header nav is `Weddings | Baker's Box | School | About Tam | Contact` (with `Cart` button shown only on `/shop/`).
-* **Delayed Newsletter / Special-Offers Popup:** Triggers at 12s or 50% scroll (whichever first) on eligible pages; excluded on `/weddings/`, `/shop/`, `/contact/`, and `/tam-dashboard*`; offers Tam's Oreo Brookie recipe + flash-sale/class-date/Baker's Box drop alerts (no unconfirmed discount/GOLD claims); unchecked marketing consent, `Esc`/focus-trap, mobile bottom-sheet, and `localStorage` cap (once per 30 days, never again after signup or 2 closes).
+* **Delayed Newsletter / Special-Offers Popup:** Triggers at 12s or 50% scroll (whichever first) on eligible pages; excluded on `/weddings/`, `/shop/`, `/contact/`, and `/tam-dashboard*`; offers Tammy's Oreo Brookie recipe + flash-sale/class-date/Baker's Box drop alerts (no unconfirmed discount/GOLD claims); unchecked marketing consent, `Esc`/focus-trap, mobile bottom-sheet, and `localStorage` cap (once per 30 days, never again after signup or 2 closes).
+
+---
+
+## 7. Dec 20, 2026 (Phase 9) — Experience-First Hero & Parity Closeout
+* **Experience-First Hero (`/`):** Updated headline to `"Three unforgettable ways to taste CakeHouse."` and subhead to customer-outcome copy; moved Tammy's personal story strictly to `/about-tam/`; updated the 3 splash panels with outcome copy (`CakeHouse Weddings — The Experience`, `The Baker’s Box — The Club`, `CakeHouse School — The Gathering`), with zero `Door 1/2/3` labels and zero `Certified Baking Expert` claims.
+* **SEO & AI Search:** Updated homepage `<meta name="description">`, OG/Twitter descriptions, JSON-LD `Bakery.description`, and `llms.txt` to match the new experience-first positioning while keeping `noindex, nofollow` active until go-live.
