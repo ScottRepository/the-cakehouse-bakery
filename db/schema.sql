@@ -208,3 +208,17 @@ CREATE TABLE IF NOT EXISTS whats_new_months (
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   published_at TEXT
 );
+
+-- 12. Testimonials ("Word on the Street" — seeded verbatim from old Wix site)
+CREATE TABLE IF NOT EXISTS testimonials (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  author TEXT NOT NULL,
+  context TEXT NOT NULL DEFAULT '',
+  quote TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'general', -- 'wedding' | 'cake' | 'cookies' | 'class' | 'general'
+  status TEXT NOT NULL DEFAULT 'live', -- 'live' | 'hidden'
+  sort_order INTEGER NOT NULL DEFAULT 10,
+  updated_by TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

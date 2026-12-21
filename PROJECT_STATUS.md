@@ -290,3 +290,42 @@ Following our strategy recording and review session with Tam on November 9, 2026
   2. Baker's Box `Founding 50` framing, `skip/pause/cancel` self-serve terms (pending Shopify Subscriptions app confirmation), and `give/get` referral credit.
   3. Full Baker's Box shipping, freshness, and allergen policy wording.
   4. Whether to enable tap-to-call / tap-to-SMS on mobile (requires Tammy's phone-number display approval).
+
+---
+
+## 9. Dec 21, 2026 (Phase 12) — All 7 Verbatim Testimonials, Reveal Sequence & 2-Minute Phone Task Test
+
+### Testimonials Audit (`thecakehousebakery.ca` Word on the Street)
+* **Found:** 9 carousel slots (`2` duplicates: `Ab. L.` and `Alex`), **7 unique verbatim testimonials**, zero star ratings.
+* **Already live (3):** `Ab. L.` (previously shortened as `A. L.`), `Alex`, `Sydney H.` (all 3 restored to full verbatim text).
+* **Newly added (4):** `Jessica M.`, `Britt S.`, `Victoria M.`, `Katherine M.`.
+* **Classes quotes:** `https://www.thecakehousebakery.ca/classes` is gated behind a Wix Members login wall (0 public class testimonials; none invented).
+
+### Ordered Reveal & Cutover Sequence (With Gates)
+1. **Scott Pre-Reveal Walkthrough:** Run the 5-step **Test Checklist** in `https://thecakehouse.ca/admin` + `?popup=1` test, then clean up all test edits/rows so D1/R2 are zero.
+2. **Reveal to Tammy & Confirm Decisions (12 Items):**
+   - Community name (`CakeHouse Club` vs. `CakeHouse List`)
+   - Baker's Box `Founding 50` framing, `skip/pause/cancel` terms, & `give/get` referral credit
+   - Public street address (`4140 HWY 7`), phone / tap-to-call visibility, & Wed–Sat `10:00–3:00` hours vs. pickup-on-confirmation only
+   - `$45` Tasting Box credit toward booked wedding cake
+   - Proposed GOLD customer rule (`booked wedding OR 3+ boxes OR 2+ classes OR $300+`)
+   - Class rescheduling/refund policy (`$60/seat`) & Recipe Bundle / pricing (`Tammy to set`)
+   - Dietary & allergen policy wording
+   - Whether to build a real `CakeHouse Certified Baking Expert` program
+   - Shopify store choice (Wayward Gent collections vs. 2nd CakeHouse Shopify store)
+   - Email provider (Cloudflare Email Service vs. Resend) + Zoho Mail migration (`hello@thecakehouse.ca`)
+   - Live chat / DM inbox policy (only if Tammy confirms she can answer while baking)
+   - Clean Oreo Brookie photo (to replace cropped cake photo in `oreo-brookie.jpg`)
+3. **Add Tammy to Access & Connect Systems (Only After Tammy Agrees):**
+   - Add Tammy's email to Cloudflare Zero Trust **CakeHouse Admin** policy & set `ADMIN_EMAIL`/notifications.
+   - Configure transactional email (`notify.thecakehouse.ca`), Zoho Mail (`hello@thecakehouse.ca`), Shopify products/subscriptions/classes + test checkouts, and Flodesk export/suppression import (do not blast imported list on day 1).
+4. **Tammy's 2-Minute Phone Task Test (Gate Before Any Wix Cancellation):**
+   - On her phone, unaided, Tammy completes each in ~2 minutes:
+     1. Add a class date & seats in `/admin` (or Shopify once connected)
+     2. Swap/upload a photo with alt text in `/admin` → Photos
+     3. Change a price in `/admin` → Update Website (and Undo)
+     4. Add a product/recipe draft and publish
+     5. Publish a "What's New" monthly highlight
+     6. Find & reply to a wedding inquiry (Zoho Mail / `/admin`)
+     7. Approve/send the monthly email in Shopify Messaging
+   - **Gate:** Wix (`thecakehousebakery.ca`) stays live in parallel until store + bookings + email + blog + stats are proven AND Tammy passes all 7 tasks comfortably and gives explicit go-ahead. Then remove `noindex, nofollow`, enable `_redirects` Bulk Redirects, submit `sitemap.xml`, and cancel Wix.

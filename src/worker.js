@@ -17,6 +17,7 @@ import { verifyAccessJwt } from "./auth.js";
 import {
   deleteBlogPost,
   deleteProduct,
+  deleteTestimonial,
   deleteWhatsNew,
   duplicateProduct,
   getAdminCmsState,
@@ -25,12 +26,14 @@ import {
   listBlogPosts,
   listMediaAssets,
   listProducts,
+  listTestimonials,
   listWhatsNew,
   recordAnalyticsMetric,
   restoreWhatsNewVersion,
   saveAdminCmsEdit,
   saveBlogPost,
   saveProduct,
+  saveTestimonial,
   saveWhatsNew,
   uploadMediaAsset,
 } from "./cms.js";
@@ -201,6 +204,12 @@ export default {
       return json({ ok: true, preview: includeDrafts, months });
     }
 
+    if (url.pathname === "/api/testimonials" && request.method === "GET") {
+      if (!env.DB) return json({ ok: true, testimonials: [] });
+      const testimonials = await listTestimonials(env.DB, true);
+      return json({ ok: true, testimonials });
+    }
+
     if (url.pathname === "/api/metrics" && request.method === "POST") {
       if (!env.DB) return json({ ok: true, recorded: 0 });
       try {
@@ -345,6 +354,26 @@ export default {
       if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
       const id = Number(url.pathname.split("/").pop());
       const res = await deleteWhatsNew(env.DB, id);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    // Testimonials CRUD
+    if (url.pathname === "/api/admin/testimonials" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      return json({ ok: true, testimonials: await listTestimonials(env.DB, false) });
+    }
+
+    if (url.pathname === "/api/admin/testimonials" && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const body = await request.json().catch(() => null);
+      const res = await saveTestimonial(env.DB, body, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname.startsWith("/api/admin/testimonials/") && request.method === "DELETE") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const id = Number(url.pathname.split("/").pop());
+      const res = await deleteTestimonial(env.DB, id);
       return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
     }
 

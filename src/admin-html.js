@@ -8,7 +8,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=11" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=12" />
   <style>
     .adm-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (min-width: 760px) { .adm-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -95,7 +95,9 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           <button type="button" class="adm-card-btn" data-panel="panel-flash"><strong>Flash Sales</strong><span class="sub">Announce Norwood drops</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-photos"><strong>Photos</strong><span class="sub">Upload &amp; reuse library</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-blog"><strong>Blog</strong><span class="sub">Draft, preview &amp; publish</span></button>
-          <button type="button" class="adm-card-btn" data-panel="panel-numbers"><strong>Numbers</strong><span class="sub">Privacy-safe page stats</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-testimonials"><strong>Testimonials</strong><span class="sub">Word on the Street</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-numbers"><strong>Numbers</strong><span class="sub">50-box goal &amp; stats</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-test-checklist"><strong>Test Checklist</strong><span class="sub">Scott walkthrough</span></button>
         </div>
 
         <!-- 1. NEW INQUIRIES -->
@@ -367,6 +369,31 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- 7B. TESTIMONIALS -->
+        <div id="panel-testimonials" class="adm-panel">
+          <div class="card" style="padding:22px;">
+            <h2 style="font-size:1.6rem;">Word on the Street (Testimonials)</h2>
+            <p class="small mt-1">All 7 verified quotes from your original site. Add, hide, edit, or reorder.</p>
+            <input type="hidden" id="testi-id" />
+            <div class="grid grid-3 mt-3">
+              <div class="adm-field"><label for="testi-author">Client Name</label><input id="testi-author" placeholder="e.g. Sydney H." /></div>
+              <div class="adm-field"><label for="testi-context">Context</label><input id="testi-context" placeholder="e.g. Wedding Client" /></div>
+              <div class="adm-field"><label for="testi-cat">Category</label><select id="testi-cat"><option value="wedding">Wedding</option><option value="cake">Cake</option><option value="cookies">Cookies</option><option value="class">Class</option><option value="general">General</option></select></div>
+            </div>
+            <div class="grid grid-2">
+              <div class="adm-field"><label for="testi-quote">Exact Quote</label><textarea id="testi-quote" rows="2" placeholder="Paste verbatim quote..."></textarea></div>
+              <div class="adm-field"><label for="testi-order">Sort Order (1 = first)</label><input id="testi-order" type="number" min="1" value="80" /></div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" id="testi-save" class="btn btn-sage adm-btn-lg">Save Testimonial</button>
+              <button type="button" id="testi-reset" class="btn btn-outline adm-btn-lg">Clear</button>
+            </div>
+            <span id="testi-msg" class="small mt-2" style="display:block;"></span>
+            <hr class="divider" />
+            <div id="testi-list"><p class="small">Loading testimonials...</p></div>
+          </div>
+        </div>
+
         <!-- 8. NUMBERS & OLD LINKS -->
         <div id="panel-numbers" class="adm-panel">
           <div class="card" style="padding:22px;">
@@ -380,6 +407,22 @@ export const ADMIN_HTML = `<!DOCTYPE html>
             </details>
           </div>
         </div>
+
+        <!-- 9. SCOTT-ONLY TEST CHECKLIST -->
+        <div id="panel-test-checklist" class="adm-panel">
+          <div class="card" style="padding:22px;">
+            <span class="badge badge-blush">Scott-Only Walkthrough</span>
+            <h2 class="mt-1" style="font-size:1.6rem;">Live Admin Acceptance Checklist</h2>
+            <p class="small mt-1">Run these checks in order before reveal, then delete/undo any test edits so D1/R2 stay clean for Tammy.</p>
+            <ol class="small mt-3" style="line-height:1.9;padding-left:20px;">
+              <li><strong>Edit Price → Preview → Publish → Verify → Undo:</strong> Open <em>Update Website</em>, pick <code>School Price Anchor</code>, save draft <code>$65 / seat</code>, open <code>/?preview=1</code> (see $65), click Publish Live, verify on <code>/</code>, then click <strong>Undo</strong> in Version History to restore <code>$60 / seat</code>.</li>
+              <li><strong>Add Product + Photo → Publish → Hide → Delete:</strong> Open <em>Products</em>, add a test item with a phone photo + alt text, Publish Live, verify in <code>/api/products</code>, click <strong>Hide</strong>, then click <strong>Delete</strong> to clean up.</li>
+              <li><strong>What’s New Publish → Undo / Delete:</strong> Open <em>What’s New</em>, click <code>+ New Month</code>, publish test highlight, verify on <code>/</code>, then Delete to restore default.</li>
+              <li><strong>Recipe / Testimonial Edit → Undo:</strong> Open <em>Recipes</em> or <em>Testimonials</em>, edit a sample item or test quote, save, then restore original / delete test row.</li>
+              <li><strong>Inquiry Stage PATCH Persists:</strong> Submit 1 test inquiry with <code>scottcarpentier@gmail.com</code>, reload <code>/admin</code>, verify stage update persists, then delete that test row before reveal.</li>
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -391,7 +434,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=11"></script>
+  <script src="/assets/js/site.js?v=12"></script>
   <script>
     (function () {
       const cardBtns = document.querySelectorAll(".adm-card-btn");
@@ -827,12 +870,66 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       document.getElementById("wn-publish")?.addEventListener("click", () => saveWn("published"));
       document.getElementById("wn-archive")?.addEventListener("click", () => saveWn("archived"));
 
+      // Testimonials CRUD
+      let testiCache = [];
+      function fillTestiForm(t) {
+        document.getElementById("testi-id").value = t?.id || "";
+        document.getElementById("testi-author").value = t?.author || "";
+        document.getElementById("testi-context").value = t?.context || "";
+        document.getElementById("testi-cat").value = t?.category || "wedding";
+        document.getElementById("testi-quote").value = t?.quote || "";
+        document.getElementById("testi-order").value = t?.sort_order ?? 80;
+      }
+      document.getElementById("testi-reset")?.addEventListener("click", () => fillTestiForm(null));
+      async function loadTestimonials() {
+        const r = await fetch("/api/admin/testimonials").then((x) => x.json()).catch(() => null);
+        const list = document.getElementById("testi-list");
+        if (!r?.ok || !r.testimonials?.length) { list.innerHTML = '<p class="small">No testimonials yet.</p>'; return; }
+        testiCache = r.testimonials;
+        list.innerHTML = testiCache.map((t) =>
+          "<div class='prod-row'><div><strong>" + t.author + "</strong> <span class='badge'>" + t.status + "</span> <span class='tiny'>" + t.context + "</span>" +
+          "<div class='small mt-1'>“" + t.quote + "”</div></div>" +
+          "<div class='flex-gap'><button type='button' class='btn btn-sm btn-outline' data-tedit='" + t.id + "'>Edit</button>" +
+          "<button type='button' class='btn btn-sm btn-outline' data-thide='" + t.id + "'>" + (t.status === "hidden" ? "Show" : "Hide") + "</button>" +
+          "<button type='button' class='btn btn-sm btn-outline' data-tdel='" + t.id + "'>Delete</button></div></div>"
+        ).join("");
+        list.querySelectorAll("[data-tedit]").forEach((b) => b.addEventListener("click", () => {
+          const item = testiCache.find((x) => x.id === Number(b.getAttribute("data-tedit")));
+          if (item) fillTestiForm(item);
+        }));
+        list.querySelectorAll("[data-thide]").forEach((b) => b.addEventListener("click", async () => {
+          const item = testiCache.find((x) => x.id === Number(b.getAttribute("data-thide")));
+          if (!item) return;
+          await fetch("/api/admin/testimonials", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...item, status: item.status === "hidden" ? "live" : "hidden" }) });
+          loadTestimonials();
+        }));
+        list.querySelectorAll("[data-tdel]").forEach((b) => b.addEventListener("click", async () => {
+          await fetch("/api/admin/testimonials/" + b.getAttribute("data-tdel"), { method: "DELETE" });
+          loadTestimonials();
+        }));
+      }
+      document.getElementById("testi-save")?.addEventListener("click", async () => {
+        const payload = {
+          id: Number(document.getElementById("testi-id").value) || undefined,
+          author: document.getElementById("testi-author").value.trim(),
+          context: document.getElementById("testi-context").value.trim(),
+          category: document.getElementById("testi-cat").value,
+          quote: document.getElementById("testi-quote").value.trim(),
+          sort_order: document.getElementById("testi-order").value,
+          status: "live",
+        };
+        const r = await fetch("/api/admin/testimonials", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) }).then((x) => x.json());
+        document.getElementById("testi-msg").textContent = r.ok ? "Saved!" : (r.error || "Save failed");
+        if (r.ok) { fillTestiForm(null); loadTestimonials(); }
+      });
+
       loadHealthAndInquiries();
       loadCms();
       loadProducts();
       loadWhatsNew();
       loadMedia();
       loadBlog();
+      loadTestimonials();
       loadNumbers();
     })();
   </script>

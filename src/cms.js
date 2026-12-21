@@ -127,6 +127,18 @@ export async function ensureCmsSchema(db) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now')),
       published_at TEXT
     )`,
+    `CREATE TABLE IF NOT EXISTS testimonials (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      author TEXT NOT NULL,
+      context TEXT NOT NULL DEFAULT '',
+      quote TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'general',
+      status TEXT NOT NULL DEFAULT 'live',
+      sort_order INTEGER NOT NULL DEFAULT 10,
+      updated_by TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )`,
   ];
   for (const sql of stmts) {
     await db.prepare(sql).run();
@@ -638,5 +650,76 @@ export async function deleteWhatsNew(db, id) {
   if (!Number.isInteger(id) || id <= 0) return { ok: false, status: 400, error: "Invalid id" };
   const res = await db.prepare("DELETE FROM whats_new_months WHERE id = ?").bind(id).run();
   if (!res.meta.changes) return { ok: false, status: 404, error: "Month entry not found" };
+  return { ok: true, deleted: id };
+}
+
+const SEED_TESTIMONIALS = [
+  { author: "Ab. L.", context: "Wedding Client", quote: "Perfectly personalized and elegant cake. Tamara was wonderful to work with. She was responsive and had great ideas to make our wedding cake fit our theme and colours. It was not only pretty to look at but delicious as well - definitely a highlight of the wedding. Highly, highly recommended!", category: "wedding", sort_order: 10 },
+  { author: "Alex", context: "Wedding Client", quote: "Tammy made us a beautiful semi-naked wedding cake with gold leaf detailing for our wedding this month, including a custom wooden cake topper. We were able to pick up a cake-tasting box to decide on the flavour, and opted for 'pink champagne', though all of her flavours were amazing! All of our guests loved the cake. Tammy was super easy to communicate with, and such a kind person! Thanks again Tammy :)", category: "wedding", sort_order: 20 },
+  { author: "Sydney H.", context: "Wedding Client", quote: "Tam provided dessert for our wedding and it was a hit! The cake, cupcakes, macarons and dessert bars were absolutely delicious and the croquembouche brought everyone up for seconds. Tam is truly a talented baker!", category: "wedding", sort_order: 30 },
+  { author: "Jessica M.", context: "Wedding Client", quote: "The wedding cake was so amazing and tasted great we agreed that we will come to you for our cake needs.", category: "wedding", sort_order: 40 },
+  { author: "Britt S.", context: "Cake Client", quote: "Thank you sooo much for the cake!! It was delicious and everyone loved it 🤍", category: "cake", sort_order: 50 },
+  { author: "Victoria M.", context: "Cookie Client", quote: "let me tell you, I made a huge mistake only buying one pack of cookies! They are to die for!", category: "cookies", sort_order: 60 },
+  { author: "Katherine M.", context: "Cake Client", quote: "He LOVED the cake & it was DELICIOUS!!!", category: "cake", sort_order: 70 },
+];
+
+export async function ensureSeedTestimonials(db) {
+  await ensureCmsSchema(db);
+  const cnt = await db.prepare("SELECT COUNT(*) AS cnt FROM testimonials").first();
+  if (Number(cnt?.cnt || 0) > 0) return;
+  for (const t of SEED_TESTIMONIALS) {
+    await db
+      .prepare("INSERT INTO testimonials (author, context, quote, category, status, sort_order, updated_by) VALUES (?, ?, ?, ?, 'live', ?, 'system_seed')")
+      .bind(t.author, t.context, t.quote, t.category, t.sort_order)
+      .run();
+  }
+}
+
+export async function listTestimonials(db, publicOnly = false) {
+  await ensureSeedTestimonials(db);
+  const sql = publicOnly
+    ? "SELECT * FROM testimonials WHERE status = 'live' ORDER BY sort_order ASC, id ASC"
+    : "SELECT * FROM testimonials ORDER BY sort_order ASC, id ASC";
+  const res = await db.prepare(sql).all();
+  return res.results || [];
+}
+
+export async function saveTestimonial(db, body, actorEmail) {
+  await ensureSeedTestimonials(db);
+  const author = clean(body?.author, 80);
+  const quote = clean(body?.quote, 1000);
+  if (!author || !quote) return { ok: false, status: 400, error: "Reviewer name and quote are required" };
+  const context = clean(body?.context, 80);
+  const category = clean(body?.category || "general", 40);
+  const status = body?.status === "hidden" ? "hidden" : "live";
+  const sortOrder = Number.isFinite(Number(body?.sort_order)) && body?.sort_order !== "" ? Number(body.sort_order) : 80;
+  const id = Number(body?.id);
+
+  if (Number.isInteger(id) && id > 0) {
+    const existing = await db.prepare("SELECT * FROM testimonials WHERE id = ?").bind(id).first();
+    if (!existing) return { ok: false, status: 404, error: "Testimonial not found" };
+    await db
+      .prepare("UPDATE testimonials SET author=?, context=?, quote=?, category=?, status=?, sort_order=?, updated_by=?, updated_at=datetime('now') WHERE id=?")
+      .bind(author, context, quote, category, status, sortOrder, actorEmail, id)
+      .run();
+    await db
+      .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
+      .bind(`testimonial:${id}`, JSON.stringify({ author, context, quote, category, status, sort_order: sortOrder }), status, actorEmail)
+      .run();
+    return { ok: true, id, status };
+  }
+
+  const res = await db
+    .prepare("INSERT INTO testimonials (author, context, quote, category, status, sort_order, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(author, context, quote, category, status, sortOrder, actorEmail)
+    .run();
+  return { ok: true, id: res.meta.last_row_id, status };
+}
+
+export async function deleteTestimonial(db, id) {
+  await ensureSeedTestimonials(db);
+  if (!Number.isInteger(id) || id <= 0) return { ok: false, status: 400, error: "Invalid id" };
+  const res = await db.prepare("DELETE FROM testimonials WHERE id = ?").bind(id).run();
+  if (!res.meta.changes) return { ok: false, status: 404, error: "Testimonial not found" };
   return { ok: true, deleted: id };
 }
