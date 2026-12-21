@@ -260,12 +260,12 @@ function createMockDb() {
       return { meta: { changes: 1, last_row_id: id } };
     }
     if (s.startsWith("UPDATE products SET")) {
-      const p = state.products.find((x) => x.id === args[16]);
+      const p = state.products.find((x) => x.id === args[17]);
       if (p) {
         p.name = args[0]; p.category = args[1]; p.description = args[2]; p.price_text = args[3];
         p.variants_text = args[4]; p.fulfilment = args[5]; p.inventory_or_seats = args[6]; p.class_dates = args[7];
         p.photo_url = args[8]; p.photo_alt = args[9]; p.status = args[10]; p.shopify_status = args[11];
-        p.shopify_url = args[12]; p.shopify_handle = args[13]; p.shopify_sku = args[14]; p.updated_by = args[15];
+        p.shopify_url = args[12]; p.shopify_handle = args[13]; p.shopify_sku = args[14]; p.sort_order = args[15]; p.updated_by = args[16];
       }
       return { meta: { changes: p ? 1 : 0 } };
     }

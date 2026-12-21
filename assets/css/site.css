@@ -1045,3 +1045,10 @@ section[id], div[id] { scroll-margin-top: 132px; }
   border-color: var(--sage);
   color: #fff;
 }
+
+.triptych-cta-row { display: flex; gap: 6px; flex-wrap: nowrap; }
+.triptych-btn-ghost { border-color: rgba(255,255,255,0.85) !important; color: #fff !important; background: rgba(20,18,17,0.45) !important; }
+.mobile-sticky-2 { grid-template-columns: repeat(2, 1fr); }
+.school-cta-pair { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+@media (min-width: 640px) { .school-cta-pair { grid-template-columns: 1fr 1fr; } }
+.recipe-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; padding: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 11px; text-align: center; }

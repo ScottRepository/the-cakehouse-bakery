@@ -86,7 +86,8 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 
         <div class="adm-cards" role="tablist" aria-label="Admin sections">
           <button type="button" class="adm-card-btn active" data-panel="panel-inquiries"><strong>New Inquiries</strong><span class="sub">Weddings, cakes &amp; waitlists</span></button>
-          <button type="button" class="adm-card-btn" data-panel="panel-products"><strong>Products</strong><span class="sub">Catalogue, prices &amp; drafts</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-products" id="card-all-products"><strong>Products</strong><span class="sub">Catalogue, prices &amp; drafts</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-products" id="card-recipes-only"><strong>Recipes</strong><span class="sub">Add, price, reorder &amp; hide</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-whats-new"><strong>What’s New</strong><span class="sub">This month at CakeHouse</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-website"><strong>Update Website</strong><span class="sub">Words, popup, SEO &amp; undo</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-classes"><strong>Classes &amp; Seats</strong><span class="sub">Quick-add class dates</span></button>
@@ -155,6 +156,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
               <div class="adm-field"><label for="prod-variants">Variants / Options</label><input id="prod-variants" placeholder="e.g. Classic | Gluten-Friendly +$6" /></div>
               <div class="adm-field"><label for="prod-seats">Inventory / Seats</label><input id="prod-seats" type="number" min="0" placeholder="Optional" /></div>
               <div class="adm-field"><label for="prod-dates">Class / Pickup Dates</label><input id="prod-dates" placeholder="Optional (if class or drop)" /></div>
+              <div class="adm-field"><label for="prod-order">Sort Order (1 = first)</label><input id="prod-order" type="number" min="1" value="90" /></div>
               <div class="adm-field"><label for="prod-photo">Photo Link (or upload below)</label><input id="prod-photo" placeholder="/media/... or /assets/images/..." /></div>
               <div class="adm-field"><label for="prod-alt">Photo Description (Alt Text)</label><input id="prod-alt" placeholder="Describe the photo" /></div>
             </div>
@@ -639,6 +641,14 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         msg.textContent = r.ok ? "Saved!" : "Error";
       });
 
+      let prodFilterCat = "";
+      document.getElementById("card-all-products")?.addEventListener("click", () => { prodFilterCat = ""; loadProducts(); });
+      document.getElementById("card-recipes-only")?.addEventListener("click", () => {
+        prodFilterCat = "Recipe";
+        fillProductForm({ category: "Recipe", fulfilment: "digital", price_text: "Tammy to set", sort_order: 85 });
+        loadProducts();
+      });
+
       // Products Catalogue
       let productsCache = [];
       function fillProductForm(p) {
@@ -650,6 +660,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         document.getElementById("prod-variants").value = p?.variants_text || "";
         document.getElementById("prod-seats").value = p?.inventory_or_seats ?? "";
         document.getElementById("prod-dates").value = p?.class_dates || "";
+        document.getElementById("prod-order").value = p?.sort_order ?? 90;
         document.getElementById("prod-photo").value = p?.photo_url || "";
         document.getElementById("prod-alt").value = p?.photo_alt || "";
         document.getElementById("prod-desc").value = p?.description || "";
@@ -671,7 +682,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         document.getElementById("home-class-count").textContent = String(classCnt);
 
         const groups = {};
-        productsCache.forEach((p) => { (groups[p.category] = groups[p.category] || []).push(p); });
+        productsCache.filter((p) => !prodFilterCat || p.category === prodFilterCat).forEach((p) => { (groups[p.category] = groups[p.category] || []).push(p); });
         list.innerHTML = Object.entries(groups).map(([cat, items]) =>
           "<div class='mt-3'><strong>" + cat + " (" + items.length + ")</strong>" +
           items.map((p) =>
@@ -734,6 +745,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           variants_text: document.getElementById("prod-variants").value.trim(),
           inventory_or_seats: document.getElementById("prod-seats").value,
           class_dates: document.getElementById("prod-dates").value.trim(),
+          sort_order: document.getElementById("prod-order").value,
           photo_url: photoUrl,
           photo_alt: photoAlt,
           description: document.getElementById("prod-desc").value.trim(),

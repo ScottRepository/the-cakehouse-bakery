@@ -70,46 +70,231 @@
 
   <main>
 
-    <section class="section-tight" style="border-bottom:1px solid var(--border);">
-      <div class="container text-center">
-        <div class="breadcrumb"><a href="/">Home</a> / School</div>
-        <div class="eyebrow">The Gathering • Norwood Town Hall</div>
-        <h1 class="mt-2">CakeHouse School</h1>
-        <p class="lede mx-auto mt-2">Fun, social 2-hour cookie decorating workshops with Tammy in Norwood, serving Peterborough &amp; the Kawarthas. All cookies, royal icing, piping tools, take-home box, and hot chocolate bar included.</p>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="splash-triptych-section">
       <div class="container">
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="card-media-wide"><img src="/assets/images/class-workshop.jpg" width="800" height="800" alt="Hands-on cookie decorating class at Norwood Town Hall" loading="lazy" /></div>
-            <div class="card-body"><div class="flex-between"><span class="badge badge-sage">Waitlist Open</span><span class="badge">Dates Coming Soon</span></div><h3>Seasonal Royal Icing Workshop</h3><div class="price-anchor">$60 / seat</div><p class="small">Norwood Town Hall • 2-Hour Hands-On Session • Join the waitlist below for upcoming dates.</p><a href="#class-waitlist-form" class="btn btn-sage btn-block mt-2">Join Waitlist →</a></div>
-          </article>
-          <article class="card">
-            <div class="card-media-wide"><img src="/assets/images/hero-cakehouse.jpg" width="1400" height="700" alt="Piping buttercream and royal icing details" loading="lazy" /></div>
-            <div class="card-body"><div class="flex-between"><span class="badge badge-sage">Upcoming</span><span class="badge">Dates Coming Soon</span></div><h3>Spring Floral Sugar Cookies</h3><div class="price-anchor">$60 / seat</div><p class="small">Norwood Town Hall • Beginner Friendly • All supplies &amp; hot chocolate bar included.</p><a href="#class-waitlist-form" class="btn btn-outline btn-block mt-2">Join Waitlist →</a></div>
-          </article>
-          <article class="card">
-            <div class="card-media-wide"><img src="/assets/images/bakers-box.jpg" width="1200" height="896" alt="Private group workshop or Baker's Box gift" loading="lazy" /></div>
-            <div class="card-body"><span class="badge badge-blush" style="align-self:flex-start;">Groups &amp; Gifts</span><h3>Private Class or Gift a Seat</h3><div class="price-anchor">Custom / $60</div><p class="small">Book a private bridal shower or team evening, or pair an evening with <a href="/shop/">The Baker’s Box</a>.</p><a href="/contact/?intent=class" class="btn btn-outline btn-block mt-2">Inquire →</a></div>
-          </article>
+        <div class="splash-split">
+          <div class="splash-intro">
+            <div class="breadcrumb"><a href="/">Home</a> / School</div>
+            <div class="eyebrow">CakeHouse School • Norwood &amp; At Home</div>
+            <h1 class="mt-1">Two ways to learn CakeHouse.</h1>
+            <p class="splash-summary mt-2">
+              Join Tammy in person at Norwood Town Hall for a hands-on decorating night — or bake Tammy’s scratch recipes step by step in your own kitchen.
+            </p>
+          </div>
+
+          <div class="triptych-grid" aria-label="CakeHouse School Offers">
+            <article class="triptych-panel">
+              <img src="/assets/images/class-workshop.jpg" width="800" height="800" alt="CakeHouse Classes at Norwood Town Hall" class="triptych-img" />
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-content">
+                <span class="triptych-kicker">The Gathering</span>
+                <h2>CakeHouse Classes</h2>
+                <p class="triptych-promise">An exclusive small-group masterclass at Norwood Town Hall — leave with real skills and a box of your own creations.</p>
+                <div class="triptych-meta">
+                  <span class="triptych-price">$60 / seat</span>
+                  <a href="#classes" class="btn btn-light btn-sm">Join Waitlist →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="triptych-panel">
+              <img src="/assets/images/oreo-brookie.jpg" width="600" height="800" alt="CakeHouse Recipes digital baking guides" class="triptych-img" />
+              <div class="triptych-scrim" aria-hidden="true"></div>
+              <div class="triptych-content">
+                <span class="triptych-kicker">Bake at Home</span>
+                <h2>CakeHouse Recipes</h2>
+                <p class="triptych-promise">Tammy’s bakery recipes, step by step, in your own kitchen. Digital downloads via Shopify after reveal.</p>
+                <div class="triptych-meta">
+                  <span class="triptych-price">Tammy to set</span>
+                  <a href="#recipes" class="btn btn-light btn-sm">Buy Recipes →</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-surface">
-      <div class="container-narrow">
-        <div class="text-center"><div class="eyebrow">Never Miss a Date</div><h2 class="mt-1">Join the Class Waitlist</h2><p class="small mt-1">Sign up below to hear as soon as upcoming Norwood Town Hall dates are announced.</p></div>
-        <form id="class-waitlist-form" class="card mt-3" style="padding:24px;">
-          <div class="form-grid cols-2">
-            <label class="field"><span class="lbl">First Name *</span><input type="text" name="name" required /></label>
-            <label class="field"><span class="lbl">Email *</span><input type="email" name="email" required /></label>
-            <div class="consent-box" style="grid-column:1 / -1;"><input type="checkbox" id="cl-consent" data-marketing-consent /><label for="cl-consent"><strong>Optional:</strong> Also send me Baker’s Box &amp; flash-sale news beyond class-date alerts.</label></div>
-            <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-sage btn-block">Join Class Waitlist</button></div>
+    <div class="subnav">
+      <div class="subnav-inner">
+        <a href="#classes">Classes ($60 / seat)</a>
+        <a href="#recipes">Recipes (Bake at Home)</a>
+        <a href="#class-waitlist-form" class="primary">Join Waitlist</a>
+      </div>
+    </div>
+
+    <section id="classes" class="section">
+      <div class="container">
+        <div class="text-center">
+          <div class="eyebrow">In-Person • Norwood Town Hall</div>
+          <h2 class="mt-1">Hands-On Decorating Classes</h2>
+          <p class="lede mx-auto mt-1">Fun, social 2-hour cookie decorating workshops with Tammy. All cookies, royal icing, piping tools, take-home box, and hot chocolate bar included.</p>
+        </div>
+        <div class="grid grid-3 mt-4">
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/class-workshop.jpg" width="800" height="800" alt="Hands-on cookie decorating class at Norwood Town Hall" loading="lazy" /></div>
+            <div class="card-body">
+              <div class="flex-between"><span class="badge badge-sage">Waitlist Open</span><span class="badge">Dates Coming Soon</span></div>
+              <h3>Seasonal Royal Icing Workshop</h3>
+              <div class="price-anchor">$60 / seat</div>
+              <p class="small">Norwood Town Hall • 2-Hour Hands-On Session • Join the waitlist below for upcoming dates.</p>
+              <div class="school-cta-pair">
+                <a href="#class-waitlist-form" class="btn btn-sage btn-block">Join Waitlist</a>
+                <a href="#recipes" class="btn btn-outline btn-block">Buy Recipes</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/hero-cakehouse.jpg" width="1400" height="700" alt="Piping buttercream and royal icing details" loading="lazy" /></div>
+            <div class="card-body">
+              <div class="flex-between"><span class="badge badge-sage">Upcoming</span><span class="badge">Dates Coming Soon</span></div>
+              <h3>Spring Floral Sugar Cookies</h3>
+              <div class="price-anchor">$60 / seat</div>
+              <p class="small">Norwood Town Hall • Beginner Friendly • All supplies &amp; hot chocolate bar included.</p>
+              <div class="school-cta-pair">
+                <a href="#class-waitlist-form" class="btn btn-sage btn-block">Join Waitlist</a>
+                <a href="#recipes" class="btn btn-outline btn-block">Buy Recipes</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/bakers-box.jpg" width="1200" height="896" alt="Private group workshop or Baker's Box gift" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Groups &amp; Gifts</span>
+              <h3>Private Class or Gift a Seat</h3>
+              <div class="price-anchor">Custom / $60</div>
+              <p class="small">Book a private bridal shower or team evening, or pair an evening with <a href="/bakers-box/">The Baker’s Box</a>.</p>
+              <div class="school-cta-pair">
+                <a href="/contact/?intent=class" class="btn btn-sage btn-block">Inquire</a>
+                <a href="#recipes" class="btn btn-outline btn-block">Buy Recipes</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="container-narrow mt-4" style="padding-top:24px;">
+          <div class="text-center"><div class="eyebrow">Never Miss a Date</div><h3 class="mt-1" style="font-size:1.75rem;">Join the Class Waitlist</h3><p class="small mt-1">Sign up below to hear as soon as upcoming Norwood Town Hall dates are announced.</p></div>
+          <form id="class-waitlist-form" class="card mt-3" style="padding:24px;">
+            <div class="form-grid cols-2">
+              <label class="field"><span class="lbl">First Name *</span><input type="text" name="name" autocomplete="given-name" required /></label>
+              <label class="field"><span class="lbl">Email *</span><input type="email" name="email" autocomplete="email" required /></label>
+              <div class="consent-box" style="grid-column:1 / -1;"><input type="checkbox" id="cl-consent" data-marketing-consent /><label for="cl-consent"><strong>Optional:</strong> Also send me Baker’s Box &amp; flash-sale news beyond class-date alerts.</label></div>
+              <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-sage btn-block">Join Class Waitlist</button></div>
+            </div>
+          </form>
+          <div class="form-result" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipes" class="section section-surface">
+      <div class="container">
+        <div class="text-center">
+          <div class="eyebrow">Bake at Home • Digital Guides</div>
+          <h2 class="mt-1">CakeHouse Recipes</h2>
+          <p class="lede mx-auto mt-1">Tammy’s scratch recipes, step by step, in your own kitchen. Digital downloads launch via Shopify after reveal — join the recipe release list below.</p>
+        </div>
+
+        <div class="grid grid-3 mt-4">
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/oreo-brookie.jpg" width="600" height="800" alt="Oreo Brookie Recipe" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Sample — Tammy to confirm/replace</span>
+              <h3>Oreo Brookie</h3>
+              <div class="price-anchor">Free lead magnet</div>
+              <div class="recipe-meta-grid"><div><strong>Level</strong><br>Beginner</div><div><strong>Time</strong><br>45 min</div><div><strong>Yield</strong><br>1 pan</div></div>
+              <p class="small"><strong>You’ll learn:</strong> Layering fudgy brownie batter over cookie dough for a clean bakery slice.</p>
+              <p class="tiny"><strong>Ingredients preview:</strong> Cocoa, butter, dark chocolate, Oreo cookies, vanilla.</p>
+              <a href="/#home-brookie-form" class="btn btn-sage btn-block mt-2">Get Free Recipe →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/ig-gingerbread-eggnog-buns.jpg" width="1200" height="1312" alt="Classic Brioche Cinnamon Buns" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Sample — Tammy to confirm/replace</span>
+              <h3>Classic Brioche Cinnamon Buns</h3>
+              <div class="price-anchor">Tammy to set</div>
+              <div class="recipe-meta-grid"><div><strong>Level</strong><br>Intermediate</div><div><strong>Time</strong><br>2.5 hrs</div><div><strong>Yield</strong><br>12 buns</div></div>
+              <p class="small"><strong>You’ll learn:</strong> Enriched brioche dough fermentation, tight spiral rolling, and cream-cheese glaze.</p>
+              <p class="tiny"><strong>Ingredients preview:</strong> Bread flour, eggs, butter, brown sugar, Ceylon cinnamon.</p>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Classic Brioche Cinnamon Buns">Buy Recipe →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/ig-holiday-cookies.jpg" width="1104" height="1456" alt="Royal Icing and Sugar Cookie Base" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Sample — Tammy to confirm/replace</span>
+              <h3>Royal Icing + Sugar Cookie Base</h3>
+              <div class="price-anchor">Tammy to set</div>
+              <div class="recipe-meta-grid"><div><strong>Level</strong><br>Beginner</div><div><strong>Time</strong><br>1.5 hrs</div><div><strong>Yield</strong><br>24 cookies</div></div>
+              <p class="small"><strong>You’ll learn:</strong> No-spread cookie dough chilling and outline vs. flood icing consistencies.</p>
+              <p class="tiny"><strong>Ingredients preview:</strong> Unsalted butter, icing sugar, meringue powder, vanilla bean.</p>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Royal Icing + Sugar Cookie Base">Buy Recipe →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/bespoke-wedding-cake.jpg" width="1200" height="896" alt="Pink Champagne Cake and Raspberry Filling" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Sample — Tammy to confirm/replace</span>
+              <h3>Pink Champagne Cake + Raspberry Filling</h3>
+              <div class="price-anchor">Tammy to set</div>
+              <div class="recipe-meta-grid"><div><strong>Level</strong><br>Intermediate</div><div><strong>Time</strong><br>2 hrs</div><div><strong>Yield</strong><br>3-layer cake</div></div>
+              <p class="small"><strong>You’ll learn:</strong> Champagne reduction sponge, scratch raspberry compote, and Swiss meringue buttercream.</p>
+              <p class="tiny"><strong>Ingredients preview:</strong> Cake flour, sparkling rosé, Ontario raspberries, egg whites.</p>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Pink Champagne Cake + Raspberry Filling">Buy Recipe →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/bakers-box.jpg" width="1200" height="896" alt="Fudge Brownie and Stuffed Cookie Base" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Sample — Tammy to confirm/replace</span>
+              <h3>Fudge Brownie + Stuffed Cookie Base</h3>
+              <div class="price-anchor">Tammy to set</div>
+              <div class="recipe-meta-grid"><div><strong>Level</strong><br>Beginner</div><div><strong>Time</strong><br>1 hr</div><div><strong>Yield</strong><br>12 treats</div></div>
+              <p class="small"><strong>You’ll learn:</strong> Shiny crackle-top brownies and tall NYC-style stuffed cookie shaping.</p>
+              <p class="tiny"><strong>Ingredients preview:</strong> Dark cocoa, brown butter, chocolate chunks, espresso powder.</p>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Fudge Brownie + Stuffed Cookie Base">Buy Recipe →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media-wide"><img src="/assets/images/hero-cakehouse.jpg" width="1400" height="700" alt="Seasonal Decorated Sugar Cookies" loading="lazy" /></div>
+            <div class="card-body">
+              <span class="badge badge-blush" style="align-self:flex-start;">Sample — Tammy to confirm/replace</span>
+              <h3>Seasonal Decorated Sugar Cookies</h3>
+              <div class="price-anchor">Tammy to set</div>
+              <div class="recipe-meta-grid"><div><strong>Level</strong><br>All Levels</div><div><strong>Time</strong><br>2 hrs</div><div><strong>Yield</strong><br>18 cookies</div></div>
+              <p class="small"><strong>You’ll learn:</strong> Wet-on-wet floral piping, colour mixing, and crisp detail drying.</p>
+              <p class="tiny"><strong>Ingredients preview:</strong> Sugar cookie base, royal icing, gel food colours.</p>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Seasonal Decorated Sugar Cookies">Buy Recipe →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="note mt-4 flex-between">
+          <div>
+            <strong>Bundle Proposal (Tammy to confirm):</strong> <em>Complete CakeHouse Recipe Library</em> or <em>Class Seat + Take-Home Recipe Bundle</em> — pricing &amp; launch timing pending Tammy’s review.
           </div>
-        </form>
-        <div class="form-result" role="status"></div>
+          <a href="#recipe-waitlist-form" class="btn btn-sm btn-outline">Join Recipe List</a>
+        </div>
+
+        <div class="container-narrow mt-4" style="padding-top:16px;">
+          <div class="text-center"><div class="eyebrow">Digital Launch List</div><h3 class="mt-1" style="font-size:1.75rem;">Get Notified When Recipes Launch</h3><p class="small mt-1">Shopify digital downloads open after reveal. Leave your name and email to get notified when Tammy’s recipes go live.</p></div>
+          <form id="recipe-waitlist-form" class="card mt-3" style="padding:24px;">
+            <div class="form-grid cols-2">
+              <label class="field"><span class="lbl">First Name *</span><input type="text" name="name" autocomplete="given-name" required /></label>
+              <label class="field"><span class="lbl">Email *</span><input type="email" name="email" autocomplete="email" required /></label>
+              <label class="field" style="grid-column:1 / -1;"><span class="lbl">Which recipe are you most excited for?</span><input type="text" id="recipe-pick-input" name="notes" placeholder="e.g. Classic Brioche Cinnamon Buns" /></label>
+              <div class="consent-box" style="grid-column:1 / -1;"><input type="checkbox" id="rc-consent" data-marketing-consent /><label for="rc-consent">Yes, email me when CakeHouse Recipes launch (plus class &amp; Baker’s Box updates).</label></div>
+              <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-sage btn-block">Notify Me on Launch</button></div>
+            </div>
+          </form>
+          <div class="form-result" role="status"></div>
+        </div>
       </div>
     </section>
 
@@ -166,10 +351,9 @@
     </div>
   </footer>
 
-  <nav class="mobile-sticky-bar" aria-label="Quick actions">
-    <a href="/bakers-box/">Baker’s Box</a>
-    <a href="/classes/">Classes</a>
-    <a href="/#home-brookie-form">Recipes</a>
+  <nav class="mobile-sticky-bar mobile-sticky-2" aria-label="School actions">
+    <a href="#class-waitlist-form">Join Waitlist</a>
+    <a href="#recipes">Buy Recipes</a>
   </nav>
   <div id="offer-popup" class="offer-popup" role="dialog" aria-modal="true" aria-labelledby="offer-popup-title" aria-hidden="true">
     <div class="offer-popup-card">
@@ -199,6 +383,18 @@
       source: "classes_waitlist_form",
       transactionalTemplate: "class_waitlist_ack",
       confirmTitle: "Added to class waitlist",
+    });
+    handleLeadForm(document.getElementById("recipe-waitlist-form"), {
+      intent: "school_recipe_waitlist",
+      source: "school_recipes",
+      transactionalTemplate: "school_recipe_waitlist_ack",
+      confirmTitle: "Added to recipe launch list",
+    });
+    document.querySelectorAll("[data-recipe-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById("recipe-pick-input");
+        if (inp) inp.value = btn.getAttribute("data-recipe-pick") || "";
+      });
     });
   });
 </script>
