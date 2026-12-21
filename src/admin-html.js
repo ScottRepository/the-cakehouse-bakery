@@ -538,16 +538,16 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       }
 
       const CMS_DEFAULTS = {
-        hero_headline: 'From "I do" to "So good!" to "I made this!"',
-        hero_subhead: "Tantalizing flavour and unforgettable moments for your family and friends — wedding cakes to remember, a monthly Baker's Box to crave, classes to share, and recipes to recreate at home.",
+        hero_headline: "Unforgettable delights for your special moments.",
+        hero_subhead: 'From "I do" to "So good!" to "I made this!" — tantalizing flavour and unforgettable moments for your family and friends: wedding cakes to remember, a monthly Baker\'s Box to crave, classes to share, and recipes to recreate at home.',
         weddings_price: "From $8 / serving",
         weddings_desc: 'Say "I do" to the cake they\'ll talk about all night.',
         box_price: "$48/mo · $52 gift",
         box_desc: '"So good!" — monthly treats worth gathering around.',
         school_price: "$60 / seat",
         school_desc: 'Share a class, then say "I made this!" at home.',
-        seo_home_title: 'The CakeHouse Bakery | From "I do" to "So good!" to "I made this!"',
-        seo_home_desc: "Wedding cakes to remember, a monthly Baker's Box to crave, classes to share, and recipes to recreate at home — from Norwood, ON, by appointment.",
+        seo_home_title: "The CakeHouse Bakery | Unforgettable Delights for Your Special Moments",
+        seo_home_desc: "Unforgettable delights for your special moments: wedding cakes to remember, a monthly Baker's Box to crave, classes to share, and recipes to recreate at home.",
       };
 
       function syncCmsField() {
