@@ -547,11 +547,11 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 
       const CMS_DEFAULTS = {
         hero_headline: "Unforgettable delights for your special moments.",
-        hero_subhead: 'Tantalizing flavour and unforgettable moments for your family and friends: wedding cakes to remember, a monthly Baker\'s Box for restaurant quality desserts, live classes to learn and grow, and recipes to recreate at home. From "I do" to "Where did you get these?" to "I made them"... The Cake House is your one stop baking partner.',
+        hero_subhead: "Tantalizing flavours for your family and friends — wedding cakes to remember, a monthly Baker’s Box of bakery-quality desserts, live classes to learn and grow, and recipes to recreate at home. From “I do” to “Where did you get these?” to “I made them!” The CakeHouse is your one-stop baking partner.",
         weddings_price: "From $8 / serving",
         weddings_desc: 'Say "I do" to the cake they\'ll talk about all night.',
         box_price: "$48/mo · $52 gift",
-        box_desc: '"So good!" — monthly treats worth gathering around.',
+        box_desc: "“Where did you get these?” — monthly treats worth gathering around.",
         school_price: "$60 / seat",
         school_desc: 'Share a class, then say "I made this!" at home.',
         seo_home_title: "The CakeHouse Bakery | Unforgettable Delights for Your Special Moments",
