@@ -135,6 +135,15 @@ function createMockDb() {
     if (s.startsWith("SELECT metric_key, SUM(count) AS total FROM analytics_daily")) {
       return state.analytics_daily.map((a) => ({ metric_key: a.metric_key, total: a.count }));
     }
+    if (s.startsWith("SELECT COUNT(*) AS cnt FROM inquiries WHERE inquiry_type = 'bakers_box_waitlist'")) {
+      return [{ cnt: state.inquiries.filter((i) => i.inquiry_type === "bakers_box_waitlist").length }];
+    }
+    if (s.startsWith("SELECT COUNT(*) AS cnt FROM inquiries WHERE inquiry_type IN")) {
+      return [{ cnt: state.inquiries.filter((i) => ["community_club", "newsletter_offer", "pantry_recipe"].includes(i.inquiry_type)).length }];
+    }
+    if (s.includes("bakers_box_count > 0")) {
+      return [{ cnt: state.contacts.filter((c) => (c.bakers_box_count || 0) > 0 && c.suppressed === 0).length }];
+    }
     if (s.startsWith("SELECT COUNT(*) AS cnt FROM products")) {
       return [{ cnt: state.products.length }];
     }

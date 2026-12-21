@@ -385,9 +385,12 @@ export async function recordAnalyticsMetric(db, rawKey) {
 
 export async function getAnalyticsSummary(db) {
   await ensureCmsSchema(db);
-  const res = await db
-    .prepare("SELECT metric_key, SUM(count) AS total FROM analytics_daily WHERE day >= date('now', '-30 days') GROUP BY metric_key ORDER BY total DESC")
-    .all();
+  const [res, boxWaitlistRes, clubRes, activeSubRes] = await Promise.all([
+    db.prepare("SELECT metric_key, SUM(count) AS total FROM analytics_daily WHERE day >= date('now', '-30 days') GROUP BY metric_key ORDER BY total DESC").all(),
+    db.prepare("SELECT COUNT(*) AS cnt FROM inquiries WHERE inquiry_type = 'bakers_box_waitlist'").first().catch(() => ({ cnt: 0 })),
+    db.prepare("SELECT COUNT(*) AS cnt FROM inquiries WHERE inquiry_type IN ('community_club', 'newsletter_offer', 'pantry_recipe')").first().catch(() => ({ cnt: 0 })),
+    db.prepare("SELECT COALESCE(SUM(CASE WHEN bakers_box_count > 0 AND suppressed = 0 THEN 1 ELSE 0 END), 0) AS cnt FROM contacts").first().catch(() => ({ cnt: 0 })),
+  ]);
   const rows = res.results || [];
   const pageViews = {};
   const formStarts = {};
@@ -405,7 +408,19 @@ export async function getAnalyticsSummary(db) {
     else if (k === "popup_signup") popupSignups += n;
   }
 
-  return { pageViews, formStarts, formSubmits, sources, popupSignups };
+  return {
+    pageViews,
+    formStarts,
+    formSubmits,
+    sources,
+    popupSignups,
+    goal50: {
+      activeSubscribers: Number(activeSubRes?.cnt || 0),
+      waitlistCount: Number(boxWaitlistRes?.cnt || 0),
+      communitySignups: Number(clubRes?.cnt || 0),
+      target: 50,
+    },
+  };
 }
 
 // Seed catalogue from verified existing site content only (never invent offers/prices)

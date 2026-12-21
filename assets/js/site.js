@@ -623,3 +623,16 @@
     }
   }
 })();
+
+// Footer Community List signup (excluded on /weddings/)
+document.addEventListener("DOMContentLoaded", () => {
+  const fClub = document.getElementById("footer-club-form");
+  if (fClub && window.handleLeadForm) {
+    window.handleLeadForm(fClub, {
+      intent: "community_club",
+      source: "footer_signup",
+      transactionalTemplate: "community_welcome",
+      confirmTitle: "You're on the list",
+    });
+  }
+});

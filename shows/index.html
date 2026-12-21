@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=9" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=10" />
   
 </head>
 <body>
@@ -82,9 +82,10 @@
         <p class="tiny mt-2">Serving Norwood, Peterborough, Kawartha Lakes, Campbellford &amp; Prince Edward County. Strictly by appointment only.</p>
       </div>
       <div class="footer-col">
-        <h4>Three Doors</h4>
+        <h4>Three Experiences</h4>
         <a href="/weddings/">CakeHouse Weddings</a>
-        <a href="/shop/">The Baker’s Box</a>
+        <a href="/bakers-box/">The Baker’s Box</a>
+        <a href="/shop/">Shop &amp; Pickup Drops</a>
         <a href="/classes/">CakeHouse School</a>
       </div>
       <div class="footer-col">
@@ -92,6 +93,7 @@
         <a href="/custom-cakes/">Custom Cakes &amp; Sweet Tables</a>
         <a href="/shows/">Shows &amp; Markets</a>
         <a href="/about-tam/">About Tammy</a>
+        <a href="/links/">Instagram Links</a>
         <a href="/contact/">Contact</a>
       </div>
       <div class="footer-col">
@@ -101,12 +103,29 @@
         <span class="tiny mt-2" style="display:block;">Exact pickup address provided on confirmation.</span>
       </div>
     </div>
+    <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;">
+      <form id="footer-club-form" class="footer-club-form">
+        <div>
+          <strong style="font-size:12px;color:#1a1a1a;">Join the Free CakeHouse List</strong>
+          <div class="tiny">Flash sales, class dates, Baker’s Box previews, recipe of the month &amp; market dates.</div>
+        </div>
+        <input type="text" name="name" placeholder="First name" autocomplete="given-name" required />
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required />
+        <label class="tiny" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" data-marketing-consent />
+          <span>Yes, email me updates (unsubscribe anytime).</span>
+        </label>
+        <button type="submit" class="btn btn-sage btn-sm">Join List</button>
+      </form>
+      <div class="form-result" role="status"></div>
+    </div>
     <div class="container mt-3" style="border-top:1px solid #ece7e3;padding-top:18px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <span>© 2026 The CakeHouse Bakery. All rights reserved.</span>
       <span>Norwood, Ontario • By Appointment Only</span>
     </div>
   </footer>
 
+  
   <div id="offer-popup" class="offer-popup" role="dialog" aria-modal="true" aria-labelledby="offer-popup-title" aria-hidden="true">
     <div class="offer-popup-card">
       <button type="button" id="offer-popup-close" class="close-btn" aria-label="Close popup">✕</button>
@@ -114,8 +133,8 @@
       <h3 id="offer-popup-title" class="mt-1">Get Tammy’s Oreo Brookie Recipe</h3>
       <p class="small mt-1">Join the list for Tammy’s Oreo Brookie recipe plus alerts for Norwood flash sales, new CakeHouse School dates, and Baker’s Box drops.</p>
       <form id="offer-popup-form" class="form-grid mt-2">
-        <input type="text" name="name" placeholder="First name" required />
-        <input type="email" name="email" placeholder="Email address" required />
+        <input type="text" name="name" placeholder="First name" autocomplete="given-name" required />
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required />
         <label class="consent-box">
           <input type="checkbox" data-marketing-consent />
           <span>Yes, email me the Oreo Brookie recipe plus flash-sale, class-date, and Baker’s Box drop alerts. (You can unsubscribe anytime.)</span>
@@ -129,6 +148,6 @@
     </div>
   </div>
   
-  <script src="/assets/js/site.js?v=9"></script>
+  <script src="/assets/js/site.js?v=10"></script>
 </body>
 </html>

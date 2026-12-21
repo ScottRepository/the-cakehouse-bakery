@@ -622,10 +622,11 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         if (!r?.ok) { el.innerHTML = '<p class="small">Stats unavailable.</p>'; return; }
         const pv = Object.entries(r.pageViews || {}).map(([k, v]) => k + ": " + v).join("<br>") || "No views recorded yet";
         const fs = Object.entries(r.formSubmits || {}).map(([k, v]) => k + ": " + v).join("<br>") || "No submits yet";
+        const g = r.goal50 || { activeSubscribers: 0, waitlistCount: 0, communitySignups: 0, target: 50 };
         el.innerHTML =
+          "<div class='pipeline-step'><strong>50-Box Goal</strong><div class='small mt-1'>" + g.activeSubscribers + " / " + g.target + " subscribers<br>Waitlist: " + g.waitlistCount + "<br>List Signups: " + g.communitySignups + "</div></div>" +
           "<div class='pipeline-step'><strong>Page Views</strong><div class='small mt-1'>" + pv + "</div></div>" +
-          "<div class='pipeline-step'><strong>Form Submits</strong><div class='small mt-1'>" + fs + "</div></div>" +
-          "<div class='pipeline-step'><strong>Popup Signups</strong><div class='small mt-1'>" + (r.popupSignups || 0) + "</div></div>";
+          "<div class='pipeline-step'><strong>Form Submits &amp; Popup</strong><div class='small mt-1'>" + fs + "<br>Popup signups: " + (r.popupSignups || 0) + "</div></div>";
       }
 
       // Popup settings

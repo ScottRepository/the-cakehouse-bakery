@@ -278,3 +278,15 @@ Following our strategy recording and review session with Tam on November 9, 2026
 | Email marketing, automations & transactional replies | **Roadmap after reveal** (Email freeze active) | Shopify Messaging + Cloudflare Email / Resend + Zoho Mail migration |
 | Live chat / DM inbox | **Tam-decides** | Only if Tammy confirms she can answer while baking |
 | Wix Cancellation Gate | **Locked until proven** | Cancel Wix ONLY after store + bookings + email + blog + stats proven AND Tammy passes unaided phone task test (~2 min each) |
+
+---
+
+## 8. Dec 21, 2026 — Mobile Sticky Bar, Community List & 50-Subscriber Funnel
+* **New Pages:** `/bakers-box/` (dedicated 50-subscriber funnel with waitlist, `$48/mo` & `$52` gift, dietary options, and FAQ) and `/links/` (mobile-first `@cakehouse.ca` Instagram link-in-bio hub + free list signup).
+* **Mobile-First Polish:** Added 3-button sticky bottom bar (`Baker's Box | Classes | Recipes`) on `/bakers-box/`, `/classes/`, and `/shop/` (excluded on `/weddings/`), `16px` mobile form inputs + `autocomplete` attributes, and footer free-list signup (excluded on `/weddings/`).
+* **Numbers Goal Tracking:** `/admin` → **Numbers** now reports real D1 counts toward the **50-subscriber Baker's Box goal** (active subscribers, waitlist count, community signups).
+* **Tammy-Decides Proposals (Not Published as Promises):**
+  1. Community name (`CakeHouse Club` vs. `CakeHouse List`).
+  2. Baker's Box `Founding 50` framing, `skip/pause/cancel` self-serve terms (pending Shopify Subscriptions app confirmation), and `give/get` referral credit.
+  3. Full Baker's Box shipping, freshness, and allergen policy wording.
+  4. Whether to enable tap-to-call / tap-to-SMS on mobile (requires Tammy's phone-number display approval).
