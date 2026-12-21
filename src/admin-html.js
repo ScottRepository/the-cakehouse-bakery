@@ -202,8 +202,23 @@ export const ADMIN_HTML = `<!DOCTYPE html>
             <div class="grid grid-2 mt-3">
               <div class="adm-field"><label for="wn-month">Month Label</label><input id="wn-month" placeholder="e.g. January 2027" /></div>
               <div class="adm-field"><label for="wn-title">Headline</label><input id="wn-title" placeholder="e.g. Winter Warmers &amp; Cinnamon Bun Drops" /></div>
-              <div class="adm-field"><label for="wn-photo">Photo Link</label><input id="wn-photo" placeholder="/assets/images/oreo-brookie.jpg" /></div>
-              <div class="adm-field"><label for="wn-alt">Photo Description</label><input id="wn-alt" placeholder="Describe the photo" /></div>
+              <div class="adm-field"><label for="wn-photo">Photo Link (or upload from phone below)</label><input id="wn-photo" placeholder="/assets/images/hero-cakehouse.jpg" /></div>
+              <div class="adm-field"><label for="wn-alt">Photo Description (Alt Text)</label><input id="wn-alt" placeholder="Describe the photo" /></div>
+              <div class="adm-field"><label for="wn-file">Upload New Promo Photo (Phone)</label><input id="wn-file" type="file" accept="image/*" /></div>
+              <div class="adm-field">
+                <label for="wn-cta-preset">Where Should the Button Go?</label>
+                <select id="wn-cta-preset">
+                  <option value="">Choose a page or paste custom link...</option>
+                  <option value="/bakers-box/|Join Baker's Box Waitlist →">The Baker’s Box (/bakers-box/)</option>
+                  <option value="/shop/|Shop &amp; Pickup Drops →">Shop &amp; Pickup (/shop/)</option>
+                  <option value="/classes/|See Classes &amp; Recipes →">CakeHouse School (/classes/)</option>
+                  <option value="/shows/|See Shows &amp; Markets →">Shows &amp; Markets (/shows/)</option>
+                  <option value="/weddings/#check-date|Check Your Wedding Date →">Weddings (/weddings/#check-date)</option>
+                  <option value="/#home-brookie-form|Get Free Recipe →">Free Recipe / List Signup</option>
+                </select>
+              </div>
+              <div class="adm-field"><label for="wn-cta-label">Button Text (Call to Action)</label><input id="wn-cta-label" placeholder="e.g. Order This Month's Special →" /></div>
+              <div class="adm-field"><label for="wn-cta-url">Button Link (Website Page or Store Link)</label><input id="wn-cta-url" placeholder="/shop/ or https://..." /></div>
               <div class="adm-field"><label for="wn-flash">Flash-Sale Dates</label><input id="wn-flash" placeholder="Optional dates" /></div>
               <div class="adm-field"><label for="wn-class">Class Dates</label><input id="wn-class" placeholder="Optional class dates" /></div>
               <div class="adm-field"><label for="wn-box">Box Flavour of the Month</label><input id="wn-box" placeholder="Optional flavour highlight" /></div>
@@ -819,8 +834,17 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         document.getElementById("wn-box").value = m?.box_flavour || "";
         document.getElementById("wn-show").value = m?.show_dates || "";
         document.getElementById("wn-recipe").value = m?.recipe_of_month || "Oreo Brookie Recipe";
+        document.getElementById("wn-cta-label").value = m?.cta_label || "";
+        document.getElementById("wn-cta-url").value = m?.cta_url || "";
         document.getElementById("wn-story").value = m?.story_text || "";
       }
+      document.getElementById("wn-cta-preset")?.addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        const [u, lbl] = val.split("|");
+        document.getElementById("wn-cta-url").value = u || "";
+        document.getElementById("wn-cta-label").value = lbl || "";
+      });
       document.getElementById("wn-new-month-btn")?.addEventListener("click", () => fillWnForm(wnCache[0] || null, true));
       document.getElementById("quick-new-month")?.addEventListener("click", () => fillWnForm(wnCache[0] || null, true));
 
@@ -850,23 +874,41 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         }));
       }
       async function saveWn(status) {
+        const wnMsg = document.getElementById("wn-msg");
+        const fEl = document.getElementById("wn-file");
+        let photoUrl = document.getElementById("wn-photo").value.trim();
+        let photoAlt = document.getElementById("wn-alt").value.trim();
+        if (fEl?.files?.[0]) {
+          if (!photoAlt) { wnMsg.textContent = "Please add a photo description before uploading."; return; }
+          wnMsg.textContent = "Uploading photo...";
+          const compressed = await compressImage(fEl.files[0]);
+          const fd = new FormData();
+          fd.append("file", compressed);
+          fd.append("alt_text", photoAlt);
+          const up = await fetch("/api/admin/media", { method: "POST", body: fd }).then((x) => x.json());
+          if (!up.ok) { wnMsg.textContent = up.error || "Photo upload failed"; return; }
+          photoUrl = up.url;
+          fEl.value = "";
+        }
         const payload = {
           id: Number(document.getElementById("wn-id").value) || undefined,
           month_label: document.getElementById("wn-month").value.trim(),
           title: document.getElementById("wn-title").value.trim(),
-          photo_url: document.getElementById("wn-photo").value.trim(),
-          photo_alt: document.getElementById("wn-alt").value.trim(),
+          photo_url: photoUrl,
+          photo_alt: photoAlt,
           flash_sale_dates: document.getElementById("wn-flash").value.trim(),
           class_dates: document.getElementById("wn-class").value.trim(),
           box_flavour: document.getElementById("wn-box").value.trim(),
           show_dates: document.getElementById("wn-show").value.trim(),
           recipe_of_month: document.getElementById("wn-recipe").value.trim(),
+          cta_label: document.getElementById("wn-cta-label").value.trim(),
+          cta_url: document.getElementById("wn-cta-url").value.trim(),
           story_text: document.getElementById("wn-story").value.trim(),
           status,
         };
         const r = await fetch("/api/admin/whats-new", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) }).then((x) => x.json());
-        document.getElementById("wn-msg").textContent = r.ok ? ("Saved (" + status + ")!") : (r.error || "Save failed");
-        if (r.ok) { fillWnForm(null, true); loadWhatsNew(); }
+        wnMsg.textContent = r.ok ? ("Saved (" + status + ")!") : (r.error || "Save failed");
+        if (r.ok) { fillWnForm(null, true); loadWhatsNew(); loadMedia(); }
       }
       document.getElementById("wn-save-draft")?.addEventListener("click", () => saveWn("draft"));
       document.getElementById("wn-publish")?.addEventListener("click", () => saveWn("published"));

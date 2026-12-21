@@ -179,7 +179,7 @@ function createMockDb() {
 
   async function execRun(sql, args) {
     const s = sql.replace(/\s+/g, " ").trim();
-    if (s.startsWith("CREATE TABLE IF NOT EXISTS") || s.startsWith("CREATE INDEX IF NOT EXISTS")) {
+    if (s.startsWith("CREATE TABLE IF NOT EXISTS") || s.startsWith("CREATE INDEX IF NOT EXISTS") || s.startsWith("ALTER TABLE")) {
       return { meta: { changes: 0 } };
     }
     if (s.startsWith("INSERT INTO site_content (key, value, draft_value, status, updated_by, updated_at) VALUES (?, ?, ?, 'published'")) {
@@ -279,16 +279,17 @@ function createMockDb() {
       state.whats_new_months.push({
         id, month_label: args[0], title: args[1], photo_url: args[2], photo_alt: args[3], story_text: args[4],
         flash_sale_dates: args[5], class_dates: args[6], box_flavour: args[7], show_dates: args[8],
-        recipe_of_month: args[9], status: args[10], updated_by: args[11], published_at: args[12],
+        recipe_of_month: args[9], cta_label: args[10], cta_url: args[11], status: args[12], updated_by: args[13], published_at: args[14],
       });
       return { meta: { changes: 1, last_row_id: id } };
     }
     if (s.startsWith("UPDATE whats_new_months SET")) {
-      const w = state.whats_new_months.find((x) => x.id === args[12]);
+      const w = state.whats_new_months.find((x) => x.id === args[14]);
       if (w) {
         w.month_label = args[0]; w.title = args[1]; w.photo_url = args[2]; w.photo_alt = args[3];
         w.story_text = args[4]; w.flash_sale_dates = args[5]; w.class_dates = args[6]; w.box_flavour = args[7];
-        w.show_dates = args[8]; w.recipe_of_month = args[9]; w.status = args[10]; w.updated_by = args[11];
+        w.show_dates = args[8]; w.recipe_of_month = args[9]; w.cta_label = args[10]; w.cta_url = args[11];
+        w.status = args[12]; w.updated_by = args[13];
       }
       return { meta: { changes: w ? 1 : 0 } };
     }
@@ -725,12 +726,15 @@ test("Tammy Admin (/admin): auth gate, CMS draft/preview/publish/undo, blog, med
     await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/products/${pDup.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
     await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/products/${pDraft.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
 
-    // 8. What's New ("This Month at CakeHouse"): draft -> publish -> undo -> delete
+    // 8. What's New ("This Month at CakeHouse"): draft -> publish (with CTA) -> undo -> delete
     const wn1 = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/whats-new", {
-      method: "POST", headers: authJson, body: JSON.stringify({ month_label: "Jan 2027", title: "Winter Drop", story_text: "Fresh buns", status: "published" }),
+      method: "POST", headers: authJson, body: JSON.stringify({ month_label: "Jan 2027", title: "Winter Drop", story_text: "Fresh buns", cta_label: "Shop Drops", cta_url: "/shop/", status: "published" }),
     }), env)).json();
     assert.equal(wn1.ok, true);
-    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/whats-new"), env)).json()).months.length, 1);
+    const wnList = (await (await worker.fetch(new Request("https://thecakehouse.ca/api/whats-new"), env)).json()).months;
+    assert.equal(wnList.length, 1);
+    assert.equal(wnList[0].cta_label, "Shop Drops");
+    assert.equal(wnList[0].cta_url, "/shop/");
     await worker.fetch(new Request("https://thecakehouse.ca/api/admin/whats-new", {
       method: "POST", headers: authJson, body: JSON.stringify({ id: wn1.id, month_label: "Jan 2027", title: "Winter Drop V2", story_text: "Updated", status: "published" }),
     }), env);

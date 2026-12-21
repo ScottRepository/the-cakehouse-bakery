@@ -607,11 +607,16 @@
           const sTitle = document.getElementById("wn-spotlight-title");
           const sStory = document.getElementById("wn-spotlight-story");
           const sImg = document.getElementById("wn-spotlight-img");
+          const sCta = document.getElementById("wn-spotlight-cta");
           const sPills = document.getElementById("wn-spotlight-pills");
           if (mLabel && m.month_label) mLabel.textContent = "This Month at CakeHouse • " + m.month_label;
           if (sTitle && m.title) sTitle.textContent = m.title;
           if (sStory && m.story_text) sStory.textContent = m.story_text;
           if (sImg && m.photo_url) { sImg.src = m.photo_url; if (m.photo_alt) sImg.alt = m.photo_alt; }
+          if (sCta && m.cta_label && m.cta_url && (m.cta_url.startsWith("/") || m.cta_url.startsWith("https://"))) {
+            sCta.textContent = m.cta_label;
+            sCta.href = m.cta_url;
+          }
           if (sPills) {
             const pills = [m.box_flavour, m.flash_sale_dates, m.class_dates, m.show_dates].filter(Boolean);
             if (pills.length) sPills.innerHTML = pills.map((p) => `<span class="badge">${escapeHtml(p)}</span>`).join("");

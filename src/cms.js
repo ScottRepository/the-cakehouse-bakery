@@ -121,6 +121,8 @@ export async function ensureCmsSchema(db) {
       box_flavour TEXT NOT NULL DEFAULT '',
       show_dates TEXT NOT NULL DEFAULT '',
       recipe_of_month TEXT NOT NULL DEFAULT '',
+      cta_label TEXT NOT NULL DEFAULT '',
+      cta_url TEXT NOT NULL DEFAULT '',
       status TEXT NOT NULL DEFAULT 'draft',
       updated_by TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -143,6 +145,8 @@ export async function ensureCmsSchema(db) {
   for (const sql of stmts) {
     await db.prepare(sql).run();
   }
+  try { await db.prepare("ALTER TABLE whats_new_months ADD COLUMN cta_label TEXT NOT NULL DEFAULT ''").run(); } catch {}
+  try { await db.prepare("ALTER TABLE whats_new_months ADD COLUMN cta_url TEXT NOT NULL DEFAULT ''").run(); } catch {}
   schemaReady = true;
 }
 
@@ -597,6 +601,9 @@ export async function saveWhatsNew(db, body, actorEmail) {
   const boxFlavour = clean(body?.box_flavour, 200);
   const showDates = clean(body?.show_dates, 300);
   const recipeMonth = clean(body?.recipe_of_month, 200);
+  const ctaLabel = clean(body?.cta_label, 80);
+  const rawCtaUrl = clean(body?.cta_url, 300);
+  const ctaUrl = rawCtaUrl.startsWith("/") || rawCtaUrl.startsWith("https://") ? rawCtaUrl : "";
   const allowed = new Set(["draft", "published", "archived"]);
   const status = allowed.has(body?.status) ? body.status : "draft";
   const id = Number(body?.id);
@@ -607,13 +614,13 @@ export async function saveWhatsNew(db, body, actorEmail) {
     const pubAt = status === "published" ? existing.published_at || new Date().toISOString() : existing.published_at;
     await db
       .prepare(
-        `UPDATE whats_new_months SET month_label=?, title=?, photo_url=?, photo_alt=?, story_text=?, flash_sale_dates=?, class_dates=?, box_flavour=?, show_dates=?, recipe_of_month=?, status=?, updated_by=?, updated_at=datetime('now'), published_at=? WHERE id=?`
+        `UPDATE whats_new_months SET month_label=?, title=?, photo_url=?, photo_alt=?, story_text=?, flash_sale_dates=?, class_dates=?, box_flavour=?, show_dates=?, recipe_of_month=?, cta_label=?, cta_url=?, status=?, updated_by=?, updated_at=datetime('now'), published_at=? WHERE id=?`
       )
-      .bind(monthLabel, title, photoUrl, photoAlt, storyText, flashDates, classDates, boxFlavour, showDates, recipeMonth, status, actorEmail, pubAt, id)
+      .bind(monthLabel, title, photoUrl, photoAlt, storyText, flashDates, classDates, boxFlavour, showDates, recipeMonth, ctaLabel, ctaUrl, status, actorEmail, pubAt, id)
       .run();
     await db
       .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
-      .bind(`whats_new:${id}`, JSON.stringify({ month_label: monthLabel, title, photo_url: photoUrl, photo_alt: photoAlt, story_text: storyText, flash_sale_dates: flashDates, class_dates: classDates, box_flavour: boxFlavour, show_dates: showDates, recipe_of_month: recipeMonth, status }), status, actorEmail)
+      .bind(`whats_new:${id}`, JSON.stringify({ month_label: monthLabel, title, photo_url: photoUrl, photo_alt: photoAlt, story_text: storyText, flash_sale_dates: flashDates, class_dates: classDates, box_flavour: boxFlavour, show_dates: showDates, recipe_of_month: recipeMonth, cta_label: ctaLabel, cta_url: ctaUrl, status }), status, actorEmail)
       .run();
     return { ok: true, id, status };
   }
@@ -621,15 +628,15 @@ export async function saveWhatsNew(db, body, actorEmail) {
   const pubAt = status === "published" ? new Date().toISOString() : null;
   const res = await db
     .prepare(
-      `INSERT INTO whats_new_months (month_label, title, photo_url, photo_alt, story_text, flash_sale_dates, class_dates, box_flavour, show_dates, recipe_of_month, status, updated_by, published_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO whats_new_months (month_label, title, photo_url, photo_alt, story_text, flash_sale_dates, class_dates, box_flavour, show_dates, recipe_of_month, cta_label, cta_url, status, updated_by, published_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
-    .bind(monthLabel, title, photoUrl, photoAlt, storyText, flashDates, classDates, boxFlavour, showDates, recipeMonth, status, actorEmail, pubAt)
+    .bind(monthLabel, title, photoUrl, photoAlt, storyText, flashDates, classDates, boxFlavour, showDates, recipeMonth, ctaLabel, ctaUrl, status, actorEmail, pubAt)
     .run();
   const newId = res.meta.last_row_id;
   await db
     .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, ?, ?)")
-    .bind(`whats_new:${newId}`, JSON.stringify({ month_label: monthLabel, title, photo_url: photoUrl, photo_alt: photoAlt, story_text: storyText, flash_sale_dates: flashDates, class_dates: classDates, box_flavour: boxFlavour, show_dates: showDates, recipe_of_month: recipeMonth, status }), status, actorEmail)
+    .bind(`whats_new:${newId}`, JSON.stringify({ month_label: monthLabel, title, photo_url: photoUrl, photo_alt: photoAlt, story_text: storyText, flash_sale_dates: flashDates, class_dates: classDates, box_flavour: boxFlavour, show_dates: showDates, recipe_of_month: recipeMonth, cta_label: ctaLabel, cta_url: ctaUrl, status }), status, actorEmail)
     .run();
   return { ok: true, id: newId, status };
 }

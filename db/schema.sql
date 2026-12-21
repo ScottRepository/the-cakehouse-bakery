@@ -202,6 +202,8 @@ CREATE TABLE IF NOT EXISTS whats_new_months (
   box_flavour TEXT NOT NULL DEFAULT '',
   show_dates TEXT NOT NULL DEFAULT '',
   recipe_of_month TEXT NOT NULL DEFAULT '',
+  cta_label TEXT NOT NULL DEFAULT '',
+  cta_url TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'draft', -- 'draft' | 'published' | 'archived'
   updated_by TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
