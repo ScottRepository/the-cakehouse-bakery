@@ -315,7 +315,7 @@ Following our strategy recording and review session with Tam on November 9, 2026
    - Shopify store choice (Wayward Gent collections vs. 2nd CakeHouse Shopify store)
    - Email provider (Cloudflare Email Service vs. Resend) + Zoho Mail migration (`hello@thecakehouse.ca`)
    - Live chat / DM inbox policy (only if Tammy confirms she can answer while baking)
-   - Clean Oreo Brookie photo (to replace cropped cake photo in `oreo-brookie.jpg`)
+   - Clean Oreo Brookie photo (to replace generic cookie/brownie placeholder) + real class workshop photo of people decorating (to replace cookie photo in School panel)
 3. **Add Tammy to Access & Connect Systems (Only After Tammy Agrees):**
    - Add Tammy's email to Cloudflare Zero Trust **CakeHouse Admin** policy & set `ADMIN_EMAIL`/notifications.
    - Configure transactional email (`notify.thecakehouse.ca`), Zoho Mail (`hello@thecakehouse.ca`), Shopify products/subscriptions/classes + test checkouts, and Flodesk export/suppression import (do not blast imported list on day 1).
