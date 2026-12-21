@@ -4,11 +4,13 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CakeHouse Studio Admin | The CakeHouse Bakery</title>
+  <link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg" />
+  <link rel="apple-touch-icon" href="/assets/images/logo.jpg" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=13" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=14" />
   <style>
     .adm-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (min-width: 760px) { .adm-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -434,7 +436,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=13"></script>
+  <script src="/assets/js/site.js?v=14"></script>
   <script>
     (function () {
       const cardBtns = document.querySelectorAll(".adm-card-btn");

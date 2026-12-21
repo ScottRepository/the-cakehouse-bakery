@@ -1054,3 +1054,82 @@ section[id], div[id] { scroll-margin-top: 132px; }
 .school-cta-pair { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
 @media (min-width: 640px) { .school-cta-pair { grid-template-columns: 1fr 1fr; } }
 .recipe-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; padding: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 11px; text-align: center; }
+
+/* ==========================================================================
+   WIX-STYLE SLOW-SCROLLING TESTIMONIALS + MONTHLY PROMO SPOTLIGHT
+   ========================================================================== */
+.testimonial-band {
+  background: #2e2e2e;
+  color: #fff;
+  padding: 52px 0;
+  overflow: hidden;
+}
+.testimonial-band .eyebrow { color: #ead7b7; }
+.testimonial-band h2 { color: #fff; }
+.testimonial-marquee {
+  margin-top: 28px;
+  overflow: hidden;
+  width: 100%;
+}
+.testimonial-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: testimonialScroll 60s linear infinite;
+}
+.testimonial-marquee:hover .testimonial-track,
+.testimonial-marquee:focus-within .testimonial-track {
+  animation-play-state: paused;
+}
+@keyframes testimonialScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.testimonial-wix-card {
+  width: 310px;
+  flex-shrink: 0;
+  background: #385546;
+  color: #fff;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  border-top: 3px solid #d4b483;
+  border-bottom: 3px solid #d4b483;
+}
+.testimonial-medallion {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid #ead7b7;
+  margin-bottom: 14px;
+}
+.testimonial-wix-label {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.16em;
+  color: #ead7b7;
+  margin-bottom: 10px;
+}
+.testimonial-wix-quote {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0 0 14px;
+  flex: 1;
+}
+.testimonial-wix-author {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #ead7b7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .testimonial-track { animation: none !important; }
+  .testimonial-wix-card { scroll-snap-align: start; }
+  .testimonial-clone { display: none; }
+}

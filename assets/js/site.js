@@ -603,6 +603,19 @@
         .then((res) => {
           const m = (res?.months || [])[0];
           if (!m) return;
+          const mLabel = document.getElementById("wn-spotlight-month");
+          const sTitle = document.getElementById("wn-spotlight-title");
+          const sStory = document.getElementById("wn-spotlight-story");
+          const sImg = document.getElementById("wn-spotlight-img");
+          const sPills = document.getElementById("wn-spotlight-pills");
+          if (mLabel && m.month_label) mLabel.textContent = "This Month at CakeHouse • " + m.month_label;
+          if (sTitle && m.title) sTitle.textContent = m.title;
+          if (sStory && m.story_text) sStory.textContent = m.story_text;
+          if (sImg && m.photo_url) { sImg.src = m.photo_url; if (m.photo_alt) sImg.alt = m.photo_alt; }
+          if (sPills) {
+            const pills = [m.box_flavour, m.flash_sale_dates, m.class_dates, m.show_dates].filter(Boolean);
+            if (pills.length) sPills.innerHTML = pills.map((p) => `<span class="badge">${escapeHtml(p)}</span>`).join("");
+          }
           const tEl = document.querySelector('[data-cms-key="flash_sales_title"]');
           const cEl = document.querySelector('[data-cms-key="flash_sales_copy"]');
           if (tEl && m.title) tEl.textContent = (m.month_label ? m.month_label + ": " : "") + m.title;
