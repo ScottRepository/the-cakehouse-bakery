@@ -122,6 +122,7 @@
         <a href="#classes">Classes ($60 / seat)</a>
         <a href="#recipes">Recipes (Bake at Home)</a>
         <a href="#class-waitlist-form" class="primary">Join Waitlist</a>
+        <button type="button" id="open-cart-btn" class="btn btn-sm btn-outline" style="margin-left:auto;">Cart (<span id="cart-count">0</span>)</button>
       </div>
     </div>
 
@@ -141,8 +142,8 @@
               <div class="price-anchor">$60 / seat</div>
               <p class="small">Norwood Town Hall • 2-Hour Hands-On Session • Join the waitlist below for upcoming dates.</p>
               <div class="school-cta-pair">
-                <a href="#class-waitlist-form" class="btn btn-sage btn-block">Join Waitlist</a>
-                <a href="#recipes" class="btn btn-outline btn-block">Buy Recipes</a>
+                <button type="button" class="btn btn-sage btn-block" onclick="addShopItem({title:'Class Seat: Seasonal Royal Icing Workshop',price:60,mode:'class',isSubscription:false})">Add Seat to Cart ($60)</button>
+                <a href="#class-waitlist-form" class="btn btn-outline btn-block">Join Waitlist</a>
               </div>
             </div>
           </article>
@@ -154,8 +155,8 @@
               <div class="price-anchor">$60 / seat</div>
               <p class="small">Norwood Town Hall • Beginner Friendly • All supplies &amp; hot chocolate bar included.</p>
               <div class="school-cta-pair">
-                <a href="#class-waitlist-form" class="btn btn-sage btn-block">Join Waitlist</a>
-                <a href="#recipes" class="btn btn-outline btn-block">Buy Recipes</a>
+                <button type="button" class="btn btn-sage btn-block" onclick="addShopItem({title:'Class Seat: Spring Floral Sugar Cookies',price:60,mode:'class',isSubscription:false})">Add Seat to Cart ($60)</button>
+                <a href="#class-waitlist-form" class="btn btn-outline btn-block">Join Waitlist</a>
               </div>
             </div>
           </article>
@@ -220,7 +221,8 @@
               <div class="recipe-meta-grid"><div><strong>Level</strong><br>Intermediate</div><div><strong>Time</strong><br>2.5 hrs</div><div><strong>Yield</strong><br>12 buns</div></div>
               <p class="small"><strong>You’ll learn:</strong> Enriched brioche dough fermentation, tight spiral rolling, and cream-cheese glaze.</p>
               <p class="tiny"><strong>Ingredients preview:</strong> Bread flour, eggs, butter, brown sugar, Ceylon cinnamon.</p>
-              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Classic Brioche Cinnamon Buns">Buy Recipe →</a>
+              <button type="button" class="btn btn-sage btn-block mt-2" onclick="addShopItem({title:'Recipe: Classic Brioche Cinnamon Buns',price:null,priceLabel:'Tammy to set',mode:'digital',isSubscription:false})">Add Recipe to Cart</button>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-1" data-recipe-pick="Classic Brioche Cinnamon Buns">Get Launch Alert →</a>
             </div>
           </article>
 
@@ -233,7 +235,8 @@
               <div class="recipe-meta-grid"><div><strong>Level</strong><br>Beginner</div><div><strong>Time</strong><br>1.5 hrs</div><div><strong>Yield</strong><br>24 cookies</div></div>
               <p class="small"><strong>You’ll learn:</strong> No-spread cookie dough chilling and outline vs. flood icing consistencies.</p>
               <p class="tiny"><strong>Ingredients preview:</strong> Unsalted butter, icing sugar, meringue powder, vanilla bean.</p>
-              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Royal Icing + Sugar Cookie Base">Buy Recipe →</a>
+              <button type="button" class="btn btn-sage btn-block mt-2" onclick="addShopItem({title:'Recipe: Royal Icing + Sugar Cookie Base',price:null,priceLabel:'Tammy to set',mode:'digital',isSubscription:false})">Add Recipe to Cart</button>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-1" data-recipe-pick="Royal Icing + Sugar Cookie Base">Get Launch Alert →</a>
             </div>
           </article>
 
@@ -246,7 +249,8 @@
               <div class="recipe-meta-grid"><div><strong>Level</strong><br>Intermediate</div><div><strong>Time</strong><br>2 hrs</div><div><strong>Yield</strong><br>3-layer cake</div></div>
               <p class="small"><strong>You’ll learn:</strong> Champagne reduction sponge, scratch raspberry compote, and Swiss meringue buttercream.</p>
               <p class="tiny"><strong>Ingredients preview:</strong> Cake flour, sparkling rosé, Ontario raspberries, egg whites.</p>
-              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Pink Champagne Cake + Raspberry Filling">Buy Recipe →</a>
+              <button type="button" class="btn btn-sage btn-block mt-2" onclick="addShopItem({title:'Recipe: Pink Champagne Cake + Raspberry Filling',price:null,priceLabel:'Tammy to set',mode:'digital',isSubscription:false})">Add Recipe to Cart</button>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-1" data-recipe-pick="Pink Champagne Cake + Raspberry Filling">Get Launch Alert →</a>
             </div>
           </article>
 
@@ -259,7 +263,8 @@
               <div class="recipe-meta-grid"><div><strong>Level</strong><br>Beginner</div><div><strong>Time</strong><br>1 hr</div><div><strong>Yield</strong><br>12 treats</div></div>
               <p class="small"><strong>You’ll learn:</strong> Shiny crackle-top brownies and tall NYC-style stuffed cookie shaping.</p>
               <p class="tiny"><strong>Ingredients preview:</strong> Dark cocoa, brown butter, chocolate chunks, espresso powder.</p>
-              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Fudge Brownie + Stuffed Cookie Base">Buy Recipe →</a>
+              <button type="button" class="btn btn-sage btn-block mt-2" onclick="addShopItem({title:'Recipe: Fudge Brownie + Stuffed Cookie Base',price:null,priceLabel:'Tammy to set',mode:'digital',isSubscription:false})">Add Recipe to Cart</button>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-1" data-recipe-pick="Fudge Brownie + Stuffed Cookie Base">Get Launch Alert →</a>
             </div>
           </article>
 
@@ -272,7 +277,8 @@
               <div class="recipe-meta-grid"><div><strong>Level</strong><br>All Levels</div><div><strong>Time</strong><br>2 hrs</div><div><strong>Yield</strong><br>18 cookies</div></div>
               <p class="small"><strong>You’ll learn:</strong> Wet-on-wet floral piping, colour mixing, and crisp detail drying.</p>
               <p class="tiny"><strong>Ingredients preview:</strong> Sugar cookie base, royal icing, gel food colours.</p>
-              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-2" data-recipe-pick="Seasonal Decorated Sugar Cookies">Buy Recipe →</a>
+              <button type="button" class="btn btn-sage btn-block mt-2" onclick="addShopItem({title:'Recipe: Seasonal Decorated Sugar Cookies',price:null,priceLabel:'Tammy to set',mode:'digital',isSubscription:false})">Add Recipe to Cart</button>
+              <a href="#recipe-waitlist-form" class="btn btn-outline btn-block mt-1" data-recipe-pick="Seasonal Decorated Sugar Cookies">Get Launch Alert →</a>
             </div>
           </article>
         </div>
@@ -378,6 +384,20 @@
       <div class="form-result" role="status"></div>
     </div>
   </div>
+  
+  <div id="cart-overlay" class="overlay"></div>
+  <aside id="cart-drawer" class="drawer" aria-label="School &amp; Recipe Cart">
+    <div class="flex-between" style="padding:18px 20px;border-bottom:1px solid var(--border);">
+      <strong style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;">Your School Cart</strong>
+      <button id="close-cart-btn" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div id="cart-items" style="padding:18px 20px;flex:1;overflow-y:auto;"></div>
+    <div style="padding:18px 20px;border-top:1px solid var(--border);background:var(--surface);">
+      <div id="cart-summary"></div>
+      <button id="cart-checkout-btn" disabled class="btn btn-sage btn-block mt-2">Proceed to Checkout (Shopify)</button>
+      <p class="tiny mt-1">Shopify checkout opens after reveal. Join the waitlist on this page for launch alerts.</p>
+    </div>
+  </aside>
   <script>
   document.addEventListener("DOMContentLoaded", () => {
     handleLeadForm(document.getElementById("class-waitlist-form"), {

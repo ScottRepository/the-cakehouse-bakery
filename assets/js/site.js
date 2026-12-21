@@ -146,10 +146,11 @@
     });
   }
 
-  // Shop fulfilment toggle & separate cart (only active on /shop/)
+  // Shop & School cart drawer (active on /shop/ and /classes/)
   const shipBtn = document.getElementById("toggle-ship");
   const pickupBtn = document.getElementById("toggle-pickup");
-  if (shipBtn && pickupBtn) {
+  const drawer = document.getElementById("cart-drawer");
+  if (drawer) {
     let activeMode = "ship"; // 'ship' | 'pickup'
     let cart = [];
     let promoApplied = false;
@@ -158,10 +159,10 @@
     const pickupGrid = document.getElementById("grid-pickup");
     const modeNote = document.getElementById("fulfilment-note");
     const cartCountEl = document.getElementById("cart-count");
-    const drawer = document.getElementById("cart-drawer");
     const overlay = document.getElementById("cart-overlay");
 
     function setMode(mode) {
+      if (!shipBtn || !pickupBtn) return;
       if (cart.length && cart[0].mode !== mode) {
         const label = mode === "ship" ? "Ship to me" : "Norwood pickup";
         if (!confirm(`Your cart has ${cart[0].mode === "ship" ? "shipped" : "pickup"} items. Switch to "${label}" and clear the cart so fulfilment never mixes?`)) {
@@ -173,16 +174,18 @@
       activeMode = mode;
       shipBtn.classList.toggle("active", mode === "ship");
       pickupBtn.classList.toggle("active", mode === "pickup");
-      shipGrid.classList.toggle("hidden", mode !== "ship");
-      pickupGrid.classList.toggle("hidden", mode !== "pickup");
-      modeNote.textContent =
-        mode === "ship"
-          ? "Showing Canada-wide shippable items only. Local pickup items are hidden so your cart never mixes fulfilment types."
-          : "Showing Norwood studio pickup items only. Exact pickup address is emailed on order confirmation — strictly no walk-ins.";
+      shipGrid?.classList.toggle("hidden", mode !== "ship");
+      pickupGrid?.classList.toggle("hidden", mode !== "pickup");
+      if (modeNote) {
+        modeNote.textContent =
+          mode === "ship"
+            ? "Showing Canada-wide shippable items only. Local pickup items are hidden so your cart never mixes fulfilment types."
+            : "Showing Norwood studio pickup items only. Exact pickup address is emailed on order confirmation — strictly no walk-ins.";
+      }
     }
 
-    shipBtn.addEventListener("click", () => setMode("ship"));
-    pickupBtn.addEventListener("click", () => setMode("pickup"));
+    shipBtn?.addEventListener("click", () => setMode("ship"));
+    pickupBtn?.addEventListener("click", () => setMode("pickup"));
 
     // Baker's Box configurator
     const bbPlan = document.getElementById("bb-plan");
@@ -210,7 +213,8 @@
     updateBB();
 
     window.addShopItem = function (item) {
-      if (cart.length && cart[0].mode !== item.mode) {
+      const isPhysicalSplit = (m) => m === "ship" || m === "pickup";
+      if (cart.length && isPhysicalSplit(cart[0].mode) && isPhysicalSplit(item.mode) && cart[0].mode !== item.mode) {
         alert("Shipped and Norwood pickup items use separate carts. Please switch fulfilment or clear your cart first.");
         return;
       }
@@ -269,15 +273,30 @@
       }
       let raw = 0;
       let eligible = 0;
+      let hasTbd = false;
+      const modeLabel = (m) =>
+        m === "ship"
+          ? "Ship to me"
+          : m === "pickup"
+          ? "Norwood pickup"
+          : m === "class"
+          ? "Norwood Town Hall Seat • No Shipping"
+          : "Digital Recipe Download";
       list.innerHTML = cart
         .map((item, idx) => {
-          raw += item.price;
-          if (!item.isSubscription) eligible += item.price;
+          const hasNum = typeof item.price === "number" && !Number.isNaN(item.price);
+          if (hasNum) {
+            raw += item.price;
+            if (!item.isSubscription) eligible += item.price;
+          } else {
+            hasTbd = true;
+          }
+          const priceStr = hasNum ? `$${item.price.toFixed(2)} CAD` : (item.priceLabel || "Tammy to set");
           return `<div style="padding:12px;border:1px solid #e5dfdb;background:#f8f6f4;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;">
             <div>
-              <div class="tiny" style="color:#4a5e4d;font-weight:700;text-transform:uppercase;">${item.mode === "ship" ? "Ship to me" : "Norwood pickup"}${item.isSubscription ? " • Subscription" : ""}</div>
+              <div class="tiny" style="color:#4a5e4d;font-weight:700;text-transform:uppercase;">${modeLabel(item.mode)}${item.isSubscription ? " • Subscription" : ""}</div>
               <div style="font-size:12.5px;font-weight:600;margin-top:2px;">${item.title}</div>
-              <div class="font-serif" style="font-size:1.05rem;">$${item.price.toFixed(2)} CAD</div>
+              <div class="font-serif" style="font-size:1.05rem;">${priceStr}</div>
             </div>
             <button onclick="removeShopItem(${idx})" style="background:none;border:none;cursor:pointer;color:#666;font-size:15px;">✕</button>
           </div>`;
@@ -286,13 +305,15 @@
 
       const discount = promoApplied ? eligible * 0.1 : 0;
       const finalTotal = Math.max(0, raw - discount);
+      const tbdNote = hasTbd ? `<div class="tiny">Includes recipe(s) with price to be set by Tammy before Shopify launch.</div>` : "";
       summary.innerHTML =
         discount > 0
           ? `<div class="small">Subtotal: $${raw.toFixed(2)} CAD</div>
              <div class="small" style="color:#4a5e4d;font-weight:700;">WELCOME10 (10% off eligible items): −$${discount.toFixed(2)} CAD</div>
              ${eligible < raw ? `<div class="tiny">Subscriptions are excluded from WELCOME10.</div>` : ""}
+             ${tbdNote}
              <div style="font-size:1.05rem;font-weight:700;margin-top:6px;">Total: $${finalTotal.toFixed(2)} CAD</div>`
-          : `<div style="font-size:1.05rem;font-weight:700;">Total: $${finalTotal.toFixed(2)} CAD</div>`;
+          : `${tbdNote}<div style="font-size:1.05rem;font-weight:700;">Total: $${finalTotal.toFixed(2)} CAD</div>`;
       checkout.disabled = false;
     }
 
