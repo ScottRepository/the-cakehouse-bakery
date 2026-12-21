@@ -19,7 +19,12 @@ function createMockDb() {
     inquiries: [],
     transactional_sends: [],
     sync_events: [],
-    seq: { contacts: 0, consent_events: 0, inquiries: 0, transactional_sends: 0, sync_events: 0 },
+    site_content: [],
+    site_content_versions: [],
+    blog_posts: [],
+    media_assets: [],
+    analytics_daily: [],
+    seq: { contacts: 0, consent_events: 0, inquiries: 0, transactional_sends: 0, sync_events: 0, site_content_versions: 0, blog_posts: 0, media_assets: 0 },
   };
 
   function prepare(sql) {
@@ -98,11 +103,99 @@ function createMockDb() {
     if (s.includes("WHERE gold_status = 1")) {
       return state.contacts.filter((c) => c.gold_status === 1 && c.suppressed === 0);
     }
+    if (s.startsWith("SELECT key, value, draft_value, status FROM site_content")) {
+      return state.site_content;
+    }
+    if (s.startsWith("SELECT key, value, draft_value, status, updated_by, updated_at FROM site_content")) {
+      return state.site_content;
+    }
+    if (s.startsWith("SELECT id, content_key, value, status, edited_by, created_at FROM site_content_versions")) {
+      return state.site_content_versions.slice().sort((a, b) => b.id - a.id);
+    }
+    if (s.startsWith("SELECT id, content_key, value FROM site_content_versions WHERE id = ? AND content_key = ?")) {
+      return state.site_content_versions.filter((v) => v.id === args[0] && v.content_key === args[1]);
+    }
+    if (s.includes("FROM blog_posts WHERE status = 'published'")) {
+      return state.blog_posts.filter((p) => p.status === "published");
+    }
+    if (s.includes("FROM blog_posts ORDER BY")) {
+      return state.blog_posts.slice().sort((a, b) => b.id - a.id);
+    }
+    if (s.startsWith("SELECT id, published_at FROM blog_posts WHERE id = ?")) {
+      return state.blog_posts.filter((p) => p.id === args[0]);
+    }
+    if (s.startsWith("SELECT id, r2_key, filename, alt_text, content_type, size_bytes, uploaded_by, created_at FROM media_assets")) {
+      return state.media_assets.slice().sort((a, b) => b.id - a.id);
+    }
+    if (s.startsWith("SELECT content_type FROM media_assets WHERE r2_key = ?")) {
+      return state.media_assets.filter((m) => m.r2_key === args[0]).map((m) => ({ content_type: m.content_type }));
+    }
+    if (s.startsWith("SELECT metric_key, SUM(count) AS total FROM analytics_daily")) {
+      return state.analytics_daily.map((a) => ({ metric_key: a.metric_key, total: a.count }));
+    }
     throw new Error("Unhandled mock SELECT: " + s);
   }
 
   async function execRun(sql, args) {
     const s = sql.replace(/\s+/g, " ").trim();
+    if (s.startsWith("CREATE TABLE IF NOT EXISTS") || s.startsWith("CREATE INDEX IF NOT EXISTS")) {
+      return { meta: { changes: 0 } };
+    }
+    if (s.startsWith("INSERT INTO site_content (key, value, draft_value, status, updated_by, updated_at) VALUES (?, ?, ?, 'published'")) {
+      const [key, value, draft_value, updated_by] = args;
+      const idx = state.site_content.findIndex((x) => x.key === key);
+      const row = { key, value, draft_value, status: "published", updated_by, updated_at: new Date().toISOString() };
+      if (idx >= 0) state.site_content[idx] = row;
+      else state.site_content.push(row);
+      return { meta: { changes: 1 } };
+    }
+    if (s.startsWith("INSERT INTO site_content (key, value, draft_value, status, updated_by, updated_at) VALUES (?, '', ?, 'draft'")) {
+      const [key, draft_value, updated_by] = args;
+      const existing = state.site_content.find((x) => x.key === key);
+      if (existing) {
+        existing.draft_value = draft_value;
+        existing.updated_by = updated_by;
+      } else {
+        state.site_content.push({ key, value: "", draft_value, status: "draft", updated_by, updated_at: new Date().toISOString() });
+      }
+      return { meta: { changes: 1 } };
+    }
+    if (s.startsWith("INSERT INTO site_content_versions")) {
+      const id = ++state.seq.site_content_versions;
+      state.site_content_versions.push({ id, content_key: args[0], value: args[1], status: args[2], edited_by: args[3], created_at: new Date().toISOString() });
+      return { meta: { changes: 1, last_row_id: id } };
+    }
+    if (s.startsWith("INSERT INTO blog_posts")) {
+      const id = ++state.seq.blog_posts;
+      state.blog_posts.push({ id, slug: args[0], title: args[1], category: args[2], excerpt: args[3], body: args[4], featured_image_url: args[5], featured_image_alt: args[6], status: args[7], updated_by: args[8], published_at: args[9], created_at: new Date().toISOString(), updated_at: new Date().toISOString() });
+      return { meta: { changes: 1, last_row_id: id } };
+    }
+    if (s.startsWith("UPDATE blog_posts SET")) {
+      const p = state.blog_posts.find((x) => x.id === args[9]);
+      if (p) {
+        p.title = args[0]; p.category = args[1]; p.excerpt = args[2]; p.body = args[3];
+        p.featured_image_url = args[4]; p.featured_image_alt = args[5]; p.status = args[6];
+        p.updated_by = args[7]; p.published_at = args[8];
+      }
+      return { meta: { changes: p ? 1 : 0 } };
+    }
+    if (s.startsWith("DELETE FROM blog_posts WHERE id = ?")) {
+      const before = state.blog_posts.length;
+      state.blog_posts = state.blog_posts.filter((x) => x.id !== args[0]);
+      return { meta: { changes: before - state.blog_posts.length } };
+    }
+    if (s.startsWith("INSERT INTO media_assets")) {
+      const id = ++state.seq.media_assets;
+      state.media_assets.push({ id, r2_key: args[0], filename: args[1], alt_text: args[2], content_type: args[3], size_bytes: args[4], uploaded_by: args[5], created_at: new Date().toISOString() });
+      return { meta: { changes: 1, last_row_id: id } };
+    }
+    if (s.startsWith("INSERT INTO analytics_daily")) {
+      const [day, metric_key] = args;
+      const row = state.analytics_daily.find((x) => x.day === day && x.metric_key === metric_key);
+      if (row) row.count += 1;
+      else state.analytics_daily.push({ day, metric_key, count: 1 });
+      return { meta: { changes: 1 } };
+    }
     if (s.startsWith("INSERT INTO contacts")) {
       const id = ++state.seq.contacts;
       const [email, first_name, last_name, intents_json, source, source_date, emc, ect, ecd, ecs, ice, sms, ws, wd, lt] = args;
@@ -399,4 +492,113 @@ test("Empty-state ADMIN_HTML has honest cards, proposed GOLD banner, empty table
   assert.ok(ADMIN_HTML.includes("Proposed GOLD Customer Criteria (for Tam to confirm)"));
   assert.ok(ADMIN_HTML.includes("No inquiries yet."));
   assert.ok(ADMIN_HTML.includes("/cdn-cgi/access/logout"));
+});
+
+test("Tammy Admin (/admin): auth gate, CMS draft/preview/publish/undo, blog, media reuse, and privacy-safe analytics", async () => {
+  const kp = await webcrypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true,
+    ["sign", "verify"]
+  );
+  const publicJwk = await webcrypto.subtle.exportKey("jwk", kp.publicKey);
+  publicJwk.kid = "mock-kid-admin";
+  publicJwk.use = "sig";
+  publicJwk.alg = "RS256";
+  const teamDomain = "admin-test.cloudflareaccess.com";
+  const aud = "test-aud-tag";
+  const adminEmail = "scottcarpentier@gmail.com";
+  const db = createMockDb();
+  const r2Store = new Map();
+  const uploads = {
+    async put(key, body, opts) { r2Store.set(key, { body, opts }); },
+    async get(key) { return r2Store.has(key) ? { body: r2Store.get(key).body } : null; },
+  };
+  const env = { DB: db, UPLOADS: uploads, ACCESS_TEAM_DOMAIN: teamDomain, ACCESS_AUD: aud, ADMIN_EMAIL: adminEmail };
+
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("/cdn-cgi/access/certs")) {
+      return new Response(JSON.stringify({ keys: [publicJwk] }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    throw new Error("Unexpected fetch: " + url);
+  };
+
+  try {
+    // 1. Signed-out /admin & /api/admin/* -> 401
+    assert.equal((await worker.fetch(new Request("https://thecakehouse.ca/admin"), env)).status, 401);
+    assert.equal((await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms"), env)).status, 401);
+
+    const now = Math.floor(Date.now() / 1000);
+    const b64u = (v) => Buffer.from(v).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const h = b64u(JSON.stringify({ typ: "JWT", alg: "RS256", kid: "mock-kid-admin" }));
+    const p = b64u(JSON.stringify({ iss: `https://${teamDomain}`, aud: [aud], email: adminEmail, nbf: now - 5, exp: now + 300 }));
+    const sig = await webcrypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(`${h}.${p}`));
+    const jwt = `${h}.${p}.${b64u(sig)}`;
+    const authJson = { "Cf-Access-Jwt-Assertion": jwt, "content-type": "application/json" };
+
+    // 2. Authenticated /admin -> 200
+    const adminRes = await worker.fetch(new Request("https://thecakehouse.ca/admin", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
+    assert.equal(adminRes.status, 200);
+
+    // 3. CMS Draft -> Preview -> Publish -> Undo
+    const rDraft = await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", {
+      method: "POST", headers: authJson, body: JSON.stringify({ key: "school_price", value: "$65 / seat", action: "draft" }),
+    }), env);
+    assert.equal(rDraft.status, 200);
+
+    // Public sees no draft; preview=1 with auth sees draft
+    const pubBefore = await (await worker.fetch(new Request("https://thecakehouse.ca/api/site-content"), env)).json();
+    assert.equal(pubBefore.content.school_price, undefined);
+    const prevAuth = await (await worker.fetch(new Request("https://thecakehouse.ca/api/site-content?preview=1", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json();
+    assert.equal(prevAuth.content.school_price, "$65 / seat");
+
+    // Publish original then new, then undo to version 1
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", {
+      method: "POST", headers: authJson, body: JSON.stringify({ key: "school_price", value: "$60 / seat", action: "publish" }),
+    }), env);
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", {
+      method: "POST", headers: authJson, body: JSON.stringify({ key: "school_price", value: "$70 / seat", action: "publish" }),
+    }), env);
+    const versions = (await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json()).versions;
+    const v60 = versions.find((v) => v.value === "$60 / seat");
+    const rUndo = await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", {
+      method: "POST", headers: authJson, body: JSON.stringify({ key: "school_price", action: "restore", version_id: v60.id }),
+    }), env);
+    assert.equal(rUndo.status, 200);
+    const pubAfterUndo = await (await worker.fetch(new Request("https://thecakehouse.ca/api/site-content"), env)).json();
+    assert.equal(pubAfterUndo.content.school_price, "$60 / seat");
+
+    // 4. Blog Draft -> Publish -> Public /api/blog -> Delete
+    const bDraft = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/blog", {
+      method: "POST", headers: authJson, body: JSON.stringify({ title: "Summer Cake Tasting", category: "Weddings", body: "Fresh seasonal pairings.", status: "draft" }),
+    }), env)).json();
+    assert.equal(bDraft.ok, true);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/blog"), env)).json()).posts.length, 0);
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/blog", {
+      method: "POST", headers: authJson, body: JSON.stringify({ id: bDraft.id, title: "Summer Cake Tasting", category: "Weddings", body: "Fresh seasonal pairings.", status: "published" }),
+    }), env);
+    assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/blog"), env)).json()).posts.length, 1);
+    assert.equal((await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/blog/${bDraft.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).status, 200);
+
+    // 5. Media upload + /media/* serving + private inquiries/* block
+    const mFd = new FormData();
+    mFd.append("file", new Blob([new Uint8Array([1, 2, 3])], { type: "image/jpeg" }), "cake.jpg");
+    mFd.append("alt_text", "Three-tier white floral cake");
+    const mRes = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/media", {
+      method: "POST", headers: { "Cf-Access-Jwt-Assertion": jwt }, body: mFd,
+    }), env)).json();
+    assert.equal(mRes.ok, true);
+    assert.equal((await worker.fetch(new Request(`https://thecakehouse.ca${mRes.url}`), env)).status, 200);
+    r2Store.set("inquiries/1/private.png", { body: new Uint8Array([9]) });
+    assert.equal((await worker.fetch(new Request("https://thecakehouse.ca/media/inquiries/1/private.png"), env)).status, 404);
+
+    // 6. Privacy-safe analytics
+    await worker.fetch(new Request("https://thecakehouse.ca/api/metrics", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ metric: "pv:/weddings/" }),
+    }), env);
+    const stats = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/analytics", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json();
+    assert.equal(stats.pageViews["/weddings/"], 1);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

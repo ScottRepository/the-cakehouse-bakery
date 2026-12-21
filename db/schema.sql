@@ -106,3 +106,60 @@ CREATE TABLE IF NOT EXISTS sync_events (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   processed_at TEXT
 );
+
+-- 6. Tammy Admin CMS content (draft / published) + version history for Undo
+CREATE TABLE IF NOT EXISTS site_content (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'published', -- 'draft' | 'published'
+  draft_value TEXT,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS site_content_versions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  content_key TEXT NOT NULL,
+  value TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'published', -- 'draft' | 'published' | 'restored'
+  edited_by TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_cms_versions_key ON site_content_versions(content_key, id DESC);
+
+-- 7. Blog CMS (draft / published posts; zero fabricated Wix posts)
+CREATE TABLE IF NOT EXISTS blog_posts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'Weddings',
+  excerpt TEXT,
+  body TEXT NOT NULL,
+  featured_image_url TEXT,
+  featured_image_alt TEXT,
+  status TEXT NOT NULL DEFAULT 'draft', -- 'draft' | 'published'
+  updated_by TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  published_at TEXT
+);
+
+-- 8. R2 Media Library (publicly servable via /media/<r2_key>; separate from private inquiry uploads)
+CREATE TABLE IF NOT EXISTS media_assets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  r2_key TEXT NOT NULL UNIQUE,
+  filename TEXT NOT NULL,
+  alt_text TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  uploaded_by TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- 9. Privacy-safe aggregated analytics ("Numbers" card — zero PII, no cookies, no visitor IDs)
+CREATE TABLE IF NOT EXISTS analytics_daily (
+  day TEXT NOT NULL,
+  metric_key TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, metric_key)
+);

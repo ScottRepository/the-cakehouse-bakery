@@ -552,9 +552,37 @@
           confirmTitle: "Request saved",
           onSuccess: () => {
             writePopupState({ subscribed: true });
+            try { fetch("/api/metrics", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ metric: "popup_signup" }) }); } catch {}
           },
         });
       }
+    }
+  }
+
+  // Phase 9: Live CMS hydration (drafts only when ?preview=1 & authenticated) + privacy-safe page view counter
+  const curPath = window.location.pathname || "/";
+  if (!curPath.startsWith("/admin") && !curPath.startsWith("/tam-dashboard")) {
+    const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+    fetch("/api/site-content" + (isPreview ? "?preview=1" : ""))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        const content = res?.content || {};
+        document.querySelectorAll("[data-cms-key]").forEach((el) => {
+          const k = el.getAttribute("data-cms-key");
+          if (k && content[k]) el.textContent = content[k];
+        });
+      })
+      .catch(() => {});
+
+    // Privacy-safe page view counter (no PII, no cookies)
+    if (!isPreview) {
+      try {
+        fetch("/api/metrics", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ metric: "pv:" + curPath }),
+        });
+      } catch {}
     }
   }
 })();

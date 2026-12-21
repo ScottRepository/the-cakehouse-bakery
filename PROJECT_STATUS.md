@@ -261,3 +261,20 @@ Following our strategy recording and review session with Tam on November 9, 2026
 ## 7. Dec 20, 2026 (Phase 9) — Experience-First Hero & Parity Closeout
 * **Experience-First Hero (`/`):** Updated headline to `"Three unforgettable ways to taste CakeHouse."` and subhead to customer-outcome copy; moved Tammy's personal story strictly to `/about-tam/`; updated the 3 splash panels with outcome copy (`CakeHouse Weddings — The Experience`, `The Baker’s Box — The Club`, `CakeHouse School — The Gathering`), with zero `Door 1/2/3` labels and zero `Certified Baking Expert` claims.
 * **SEO & AI Search:** Updated homepage `<meta name="description">`, OG/Twitter descriptions, JSON-LD `Bakery.description`, and `llms.txt` to match the new experience-first positioning while keeping `noindex, nofollow` active until go-live.
+
+* **Tammy Admin (`/admin`):** Built mobile-first Studio Admin protected by Cloudflare Access JWT (`src/admin-html.js`, `src/cms.js`) with 8 plain-language cards (`New Inquiries`, `Update Website`, `Classes & Seats`, `Baker's Box`, `Flash Sales`, `Photos`, `Blog`, `Numbers`), autosave draft/preview/publish/undo, R2 photo upload with alt-text prompt, blog CMS, and privacy-safe aggregated analytics.
+
+### Wix Feature Parity & Post-Reveal Roadmap
+| Feature | Status | Owner / Decision / Cost |
+| :--- | :--- | :--- |
+| Website pages, words, prices & SEO fields | **Covered now** (`/admin` → Update Website) | Included ($0 extra) |
+| Inquiry forms, wedding photo upload & CRM stages | **Covered now** (`POST /api/inquiries` + `/admin`) | Included ($0 extra) |
+| Photo library (R2 upload, compress, alt text, reuse) | **Covered now** (`/admin` → Photos) | Included ($0 extra) |
+| Blog CMS (draft/preview/publish, categories) | **Covered now** (`/admin` → Blog; 0 fabricated posts) | After reveal: migrate 10 Wix `/post/*` stories if Tammy wants them |
+| Privacy-safe page & form stats | **Covered now** (`/admin` → Numbers) | Included ($0 extra) |
+| Old Wix URL redirects | **Mapped now** (`_redirects`, 43 rules incl. 10 `/post/*`) | Activate in Cloudflare at go-live |
+| Online store, Baker's Box subscriptions, gift cards, coupons | **Roadmap after reveal** (Shopify) | Scott/Tammy decide: Wayward Gent collections vs. 2nd Shopify store |
+| Class bookings, seat inventory & reminders | **Roadmap after reveal** | Shopify dated products ($0 app) vs. booking app if needed |
+| Email marketing, automations & transactional replies | **Roadmap after reveal** (Email freeze active) | Shopify Messaging + Cloudflare Email / Resend + Zoho Mail migration |
+| Live chat / DM inbox | **Tam-decides** | Only if Tammy confirms she can answer while baking |
+| Wix Cancellation Gate | **Locked until proven** | Cancel Wix ONLY after store + bookings + email + blog + stats proven AND Tammy passes unaided phone task test (~2 min each) |

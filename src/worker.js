@@ -14,6 +14,18 @@
 
 import { ADMIN_HTML } from "./admin-html.js";
 import { verifyAccessJwt } from "./auth.js";
+import {
+  deleteBlogPost,
+  getAdminCmsState,
+  getAnalyticsSummary,
+  getPublicSiteContent,
+  listBlogPosts,
+  listMediaAssets,
+  recordAnalyticsMetric,
+  saveAdminCmsEdit,
+  saveBlogPost,
+  uploadMediaAsset,
+} from "./cms.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -66,14 +78,22 @@ function addMonthsIso(isoDate, months) {
 }
 
 function isAdminPath(pathname) {
-  return pathname === "/tam-dashboard" || pathname.startsWith("/tam-dashboard/") || pathname.startsWith("/api/tam/");
+  return (
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname.startsWith("/api/admin/") ||
+    pathname === "/tam-dashboard" ||
+    pathname.startsWith("/tam-dashboard/") ||
+    pathname.startsWith("/api/tam/")
+  );
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    let adminEmail = null;
 
-    // 1. Enforce Cloudflare Access on /tam-dashboard/* and /api/tam/* before any data is read
+    // 1. Enforce Cloudflare Access on /admin*, /tam-dashboard*, /api/admin/*, /api/tam/* before any data is read
     if (isAdminPath(url.pathname)) {
       const auth = await verifyAccessJwt(request, env);
       if (!auth.ok) {
@@ -92,7 +112,13 @@ export default {
           }
         );
       }
-      if (url.pathname === "/tam-dashboard" || url.pathname === "/tam-dashboard/") {
+      adminEmail = auth.email || env.ADMIN_EMAIL || "admin";
+      if (
+        url.pathname === "/admin" ||
+        url.pathname === "/admin/" ||
+        url.pathname === "/tam-dashboard" ||
+        url.pathname === "/tam-dashboard/"
+      ) {
         return new Response(ADMIN_HTML, {
           status: 200,
           headers: {
@@ -127,14 +153,117 @@ export default {
       return handleUnsubscribe(request, env);
     }
 
-    // 5. Protected Tam Dashboard API
-    if (url.pathname === "/api/tam/summary" && request.method === "GET") {
+    // 5. Public CMS content, Blog, Media Library & privacy-safe Metrics
+    if (url.pathname === "/api/site-content" && request.method === "GET") {
+      if (!env.DB) return json({ ok: true, content: {} });
+      let includeDrafts = false;
+      if (url.searchParams.get("preview") === "1") {
+        const auth = await verifyAccessJwt(request, env);
+        includeDrafts = auth.ok;
+      }
+      const content = await getPublicSiteContent(env.DB, includeDrafts);
+      return json({ ok: true, preview: includeDrafts, content });
+    }
+
+    if (url.pathname === "/api/blog" && request.method === "GET") {
+      if (!env.DB) return json({ ok: true, posts: [] });
+      const posts = await listBlogPosts(env.DB, true);
+      return json({ ok: true, posts });
+    }
+
+    if (url.pathname === "/api/metrics" && request.method === "POST") {
+      if (!env.DB) return json({ ok: true, recorded: 0 });
+      try {
+        const body = await request.json();
+        const list = Array.isArray(body?.metrics) ? body.metrics.slice(0, 5) : [body?.metric];
+        let recorded = 0;
+        for (const m of list) {
+          if (await recordAnalyticsMetric(env.DB, m)) recorded++;
+        }
+        return json({ ok: true, recorded });
+      } catch {
+        return json({ ok: false, error: "Invalid metric payload" }, 400);
+      }
+    }
+
+    if (url.pathname.startsWith("/media/") && request.method === "GET") {
+      if (!env.DB || !env.UPLOADS) return new Response("Not found", { status: 404 });
+      const r2Key = url.pathname.slice(1);
+      const asset = await env.DB.prepare("SELECT content_type FROM media_assets WHERE r2_key = ?").bind(r2Key).first();
+      if (!asset) return new Response("Not found", { status: 404 });
+      const obj = await env.UPLOADS.get(r2Key);
+      if (!obj) return new Response("Not found", { status: 404 });
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          "content-type": asset.content_type || "image/jpeg",
+          "cache-control": "public, max-age=604800",
+          "x-robots-tag": "noindex, nofollow",
+        },
+      });
+    }
+
+    // 6. Protected Tammy Admin & Tam Dashboard APIs
+    if ((url.pathname === "/api/tam/summary" || url.pathname === "/api/admin/summary") && request.method === "GET") {
       return handleTamSummary(env);
     }
 
-    if (url.pathname.startsWith("/api/tam/inquiries/") && request.method === "PATCH") {
+    if (
+      (url.pathname.startsWith("/api/tam/inquiries/") || url.pathname.startsWith("/api/admin/inquiries/")) &&
+      request.method === "PATCH"
+    ) {
       const id = Number(url.pathname.split("/").pop());
       return handleTamInquiryUpdate(id, request, env);
+    }
+
+    if (url.pathname === "/api/admin/cms" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      return json({ ok: true, ...(await getAdminCmsState(env.DB)) });
+    }
+
+    if (url.pathname === "/api/admin/cms" && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const body = await request.json().catch(() => null);
+      const res = await saveAdminCmsEdit(env.DB, body, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname === "/api/admin/blog" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      return json({ ok: true, posts: await listBlogPosts(env.DB, false) });
+    }
+
+    if (url.pathname === "/api/admin/blog" && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const body = await request.json().catch(() => null);
+      const res = await saveBlogPost(env.DB, body, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname.startsWith("/api/admin/blog/") && request.method === "DELETE") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const id = Number(url.pathname.split("/").pop());
+      const res = await deleteBlogPost(env.DB, id);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname === "/api/admin/media" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const q = url.searchParams.get("q") || "";
+      return json({ ok: true, assets: await listMediaAssets(env.DB, q) });
+    }
+
+    if (url.pathname === "/api/admin/media" && request.method === "POST") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      const fd = await request.formData().catch(() => null);
+      if (!fd) return json({ ok: false, error: "Invalid multipart upload" }, 400);
+      const res = await uploadMediaAsset(env.DB, env.UPLOADS, fd, adminEmail);
+      return json(res, typeof res.status === "number" ? res.status : (res.ok ? 200 : 400));
+    }
+
+    if (url.pathname === "/api/admin/analytics" && request.method === "GET") {
+      if (!env.DB) return json({ ok: false, code: "DB_NOT_BOUND" }, 503);
+      return json({ ok: true, ...(await getAnalyticsSummary(env.DB)) });
     }
 
     // 6. Serve static assets with noindex header during preview
@@ -413,6 +542,13 @@ async function handleInquirySubmit(request, env) {
     servings: get("servings"),
     notes,
   });
+
+  try {
+    await recordAnalyticsMetric(env.DB, `form_submit:${intent}`);
+    if (source) await recordAnalyticsMetric(env.DB, `src:${source}`);
+  } catch {
+    // Non-blocking privacy-safe count
+  }
 
   return json({
     ok: true,
