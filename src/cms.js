@@ -35,6 +35,14 @@ export const ALLOWED_CMS_KEYS = new Map([
   ["about_quote_1", { label: "About: Pull-Quote 1", max: 200 }],
   ["about_quote_2", { label: "About: Pull-Quote 2", max: 300 }],
   ["about_facts", { label: "About: Facts Bar", max: 300 }],
+  ["img_panel_weddings", { label: "Photo: Weddings Panel", max: 300 }],
+  ["img_panel_box", { label: "Photo: Baker's Box Panel", max: 300 }],
+  ["img_panel_school", { label: "Photo: School Panel", max: 300 }],
+  ["img_brookie", { label: "Photo: Flash Sales / Oreo Brookie", max: 300 }],
+  ["img_tammy_portrait", { label: "Photo: About Tammy Portrait", max: 300 }],
+  ["img_box_hero", { label: "Photo: Shop / Baker's Box Hero", max: 300 }],
+  ["img_school_hero", { label: "Photo: School Classes Panel", max: 300 }],
+  ["img_recipes_hero", { label: "Photo: School Recipes Panel", max: 300 }],
 ]);
 
 const ALLOWED_METRIC_PREFIXES = ["pv:", "form_start:", "form_submit:", "src:", "popup_signup"];
@@ -238,6 +246,9 @@ export async function saveAdminCmsEdit(db, body, actorEmail) {
 
   const value = clean(body?.value, meta.max);
   if (!value) return { ok: false, status: 400, error: `${meta.label} cannot be empty` };
+  if (key.startsWith("img_") && !value.startsWith("/assets/") && !value.startsWith("/media/") && !value.startsWith("https://")) {
+    return { ok: false, status: 400, error: "Image URL must start with /assets/, /media/, or https://" };
+  }
 
   if (action === "publish") {
     await db

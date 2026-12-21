@@ -579,10 +579,12 @@
     }
   }
 
-  // Phase 9/11: Live CMS + What's New hydration (drafts only when ?preview=1 & authenticated) + privacy-safe page view counter
+  // Phase 9/11: Live CMS + What's New hydration (drafts only when ?preview=1 or ?edit=1 & authenticated) + privacy-safe page view counter
   const curPath = window.location.pathname || "/";
   if (!curPath.startsWith("/admin") && !curPath.startsWith("/tam-dashboard")) {
-    const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+    const urlParams = new URLSearchParams(window.location.search);
+    const isEdit = urlParams.get("edit") === "1";
+    const isPreview = urlParams.get("preview") === "1" || isEdit;
     fetch("/api/site-content" + (isPreview ? "?preview=1" : ""))
       .then((r) => (r.ok ? r.json() : null))
       .then((res) => {
@@ -591,11 +593,24 @@
           const k = el.getAttribute("data-cms-key");
           if (k && content[k]) el.textContent = content[k];
         });
+        document.querySelectorAll("[data-cms-img]").forEach((el) => {
+          const k = el.getAttribute("data-cms-img");
+          const v = k ? content[k] : "";
+          if (v && (v.startsWith("/assets/") || v.startsWith("/media/") || v.startsWith("https://"))) {
+            el.src = v;
+          }
+        });
         if (content.popup_enabled === "false" && !forcePopup) {
           offerPopup?.classList.remove("open");
         }
       })
       .catch(() => {});
+
+    if (isEdit) {
+      const ve = document.createElement("script");
+      ve.src = "/assets/js/visual-edit.js?v=1";
+      document.body.appendChild(ve);
+    }
 
     if (curPath === "/") {
       fetch("/api/whats-new" + (isPreview ? "?preview=1" : ""))

@@ -82,6 +82,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
               <button type="button" class="btn btn-sage adm-btn-lg" data-jump-panel="panel-products">+ Add Product</button>
               <button type="button" class="btn btn-outline adm-btn-lg" data-jump-panel="panel-whats-new" id="quick-new-month">+ New Month</button>
               <button type="button" class="btn btn-outline adm-btn-lg" data-jump-panel="panel-classes">+ Add Class</button>
+              <a href="/?edit=1" class="btn btn-sage adm-btn-lg">Edit Site Visually →</a>
             </div>
           </div>
         </div>
@@ -246,7 +247,11 @@ export const ADMIN_HTML = `<!DOCTYPE html>
                 <h2 style="font-size:1.6rem;">Update Website Words, Prices &amp; SEO</h2>
                 <p class="small">Layout and fonts stay locked so your site always looks editorial. Changes autosave as a draft until you tap Publish.</p>
               </div>
-              <a href="/?preview=1" target="_blank" rel="noopener" class="btn btn-outline adm-btn-lg">Preview Drafts →</a>
+              <div class="flex-gap">
+                <a href="/?edit=1" class="btn btn-sage adm-btn-lg">Edit Home Visually →</a>
+                <a href="/about-tam/?edit=1" class="btn btn-outline adm-btn-lg">Edit About Visually</a>
+                <a href="/?preview=1" target="_blank" rel="noopener" class="btn btn-outline adm-btn-lg">Preview Drafts →</a>
+              </div>
             </div>
             <div class="grid grid-2 mt-3">
               <div>
@@ -279,6 +284,14 @@ export const ADMIN_HTML = `<!DOCTYPE html>
                     <option value="about_quote_1">About: Pull-Quote 1</option>
                     <option value="about_quote_2">About: Pull-Quote 2</option>
                     <option value="about_facts">About: Facts Bar</option>
+                    <option value="img_panel_weddings">Photo: Weddings Panel</option>
+                    <option value="img_panel_box">Photo: Baker's Box Panel</option>
+                    <option value="img_panel_school">Photo: School Panel</option>
+                    <option value="img_brookie">Photo: Flash Sales / Oreo Brookie</option>
+                    <option value="img_tammy_portrait">Photo: About Tammy Portrait</option>
+                    <option value="img_box_hero">Photo: Shop / Baker's Box Hero</option>
+                    <option value="img_school_hero">Photo: School Classes Panel</option>
+                    <option value="img_recipes_hero">Photo: School Recipes Panel</option>
                   </select>
                 </div>
                 <div class="adm-field">
