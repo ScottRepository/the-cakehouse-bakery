@@ -27,6 +27,14 @@ export const ALLOWED_CMS_KEYS = new Map([
   ["popup_enabled", { label: "Popup Enabled (true/false)", max: 10 }],
   ["popup_delay_sec", { label: "Popup Delay (seconds)", max: 10 }],
   ["popup_snooze_days", { label: "Popup Snooze After Close (days)", max: 10 }],
+  ["about_headline", { label: "About: Headline", max: 120 }],
+  ["about_intro", { label: "About: Opening Paragraph", max: 600 }],
+  ["about_ch1", { label: "About: Chapter 1 (It all started…)", max: 800 }],
+  ["about_ch2", { label: "About: Chapter 2 (The leap)", max: 800 }],
+  ["about_ch3", { label: "About: Chapter 3 (Home in Norwood)", max: 800 }],
+  ["about_quote_1", { label: "About: Pull-Quote 1", max: 200 }],
+  ["about_quote_2", { label: "About: Pull-Quote 2", max: 300 }],
+  ["about_facts", { label: "About: Facts Bar", max: 300 }],
 ]);
 
 const ALLOWED_METRIC_PREFIXES = ["pv:", "form_start:", "form_submit:", "src:", "popup_signup"];

@@ -1133,3 +1133,129 @@ section[id], div[id] { scroll-margin-top: 132px; }
   .testimonial-wix-card { scroll-snap-align: start; }
   .testimonial-clone { display: none; }
 }
+
+/* About Tammy — One-Page Editorial Layout */
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) 1.25fr;
+  gap: 44px;
+  align-items: start;
+}
+.about-portrait-sticky {
+  position: sticky;
+  top: 88px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+.about-portrait-sticky img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.about-chapter {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.about-chapter h2 {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.about-chapter p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.65;
+}
+.about-pullquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--sage);
+  background: var(--surface);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.about-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.about-step {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 14px 12px;
+  position: relative;
+}
+.about-step-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+.about-step-label {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.about-facts-bar {
+  margin-top: 24px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .about-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-portrait-sticky {
+    position: static;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .about-portrait-sticky img {
+    max-height: 280px;
+    object-position: top center;
+  }
+  .about-chapter {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  .about-pullquote {
+    margin: 16px 0;
+    padding: 12px 14px;
+    font-size: 1.15rem;
+  }
+  .about-timeline {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .about-step {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .about-step-num {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .about-facts-bar {
+    font-size: 11.5px;
+    padding: 12px;
+    text-align: left;
+  }
+}

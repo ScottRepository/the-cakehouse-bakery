@@ -271,6 +271,14 @@ export const ADMIN_HTML = `<!DOCTYPE html>
                     <option value="seo_home_desc">SEO: Home Page Description (max 155 chars)</option>
                     <option value="seo_weddings_title">SEO: Weddings Page Title (max 65 chars)</option>
                     <option value="seo_weddings_desc">SEO: Weddings Description (max 155 chars)</option>
+                    <option value="about_headline">About: Headline</option>
+                    <option value="about_intro">About: Opening Paragraph</option>
+                    <option value="about_ch1">About: Chapter 1 (It all started…)</option>
+                    <option value="about_ch2">About: Chapter 2 (The leap)</option>
+                    <option value="about_ch3">About: Chapter 3 (Home in Norwood)</option>
+                    <option value="about_quote_1">About: Pull-Quote 1</option>
+                    <option value="about_quote_2">About: Pull-Quote 2</option>
+                    <option value="about_facts">About: Facts Bar</option>
                   </select>
                 </div>
                 <div class="adm-field">
@@ -548,6 +556,14 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         school_desc: 'Share a class, then say "I made this!" at home.',
         seo_home_title: "The CakeHouse Bakery | Unforgettable Delights for Your Special Moments",
         seo_home_desc: "Unforgettable delights for your special moments: wedding cakes to remember, a monthly Baker's Box to crave, classes to share, and recipes to recreate at home.",
+        about_headline: "Meet Tammy",
+        about_intro: "I was entirely unaware how making cupcakes for a friend’s sister’s wedding (you get that?) would change my life. I will never forget that first commission and how it got me where I am today.",
+        about_ch1: "Before that wedding, I barely remembered baking — aside from making cupcakes in a jar for my own wedding as favours. I love cooking large holiday dinners, hosting dinner parties, and I have been writing a cookbook for the last few years. I’m self-taught and still take classes online and in person — the best way to learn for me is to “just do it haha”.",
+        about_ch2: "After 19 years working for the Federal Government, we were left with no before- and after-school childcare for our daughter — so I took a leap of faith to be home with her. We built a dedicated health-inspected kitchen, and I kicked into high gear with both The CakeHouse and Little Tweet Heart giftware.",
+        about_ch3: "We moved back to my Peterborough roots, settling in Norwood, and my husband retired from the CBSA. Together we restarted The Wayward Gent (Cocktail Mates and infusions using freeze-dried ingredients!). Being able to work from home and sit down to Sunday dinner after years of shift work means everything — and I am just getting started.",
+        about_quote_1: "“Now or never.”",
+        about_quote_2: "“I am blessed. And I owe it to all the people and customers who believed in me — Thank you xo”",
+        about_facts: "Strictly by appointment only · Norwood, Ontario · Dedicated health-inspected kitchen · Flash sales announced with notice · Orders in writing",
       };
 
       function syncCmsField() {
