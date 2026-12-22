@@ -126,9 +126,26 @@
     bar.className = "ve-bar";
     const exitUrl = new URL(window.location.href);
     exitUrl.searchParams.delete("edit");
+    const pages = [
+      ["/", "Home"],
+      ["/weddings/", "Weddings"],
+      ["/shop/", "The Bakery / Shop"],
+      ["/bakers-box/", "Baker's Box"],
+      ["/custom-cakes/", "Custom Cakes"],
+      ["/classes/", "School & Recipes"],
+      ["/shows/", "Shows & Events"],
+      ["/about-tam/", "About Tammy"],
+      ["/contact/", "Contact"],
+      ["/links/", "Instagram Links"],
+    ];
+    const curPath = window.location.pathname.endsWith("/") ? window.location.pathname : window.location.pathname + "/";
+    const pageOpts = pages
+      .map(([p, lbl]) => `<option value="${p}"${curPath === p ? " selected" : ""}>${lbl}</option>`)
+      .join("");
     bar.innerHTML = `
       <div class="ve-bar-left">
         <span class="ve-badge">Visual Edit Mode</span>
+        <select id="ve-page-nav" class="ve-select" title="Switch page in Visual Edit Mode">${pageOpts}</select>
         <span class="ve-status" id="ve-status">Click any text or photo on the page to edit</span>
       </div>
       <div class="ve-bar-tools">
@@ -166,9 +183,30 @@
     document.body.prepend(bar);
 
     const statusEl = document.getElementById("ve-status");
+    const pageNavSel = document.getElementById("ve-page-nav");
     const fontSel = document.getElementById("ve-font");
     const sizeSel = document.getElementById("ve-size");
     const historyBtn = document.getElementById("ve-history");
+
+    function navigateEdit(targetPath) {
+      if (dirty.size && !confirm("You have unsaved changes on this page. Switch pages without saving?")) {
+        if (pageNavSel) pageNavSel.value = curPath;
+        return;
+      }
+      const u = new URL(targetPath, window.location.origin);
+      u.searchParams.set("edit", "1");
+      window.location.href = u.pathname + u.search + u.hash;
+    }
+
+    pageNavSel?.addEventListener("change", () => navigateEdit(pageNavSel.value));
+
+    // Keep ?edit=1 when clicking top nav / mobile nav links
+    document.querySelectorAll("header nav a[href^='/'], #mobile-nav a[href^='/']").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateEdit(a.getAttribute("href"));
+      });
+    });
 
     function updateStatus(msg) {
       if (msg) { statusEl.textContent = msg; return; }

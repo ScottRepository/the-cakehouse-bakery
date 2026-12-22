@@ -671,7 +671,7 @@
 
     if (isEdit) {
       const ve = document.createElement("script");
-      ve.src = "/assets/js/visual-edit.js?v=2";
+      ve.src = "/assets/js/visual-edit.js?v=3";
       document.body.appendChild(ve);
     }
 
