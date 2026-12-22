@@ -65,6 +65,13 @@ test("verifyAccessJwt accepts valid RS256 token and rejects all invalid cases wi
   assert.equal(resValid.ok, true);
   assert.equal(resValid.email, ADMIN_EMAIL);
 
+  // 1b. Second comma-separated admin email (Tammy)
+  const multiEnv = { ...env, ADMIN_EMAIL: `${ADMIN_EMAIL}, hello@thecakehouse.ca` };
+  const tamTok = await signJwt(privateKey, { email: "hello@thecakehouse.ca" });
+  const resTam = await verifyAccessJwt(new Request("https://thecakehouse.ca/api/tam/summary", { headers: { "Cf-Access-Jwt-Assertion": tamTok } }), multiEnv, opts);
+  assert.equal(resTam.ok, true);
+  assert.equal(resTam.email, "hello@thecakehouse.ca");
+
   // 2. Expired
   const expTok = await signJwt(privateKey, { exp: now - 5 });
   const resExp = await verifyAccessJwt(new Request("https://thecakehouse.ca/api/tam/summary", { headers: { "Cf-Access-Jwt-Assertion": expTok } }), env, opts);

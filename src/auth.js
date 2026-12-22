@@ -117,8 +117,11 @@ export async function verifyAccessJwt(request, env, opts = {}) {
     return { ok: false, status: 401, reason: "Invalid Access token audience" };
   }
 
-  const allowedEmail = (env.ADMIN_EMAIL || "scottcarpentier@gmail.com").toLowerCase();
-  if (!payload.email || String(payload.email).toLowerCase() !== allowedEmail) {
+  const allowedEmails = (env.ADMIN_EMAIL || "scottcarpentier@gmail.com")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  if (!payload.email || !allowedEmails.includes(String(payload.email).trim().toLowerCase())) {
     return { ok: false, status: 401, reason: "Unauthorized email" };
   }
 
