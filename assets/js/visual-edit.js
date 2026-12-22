@@ -1,9 +1,11 @@
 /**
- * The CakeHouse Bakery — Inline Visual Edit Mode (?edit=1)
+ * The CakeHouse Bakery — Full-Site Visual Edit Mode (?edit=1)
  *
  * Activates ONLY when the user has a valid Cloudflare Access session
- * (verified by GET /api/admin/cms). All saves go through /api/admin/cms
- * and /api/admin/media, which enforce Cloudflare Access JWT validation.
+ * (verified by GET /api/admin/cms). Supports:
+ *  - Inline editing for EVERY text block, heading, button, caption & photo
+ *  - Font family & font size controls per element
+ *  - Full Version History modal with one-click Restore & Reset to Original
  */
 (() => {
   const params = new URLSearchParams(window.location.search);
@@ -28,47 +30,55 @@
     about_quote_1: "Pull-Quote 1",
     about_quote_2: "Pull-Quote 2",
     about_facts: "Facts Bar",
-    img_panel_weddings: "Weddings Panel Photo",
-    img_panel_box: "Baker's Box Panel Photo",
-    img_panel_school: "School Panel Photo",
-    img_brookie: "Flash Sales / Brookie Photo",
-    img_tammy_portrait: "Tammy Portrait",
-    img_box_hero: "Baker's Box Hero Photo",
-    img_school_hero: "School Classes Photo",
-    img_recipes_hero: "School Recipes Photo",
   };
+
+  function friendlyLabel(key, el) {
+    if (FRIENDLY[key]) return FRIENDLY[key];
+    if (key.startsWith("style:")) return "Font/Size: " + friendlyLabel(key.slice(6));
+    if (key.startsWith("autoimg:") || key.startsWith("img_")) return "Photo";
+    if (el) {
+      const txt = (el.textContent || "").trim().slice(0, 28);
+      return txt ? `${el.tagName.toLowerCase()}: "${txt}…"` : key;
+    }
+    return key;
+  }
 
   function injectStyles() {
     const st = document.createElement("style");
     st.textContent = `
-      body.ve-active { padding-top: 56px !important; }
-      .ve-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; background: #1a1a1a; color: #fff; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font: 500 13px/1.3 Montserrat, sans-serif; box-shadow: 0 4px 18px rgba(0,0,0,0.22); }
-      .ve-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .ve-badge { background: #4a5e4d; color: #fff; padding: 3px 9px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
-      .ve-status { color: #e6d8d7; font-size: 12px; }
-      .ve-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .ve-btn { border: 1px solid rgba(255,255,255,0.28); background: transparent; color: #fff; padding: 6px 12px; font: 600 11px/1 Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+      body.ve-active { padding-top: 64px !important; }
+      .ve-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; background: #1a1a1a; color: #fff; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font: 500 12.5px/1.3 Montserrat, sans-serif; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+      .ve-bar-left, .ve-bar-tools, .ve-bar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .ve-badge { background: #4a5e4d; color: #fff; padding: 4px 8px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+      .ve-status { color: #e6d8d7; font-size: 11.5px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ve-select { background: #2c2c2c; color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 5px 7px; font: 500 11px/1.2 Montserrat, sans-serif; border-radius: 2px; }
+      .ve-btn { border: 1px solid rgba(255,255,255,0.28); background: transparent; color: #fff; padding: 6px 10px; font: 600 10.5px/1 Montserrat, sans-serif; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
       .ve-btn:hover { background: rgba(255,255,255,0.12); }
       .ve-btn-sage { background: #4a5e4d; border-color: #4a5e4d; }
       .ve-btn-sage:hover { background: #3b4d3e; }
-      [data-cms-key].ve-editable { outline: 1.5px dashed rgba(74,94,77,0.65); outline-offset: 3px; cursor: text; border-radius: 2px; transition: outline-color .15s; }
-      [data-cms-key].ve-editable:hover, [data-cms-key].ve-editable:focus { outline: 2px solid #4a5e4d; background: rgba(230,216,215,0.14); }
+      .ve-editable { outline: 1px dashed rgba(74,94,77,0.5); outline-offset: 2px; cursor: text; border-radius: 2px; transition: outline-color .15s; }
+      .ve-editable:hover, .ve-editable:focus { outline: 2px solid #4a5e4d; background: rgba(230,216,215,0.14); }
       .ve-img-wrap { position: relative; }
-      .ve-img-btn { position: absolute; top: 10px; right: 10px; z-index: 25; background: rgba(26,26,26,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.45); padding: 7px 11px; font: 600 11px/1 Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 2px; }
+      .ve-img-btn { position: absolute; top: 10px; right: 10px; z-index: 25; background: rgba(26,26,26,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.45); padding: 7px 10px; font: 600 10.5px/1 Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 2px; }
       .ve-img-btn:hover { background: #4a5e4d; }
-      .ve-modal-bg { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
-      .ve-modal { background: #fff; color: #1a1a1a; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; border: 1px solid #e6e0da; font-family: Montserrat, sans-serif; }
+      .ve-modal-bg { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 16px; }
+      .ve-modal { background: #fff; color: #1a1a1a; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; border: 1px solid #e6e0da; font-family: Montserrat, sans-serif; }
       .ve-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
       .ve-media-item { border: 1px solid #e6e0da; padding: 4px; cursor: pointer; background: #faf7f5; text-align: left; }
       .ve-media-item:hover { border-color: #4a5e4d; }
       .ve-media-item img { width: 100%; height: 80px; object-fit: cover; display: block; }
-      @media (max-width: 700px) {
-        body.ve-active { padding-top: 94px !important; }
+      .ve-ver-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ece7e3; font-size: 12px; }
+      @media (max-width: 900px) {
+        body.ve-active { padding-top: 118px !important; }
         .ve-bar { padding: 8px 10px; }
-        .ve-btn { padding: 6px 8px; font-size: 10px; }
       }
     `;
     document.head.appendChild(st);
+
+    const gf = document.createElement("link");
+    gf.rel = "stylesheet";
+    gf.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap";
+    document.head.appendChild(gf);
   }
 
   function compressImage(file, maxW = 1400) {
@@ -95,14 +105,22 @@
       window.showToast?.("Sign in at /admin first to use Visual Edit Mode.");
       return;
     }
-    const cmsData = await authRes.json().catch(() => null);
+    let cmsData = await authRes.json().catch(() => null);
     if (!cmsData?.ok) return;
 
     injectStyles();
     document.body.classList.add("ve-active");
 
     const dirty = new Map();
-    let latestVersion = (cmsData.versions || [])[0] || null;
+    const styleState = new Map();
+    (cmsData.items || []).forEach((it) => {
+      if (it.key?.startsWith("style:")) {
+        try { styleState.set(it.key.slice(6), JSON.parse(it.draft_value || it.value || "{}")); } catch {}
+      }
+    });
+
+    let activeEl = null;
+    let activeKey = null;
 
     const bar = document.createElement("div");
     bar.className = "ve-bar";
@@ -111,12 +129,36 @@
     bar.innerHTML = `
       <div class="ve-bar-left">
         <span class="ve-badge">Visual Edit Mode</span>
-        <span class="ve-status" id="ve-status">Click any highlighted text or photo to edit</span>
+        <span class="ve-status" id="ve-status">Click any text or photo on the page to edit</span>
+      </div>
+      <div class="ve-bar-tools">
+        <select id="ve-font" class="ve-select" title="Font family for selected text" disabled>
+          <option value="">Font: Default</option>
+          <option value="Cormorant Garamond">Cormorant Garamond (Serif)</option>
+          <option value="Playfair Display">Playfair Display (Classic)</option>
+          <option value="Lora">Lora (Warm Serif)</option>
+          <option value="Montserrat">Montserrat (Sans)</option>
+          <option value="Inter">Inter (Modern)</option>
+        </select>
+        <select id="ve-size" class="ve-select" title="Font size for selected text" disabled>
+          <option value="">Size: Default</option>
+          <option value="12px">12px</option>
+          <option value="14px">14px</option>
+          <option value="16px">16px</option>
+          <option value="18px">18px</option>
+          <option value="20px">20px</option>
+          <option value="24px">24px</option>
+          <option value="28px">28px</option>
+          <option value="34px">34px</option>
+          <option value="42px">42px</option>
+          <option value="52px">52px</option>
+          <option value="64px">64px</option>
+        </select>
       </div>
       <div class="ve-bar-actions">
         <button type="button" class="ve-btn" id="ve-save-draft">Save Draft</button>
         <button type="button" class="ve-btn ve-btn-sage" id="ve-publish">Publish Live</button>
-        <button type="button" class="ve-btn" id="ve-undo"${latestVersion ? "" : " disabled style='opacity:.45;cursor:default;'"}>Undo Last</button>
+        <button type="button" class="ve-btn" id="ve-history">History (${(cmsData.versions || []).length})</button>
         <a class="ve-btn" href="/admin">Admin</a>
         <a class="ve-btn" href="${exitUrl.pathname + exitUrl.search}">Exit</a>
       </div>
@@ -124,38 +166,67 @@
     document.body.prepend(bar);
 
     const statusEl = document.getElementById("ve-status");
+    const fontSel = document.getElementById("ve-font");
+    const sizeSel = document.getElementById("ve-size");
+    const historyBtn = document.getElementById("ve-history");
+
     function updateStatus(msg) {
-      if (msg) {
-        statusEl.textContent = msg;
-        return;
-      }
+      if (msg) { statusEl.textContent = msg; return; }
       statusEl.textContent = dirty.size
         ? `${dirty.size} unsaved change${dirty.size === 1 ? "" : "s"}`
-        : "Click any highlighted text or photo to edit";
+        : "Click any text or photo on the page to edit";
     }
 
-    // Wire text elements
-    document.querySelectorAll("[data-cms-key]").forEach((el) => {
-      const key = el.getAttribute("data-cms-key");
+    function selectElement(el, key) {
+      activeEl = el;
+      activeKey = key;
+      fontSel.disabled = false;
+      sizeSel.disabled = false;
+      const cur = styleState.get(key) || {};
+      fontSel.value = cur.fontFamily || "";
+      sizeSel.value = cur.fontSize || "";
+      statusEl.textContent = `Editing: ${friendlyLabel(key, el)}`;
+    }
+
+    function applyTypography() {
+      if (!activeEl || !activeKey) return;
+      const ff = fontSel.value;
+      const fs = sizeSel.value;
+      activeEl.style.fontFamily = ff ? `'${ff}', sans-serif` : "";
+      activeEl.style.fontSize = fs || "";
+      const payload = { fontFamily: ff, fontSize: fs };
+      styleState.set(activeKey, payload);
+      dirty.set(`style:${activeKey}`, JSON.stringify(payload));
+      updateStatus();
+    }
+    fontSel.addEventListener("change", applyTypography);
+    sizeSel.addEventListener("change", applyTypography);
+
+    // Wire ALL text elements (explicit + auto-discovered)
+    document.querySelectorAll("[data-cms-key], [data-cms-auto]").forEach((el) => {
+      const key = el.getAttribute("data-cms-key") || el.getAttribute("data-cms-auto");
       if (!key) return;
       el.classList.add("ve-editable");
       el.setAttribute("contenteditable", "true");
-      el.setAttribute("title", `Click to edit ${FRIENDLY[key] || key}`);
-      el.addEventListener("focus", () => {
-        statusEl.textContent = `Editing: ${FRIENDLY[key] || key}`;
+      el.setAttribute("title", `Click to edit ${friendlyLabel(key, el)}`);
+      el.addEventListener("focus", () => selectElement(el, key));
+      el.addEventListener("click", (e) => {
+        if (el.tagName === "A" || el.tagName === "BUTTON" || el.closest("a, button")) {
+          e.preventDefault();
+        }
+        e.stopPropagation();
+        selectElement(el, key);
       });
       el.addEventListener("input", () => {
         const txt = (el.textContent || "").trim();
         if (txt) dirty.set(key, txt);
         updateStatus();
       });
-      // Prevent accidental navigation if inside an <a>
-      el.addEventListener("click", (e) => e.stopPropagation());
     });
 
-    // Wire image elements
-    document.querySelectorAll("[data-cms-img]").forEach((img) => {
-      const key = img.getAttribute("data-cms-img");
+    // Wire ALL content images (explicit + auto-discovered)
+    document.querySelectorAll("[data-cms-img], [data-cms-auto-img]").forEach((img) => {
+      const key = img.getAttribute("data-cms-img") || img.getAttribute("data-cms-auto-img");
       if (!key) return;
       const parent = img.parentElement;
       if (parent && getComputedStyle(parent).position === "static") {
@@ -174,10 +245,7 @@
     });
 
     async function saveAll(action) {
-      if (!dirty.size) {
-        updateStatus("No changes to save yet.");
-        return;
-      }
+      if (!dirty.size) { updateStatus("No changes to save yet."); return; }
       updateStatus(action === "publish" ? "Publishing changes..." : "Saving draft...");
       let saved = 0;
       for (const [key, value] of dirty.entries()) {
@@ -190,10 +258,9 @@
       }
       if (saved === dirty.size) {
         dirty.clear();
-        const refreshed = await fetch("/api/admin/cms").then((x) => x.json()).catch(() => null);
-        latestVersion = (refreshed?.versions || [])[0] || latestVersion;
-        document.getElementById("ve-undo")?.removeAttribute("disabled");
-        updateStatus(action === "publish" ? "Published live!" : "Draft saved (only visible in preview/edit).");
+        cmsData = await fetch("/api/admin/cms").then((x) => x.json()).catch(() => cmsData);
+        historyBtn.textContent = `History (${(cmsData?.versions || []).length})`;
+        updateStatus(action === "publish" ? "Published live! Version saved." : "Draft saved to version history.");
       } else {
         updateStatus(`Saved ${saved} of ${dirty.size} changes — please retry.`);
       }
@@ -201,20 +268,63 @@
 
     document.getElementById("ve-save-draft")?.addEventListener("click", () => saveAll("draft"));
     document.getElementById("ve-publish")?.addEventListener("click", () => saveAll("publish"));
-    document.getElementById("ve-undo")?.addEventListener("click", async () => {
-      if (!latestVersion) return;
-      updateStatus("Restoring previous version...");
-      const r = await fetch("/api/admin/cms", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ key: latestVersion.content_key, action: "restore", version_id: latestVersion.id }),
-      }).then((x) => x.json()).catch(() => null);
-      if (r?.ok) {
+    historyBtn?.addEventListener("click", openHistoryModal);
+
+    async function openHistoryModal() {
+      cmsData = await fetch("/api/admin/cms").then((x) => x.json()).catch(() => cmsData);
+      const versions = cmsData?.versions || [];
+      const bg = document.createElement("div");
+      bg.className = "ve-modal-bg";
+      const rowsHtml = versions.length
+        ? versions.map((v) => `
+            <div class="ve-ver-row">
+              <div style="min-width:0;flex:1;">
+                <div><strong>${friendlyLabel(v.content_key)}</strong> <span style="font-size:10px;padding:2px 6px;background:#f0ece8;text-transform:uppercase;">${v.status}</span></div>
+                <div style="color:#666;font-size:11px;margin-top:2px;">${v.created_at} • ${v.edited_by || ""}</div>
+                <div style="color:#333;font-size:11.5px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${String(v.value).replace(/</g, "&lt;").slice(0, 120)}</div>
+              </div>
+              <button type="button" class="ve-btn ve-btn-sage" data-restore-id="${v.id}" data-restore-key="${v.content_key}">Restore</button>
+            </div>
+          `).join("")
+        : `<p style="font-size:13px;color:#666;margin-top:12px;">No saved versions yet. Every Save Draft or Publish Live creates a restore point here.</p>`;
+
+      bg.innerHTML = `
+        <div class="ve-modal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ece7e3;padding-bottom:10px;">
+            <div>
+              <strong style="font-size:16px;">Version History &amp; Restore</strong>
+              <div style="font-size:11.5px;color:#666;">Restore any previous draft or published version, or reset the selected element to its original default.</div>
+            </div>
+            <button type="button" id="ve-h-close" style="border:1px solid #ccc;background:#fff;padding:5px 10px;cursor:pointer;">Close</button>
+          </div>
+          ${activeKey ? `<div style="margin-top:12px;padding:10px;background:#faf7f5;border:1px solid #e6e0da;display:flex;justify-content:space-between;align-items:center;gap:10px;"><span style="font-size:12px;">Selected: <strong>${friendlyLabel(activeKey, activeEl)}</strong></span><button type="button" id="ve-reset-sel" class="ve-btn" style="color:#1a1a1a;border-color:#999;">Reset Selected to Original</button></div>` : ""}
+          <div style="margin-top:10px;">${rowsHtml}</div>
+        </div>
+      `;
+      document.body.appendChild(bg);
+      bg.querySelector("#ve-h-close").addEventListener("click", () => bg.remove());
+      bg.addEventListener("click", (e) => { if (e.target === bg) bg.remove(); });
+
+      bg.querySelector("#ve-reset-sel")?.addEventListener("click", async () => {
+        await fetch("/api/admin/cms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: activeKey, action: "reset" }) });
+        await fetch("/api/admin/cms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: `style:${activeKey}`, action: "reset" }) });
         window.location.reload();
-      } else {
-        updateStatus("Could not restore version.");
-      }
-    });
+      });
+
+      bg.querySelectorAll("[data-restore-id]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          b.disabled = true;
+          b.textContent = "Restoring...";
+          const r = await fetch("/api/admin/cms", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ key: b.getAttribute("data-restore-key"), action: "restore", version_id: Number(b.getAttribute("data-restore-id")) }),
+          }).then((x) => x.json()).catch(() => null);
+          if (r?.ok) window.location.reload();
+          else { b.disabled = false; b.textContent = "Restore"; }
+        });
+      });
+    }
 
     async function openPhotoPicker(imgEl, key) {
       const bg = document.createElement("div");
@@ -222,7 +332,7 @@
       bg.innerHTML = `
         <div class="ve-modal">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-            <strong style="font-size:15px;">Change ${FRIENDLY[key] || "Photo"}</strong>
+            <strong style="font-size:15px;">Change ${friendlyLabel(key)}</strong>
             <button type="button" id="ve-m-close" style="border:1px solid #ccc;background:#fff;padding:4px 10px;cursor:pointer;">Close</button>
           </div>
           <div style="margin-top:14px;padding:12px;border:1px solid #e6e0da;background:#faf7f5;">

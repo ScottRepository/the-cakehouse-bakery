@@ -45,6 +45,35 @@ export const ALLOWED_CMS_KEYS = new Map([
   ["img_recipes_hero", { label: "Photo: School Recipes Panel", max: 300 }],
 ]);
 
+const ALLOWED_FONT_FAMILIES = new Set([
+  "",
+  "Cormorant Garamond",
+  "Montserrat",
+  "Playfair Display",
+  "Lora",
+  "Inter",
+]);
+
+function getCmsKeyMeta(key) {
+  const fixed = ALLOWED_CMS_KEYS.get(key);
+  if (fixed) {
+    return {
+      ...fixed,
+      kind: key.startsWith("img_") ? "image" : "text",
+    };
+  }
+  if (/^auto:[a-z0-9/_:-]{2,100}$/.test(key)) {
+    return { label: key, max: 1500, kind: "text" };
+  }
+  if (/^autoimg:[a-z0-9/_:-]{2,100}$/.test(key)) {
+    return { label: key, max: 300, kind: "image" };
+  }
+  if (/^style:[a-z0-9/_:-]{2,100}$/.test(key)) {
+    return { label: key, max: 300, kind: "style" };
+  }
+  return null;
+}
+
 const ALLOWED_METRIC_PREFIXES = ["pv:", "form_start:", "form_submit:", "src:", "popup_signup"];
 const ALLOWED_MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
@@ -201,7 +230,7 @@ export async function getAdminCmsState(db) {
   await ensureCmsSchema(db);
   const [contentRes, versionsRes] = await Promise.all([
     db.prepare("SELECT key, value, draft_value, status, updated_by, updated_at FROM site_content").all(),
-    db.prepare("SELECT id, content_key, value, status, edited_by, created_at FROM site_content_versions ORDER BY id DESC LIMIT 40").all(),
+    db.prepare("SELECT id, content_key, value, status, edited_by, created_at FROM site_content_versions ORDER BY id DESC LIMIT 100").all(),
   ]);
   return {
     items: contentRes.results || [],
@@ -211,11 +240,23 @@ export async function getAdminCmsState(db) {
 
 export async function saveAdminCmsEdit(db, body, actorEmail) {
   await ensureCmsSchema(db);
-  const key = clean(body?.key, 80);
-  const meta = ALLOWED_CMS_KEYS.get(key);
+  const key = clean(body?.key, 110);
+  const meta = getCmsKeyMeta(key);
   if (!meta) return { ok: false, status: 400, error: "Invalid content key" };
 
-  const action = clean(body?.action || "draft", 20); // 'draft' | 'publish' | 'restore'
+  const action = clean(body?.action || "draft", 20); // 'draft' | 'publish' | 'restore' | 'reset'
+  if (action === "reset") {
+    const existing = await db.prepare("SELECT value, draft_value FROM site_content WHERE key = ?").bind(key).first();
+    if (existing) {
+      await db
+        .prepare("INSERT INTO site_content_versions (content_key, value, status, edited_by) VALUES (?, ?, 'reset', ?)")
+        .bind(key, existing.draft_value || existing.value || "", actorEmail)
+        .run();
+      await db.prepare("DELETE FROM site_content WHERE key = ?").bind(key).run();
+    }
+    return { ok: true, key, status: "reset" };
+  }
+
   if (action === "restore") {
     const versionId = Number(body?.version_id);
     if (!Number.isInteger(versionId) || versionId <= 0) {
@@ -244,10 +285,26 @@ export async function saveAdminCmsEdit(db, body, actorEmail) {
     return { ok: true, key, status: "published", value: ver.value, restored_from: versionId };
   }
 
-  const value = clean(body?.value, meta.max);
+  let value = clean(body?.value, meta.max);
   if (!value) return { ok: false, status: 400, error: `${meta.label} cannot be empty` };
-  if (key.startsWith("img_") && !value.startsWith("/assets/") && !value.startsWith("/media/") && !value.startsWith("https://")) {
+  if (meta.kind === "image" && !value.startsWith("/assets/") && !value.startsWith("/media/") && !value.startsWith("https://")) {
     return { ok: false, status: 400, error: "Image URL must start with /assets/, /media/, or https://" };
+  }
+  if (meta.kind === "style") {
+    try {
+      const parsed = JSON.parse(value);
+      const ff = typeof parsed?.fontFamily === "string" ? parsed.fontFamily.trim() : "";
+      const fs = typeof parsed?.fontSize === "string" ? parsed.fontSize.trim() : "";
+      if (!ALLOWED_FONT_FAMILIES.has(ff)) {
+        return { ok: false, status: 400, error: "Unsupported font family" };
+      }
+      if (fs && (!/^\d{2}px$/.test(fs) || Number(fs.slice(0, 2)) < 10 || Number(fs.slice(0, 2)) > 96)) {
+        return { ok: false, status: 400, error: "Invalid font size" };
+      }
+      value = JSON.stringify({ fontFamily: ff, fontSize: fs });
+    } catch {
+      return { ok: false, status: 400, error: "Invalid style payload" };
+    }
   }
 
   if (action === "publish") {

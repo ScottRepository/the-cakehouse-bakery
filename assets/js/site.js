@@ -600,22 +600,64 @@
     }
   }
 
-  // Phase 9/11: Live CMS + What's New hydration (drafts only when ?preview=1 or ?edit=1 & authenticated) + privacy-safe page view counter
+  // Phase 9/11/14: Full-site live CMS + typography + image + What's New hydration
   const curPath = window.location.pathname || "/";
   if (!curPath.startsWith("/admin") && !curPath.startsWith("/tam-dashboard")) {
+    const slugPath = (curPath.replace(/^\/+|\/+$/g, "") || "home").replace(/[^a-z0-9/_-]/gi, "-").toLowerCase();
+    const blockSel = "h1,h2,h3,h4,p,div,ul,ol,article,section,figure,form,table";
+    const textIdx = {};
+    document.querySelectorAll("main h1, main h2, main h3, main h4, main p, main blockquote, main figcaption, main summary, main .eyebrow, main .triptych-kicker, main .triptych-price, main .price-anchor, main .btn, footer h4, footer p, footer .tiny").forEach((el) => {
+      if (el.hasAttribute("data-cms-key")) return;
+      if (el.closest("#cart-drawer, .ve-bar, .ve-modal-bg, .subnav, .filter-row, script, style, svg")) return;
+      if (el.querySelector(blockSel)) return;
+      if (!(el.textContent || "").trim()) return;
+      const tag = el.tagName.toLowerCase();
+      textIdx[tag] = (textIdx[tag] || 0) + 1;
+      el.setAttribute("data-cms-auto", `auto:${slugPath}:${tag}:${textIdx[tag]}`);
+    });
+    let imgIdx = 0;
+    document.querySelectorAll("main img").forEach((img) => {
+      if (img.hasAttribute("data-cms-img")) return;
+      if (img.closest("#cart-drawer, .testimonial-medallion")) return;
+      imgIdx += 1;
+      img.setAttribute("data-cms-auto-img", `autoimg:${slugPath}:${imgIdx}`);
+    });
+
     const urlParams = new URLSearchParams(window.location.search);
     const isEdit = urlParams.get("edit") === "1";
     const isPreview = urlParams.get("preview") === "1" || isEdit;
+    const loadedFonts = new Set(["Cormorant Garamond", "Montserrat"]);
+    function ensureFont(ff) {
+      if (!ff || loadedFonts.has(ff)) return;
+      loadedFonts.add(ff);
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(ff)}:ital,wght@0,400;0,500;0,600;1,400&display=swap`;
+      document.head.appendChild(l);
+    }
+
     fetch("/api/site-content" + (isPreview ? "?preview=1" : ""))
       .then((r) => (r.ok ? r.json() : null))
       .then((res) => {
         const content = res?.content || {};
-        document.querySelectorAll("[data-cms-key]").forEach((el) => {
-          const k = el.getAttribute("data-cms-key");
-          if (k && content[k]) el.textContent = content[k];
+        document.querySelectorAll("[data-cms-key], [data-cms-auto]").forEach((el) => {
+          const k = el.getAttribute("data-cms-key") || el.getAttribute("data-cms-auto");
+          if (!k) return;
+          if (content[k]) el.textContent = content[k];
+          const stRaw = content["style:" + k];
+          if (stRaw) {
+            try {
+              const st = JSON.parse(stRaw);
+              if (st.fontFamily) {
+                ensureFont(st.fontFamily);
+                el.style.fontFamily = `'${st.fontFamily}', sans-serif`;
+              }
+              if (st.fontSize) el.style.fontSize = st.fontSize;
+            } catch {}
+          }
         });
-        document.querySelectorAll("[data-cms-img]").forEach((el) => {
-          const k = el.getAttribute("data-cms-img");
+        document.querySelectorAll("[data-cms-img], [data-cms-auto-img]").forEach((el) => {
+          const k = el.getAttribute("data-cms-img") || el.getAttribute("data-cms-auto-img");
           const v = k ? content[k] : "";
           if (v && (v.startsWith("/assets/") || v.startsWith("/media/") || v.startsWith("https://"))) {
             el.src = v;
@@ -629,7 +671,7 @@
 
     if (isEdit) {
       const ve = document.createElement("script");
-      ve.src = "/assets/js/visual-edit.js?v=1";
+      ve.src = "/assets/js/visual-edit.js?v=2";
       document.body.appendChild(ve);
     }
 
