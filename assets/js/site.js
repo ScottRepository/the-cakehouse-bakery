@@ -47,6 +47,21 @@
     });
   };
 
+  // Capture UTM params (no cookies, sessionStorage only) for attribution across /links/ and forms
+  const UTM_STORAGE_KEY = "cakehouse_utm_v1";
+  const pageQuery = new URLSearchParams(window.location.search);
+  const utmSnapshot = {};
+  ["utm_source", "utm_medium", "utm_content"].forEach((k) => {
+    const v = (pageQuery.get(k) || "").trim().slice(0, 60);
+    if (v) utmSnapshot[k] = v;
+  });
+  if (Object.keys(utmSnapshot).length) {
+    try { sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(utmSnapshot)); } catch {}
+  }
+  function getStoredUtms() {
+    try { return JSON.parse(sessionStorage.getItem(UTM_STORAGE_KEY) || "{}"); } catch { return {}; }
+  }
+
   // Generic CRM submission handler (posts to /api/inquiries with CASL consent split)
   window.handleLeadForm = function (form, opts) {
     form.addEventListener("submit", async (e) => {
@@ -62,8 +77,11 @@
       const consentEl = form.querySelector("[data-marketing-consent]");
       const marketingOptIn = consentEl?.checked === true;
       const consentLabel = consentEl?.parentElement?.innerText?.trim() || "";
+      const utms = getStoredUtms();
+      const utmTag = [utms.utm_source, utms.utm_medium, utms.utm_content].filter(Boolean).join("/");
+      const fullSource = utmTag ? `${opts.source} | utm:${utmTag}` : opts.source;
       fd.set("intent", opts.intent);
-      fd.set("source", opts.source);
+      fd.set("source", fullSource);
       fd.set("marketing_consent", marketingOptIn ? "true" : "false");
       fd.set("consent_snapshot", consentLabel.slice(0, 400));
 
@@ -457,7 +475,8 @@
     path.startsWith("/admin") ||
     path.startsWith("/tam-dashboard") ||
     path.startsWith("/contact") ||
-    path.startsWith("/shop");
+    path.startsWith("/shop") ||
+    path.startsWith("/links");
   const forcePopup = new URLSearchParams(window.location.search).get("popup") === "1";
 
   if (offerPopup && !isExcludedPath) {
@@ -665,6 +684,47 @@
         });
         if (content.popup_enabled === "false" && !forcePopup) {
           offerPopup?.classList.remove("open");
+        }
+        const bioList = document.getElementById("bio-links-list");
+        if (bioList) {
+          if (content.bio_links_json) {
+            try {
+              const items = JSON.parse(content.bio_links_json);
+              if (Array.isArray(items) && items.length) {
+                bioList.innerHTML = items
+                  .filter((it) => it && it.visible !== false && it.label && it.url)
+                  .map((it) => {
+                    const ext = it.url.startsWith("https://");
+                    const cls = "bio-link-btn" + (it.primary ? " primary" : "");
+                    const attrs = ext ? ' target="_blank" rel="noopener"' : "";
+                    return `<a class="${cls}" data-biolink-id="${escapeHtml(it.id || "link")}" href="${escapeHtml(it.url)}"${attrs}><span>${escapeHtml(it.label)}</span><span>${ext ? "↗" : "→"}</span></a>`;
+                  })
+                  .join("");
+              }
+            } catch {}
+          }
+          const utms = getStoredUtms();
+          const hasUtm = Object.keys(utms).length > 0;
+          bioList.querySelectorAll("a[data-biolink-id]").forEach((a) => {
+            const rawHref = a.getAttribute("href") || "";
+            if (hasUtm && rawHref.startsWith("/")) {
+              const u = new URL(rawHref, window.location.origin);
+              Object.entries(utms).forEach(([k, v]) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+              a.setAttribute("href", u.pathname + u.search + u.hash);
+            }
+            a.addEventListener("click", () => {
+              if (isPreview) return;
+              const bid = a.getAttribute("data-biolink-id") || "link";
+              const payload = JSON.stringify({ metric: "biolink:" + bid });
+              try {
+                if (navigator.sendBeacon) {
+                  navigator.sendBeacon("/api/metrics", new Blob([payload], { type: "application/json" }));
+                } else {
+                  fetch("/api/metrics", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true });
+                }
+              } catch {}
+            });
+          });
         }
       })
       .catch(() => {});

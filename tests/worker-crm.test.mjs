@@ -745,6 +745,23 @@ test("Tammy Admin (/admin): auth gate, CMS draft/preview/publish/undo, blog, med
     }), env);
     assert.equal((await (await worker.fetch(new Request("https://thecakehouse.ca/api/whats-new"), env)).json()).months[0].title, "Winter Drop");
     await worker.fetch(new Request(`https://thecakehouse.ca/api/admin/whats-new/${wn1.id}`, { method: "DELETE", headers: { "Cf-Access-Jwt-Assertion": jwt } }), env);
+
+    // 9. Bio Links (/links/) draft -> publish -> undo + biolink click tracking
+    const blInit = JSON.stringify([{ id: "tasting_box", label: "Tasting Box", url: "/weddings/#tasting-box", visible: true, primary: true }]);
+    const blDraft = JSON.stringify([{ id: "tasting_box", label: "Tasting Box Updated", url: "/weddings/#tasting-box", visible: true, primary: true }]);
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", {
+      method: "POST", headers: authJson, body: JSON.stringify({ key: "bio_links_json", value: blInit, action: "publish" }),
+    }), env);
+    await worker.fetch(new Request("https://thecakehouse.ca/api/admin/cms", {
+      method: "POST", headers: authJson, body: JSON.stringify({ key: "bio_links_json", value: blDraft, action: "draft" }),
+    }), env);
+    assert.ok((await (await worker.fetch(new Request("https://thecakehouse.ca/api/site-content"), env)).json()).content.bio_links_json.includes('"Tasting Box"'));
+    assert.ok((await (await worker.fetch(new Request("https://thecakehouse.ca/api/site-content?preview=1", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json()).content.bio_links_json.includes("Tasting Box Updated"));
+    await worker.fetch(new Request("https://thecakehouse.ca/api/metrics", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ metric: "biolink:tasting_box" }),
+    }), env);
+    const blAnalytics = await (await worker.fetch(new Request("https://thecakehouse.ca/api/admin/analytics", { headers: { "Cf-Access-Jwt-Assertion": jwt } }), env)).json();
+    assert.equal(blAnalytics.bioLinks.tasting_box, 1);
   } finally {
     globalThis.fetch = origFetch;
   }

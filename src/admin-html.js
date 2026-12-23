@@ -99,6 +99,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           <button type="button" class="adm-card-btn" data-panel="panel-photos"><strong>Photos</strong><span class="sub">Upload &amp; reuse library</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-blog"><strong>Blog</strong><span class="sub">Draft, preview &amp; publish</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-testimonials"><strong>Testimonials</strong><span class="sub">Word on the Street</span></button>
+          <button type="button" class="adm-card-btn" data-panel="panel-bio-links"><strong>Bio Links</strong><span class="sub">@thecakehouse.ca /links/</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-numbers"><strong>Numbers</strong><span class="sub">50-box goal &amp; stats</span></button>
           <button type="button" class="adm-card-btn" data-panel="panel-test-checklist"><strong>Test Checklist</strong><span class="sub">Scott walkthrough</span></button>
         </div>
@@ -432,7 +433,30 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- 8. NUMBERS & OLD LINKS -->
+        <!-- 8. BIO LINKS (/links/) -->
+        <div id="panel-bio-links" class="adm-panel">
+          <div class="card" style="padding:22px;">
+            <div class="flex-between">
+              <div>
+                <h2 style="font-size:1.6rem;">Instagram Bio Links (@thecakehouse.ca)</h2>
+                <p class="small">Add, edit, hide, or reorder the buttons on <code>/links/</code>. Draft → Preview → Publish with Undo.</p>
+              </div>
+              <div class="flex-gap">
+                <a href="/links/?preview=1" target="_blank" rel="noopener" class="btn btn-outline adm-btn-lg">Preview /links/ →</a>
+              </div>
+            </div>
+            <div id="bio-links-editor" class="mt-3"></div>
+            <div class="flex-gap mt-3">
+              <button type="button" id="bl-add-btn" class="btn btn-outline adm-btn-lg">+ Add Button</button>
+              <button type="button" id="bl-draft-btn" class="btn btn-outline adm-btn-lg">Save Draft</button>
+              <button type="button" id="bl-publish-btn" class="btn btn-sage adm-btn-lg">Publish Live</button>
+              <button type="button" id="bl-undo-btn" class="btn btn-outline adm-btn-lg">Undo Last</button>
+            </div>
+            <span id="bl-msg" class="small mt-2" style="display:block;"></span>
+          </div>
+        </div>
+
+        <!-- 9. NUMBERS & OLD LINKS -->
         <div id="panel-numbers" class="adm-panel">
           <div class="card" style="padding:22px;">
             <h2 style="font-size:1.6rem;">Numbers (Last 30 Days • Privacy-Safe)</h2>
@@ -726,12 +750,101 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         if (!r?.ok) { el.innerHTML = '<p class="small">Stats unavailable.</p>'; return; }
         const pv = Object.entries(r.pageViews || {}).map(([k, v]) => k + ": " + v).join("<br>") || "No views recorded yet";
         const fs = Object.entries(r.formSubmits || {}).map(([k, v]) => k + ": " + v).join("<br>") || "No submits yet";
+        const bl = Object.entries(r.bioLinks || {}).map(([k, v]) => k + ": " + v).join("<br>") || "No bio link clicks yet";
         const g = r.goal50 || { activeSubscribers: 0, waitlistCount: 0, communitySignups: 0, target: 50 };
         el.innerHTML =
           "<div class='pipeline-step'><strong>50-Box Goal</strong><div class='small mt-1'>" + g.activeSubscribers + " / " + g.target + " subscribers<br>Waitlist: " + g.waitlistCount + "<br>List Signups: " + g.communitySignups + "</div></div>" +
           "<div class='pipeline-step'><strong>Page Views</strong><div class='small mt-1'>" + pv + "</div></div>" +
-          "<div class='pipeline-step'><strong>Form Submits &amp; Popup</strong><div class='small mt-1'>" + fs + "<br>Popup signups: " + (r.popupSignups || 0) + "</div></div>";
+          "<div class='pipeline-step'><strong>Form Submits &amp; Popup</strong><div class='small mt-1'>" + fs + "<br>Popup signups: " + (r.popupSignups || 0) + "</div></div>" +
+          "<div class='pipeline-step'><strong>Bio Links Clicks (/links/)</strong><div class='small mt-1'>" + bl + "</div></div>";
       }
+
+      // Bio Links editor (/links/)
+      const DEFAULT_BIO_LINKS = [
+        { id: "tasting_box", label: "Tasting Box", url: "/weddings/#tasting-box", visible: true, primary: true },
+        { id: "weddings", label: "Weddings", url: "/weddings/", visible: true, primary: false },
+        { id: "bakers_box", label: "Baker’s Box", url: "/bakers-box/", visible: true, primary: false },
+        { id: "classes_recipes", label: "Classes & Recipes", url: "/classes/", visible: true, primary: false },
+        { id: "join_list", label: "Join the CakeHouse List", url: "#links-club-form", visible: true, primary: false },
+        { id: "wayward_gent", label: "The Wayward Gent", url: "https://waywardgentcocktails.ca", visible: true, primary: false },
+      ];
+      let bioLinksItems = [...DEFAULT_BIO_LINKS];
+      function renderBioLinksEditor() {
+        const box = document.getElementById("bio-links-editor");
+        if (!box) return;
+        box.innerHTML = bioLinksItems.map((it, idx) =>
+          "<div class='card mt-2' style='padding:12px;background:var(--surface);'>" +
+            "<div class='grid grid-3' style='gap:10px;align-items:end;'>" +
+              "<div class='adm-field' style='margin:0;'><label>Button Label</label><input type='text' data-bl-label='" + idx + "' value='" + String(it.label || "").replace(/'/g, "&#39;") + "' /></div>" +
+              "<div class='adm-field' style='margin:0;'><label>Destination URL (/page or https://...)</label><input type='text' data-bl-url='" + idx + "' value='" + String(it.url || "").replace(/'/g, "&#39;") + "' /></div>" +
+              "<div class='flex-gap' style='flex-wrap:wrap;'>" +
+                "<button type='button' class='btn btn-sm btn-outline' data-bl-up='" + idx + "'>↑</button>" +
+                "<button type='button' class='btn btn-sm btn-outline' data-bl-dn='" + idx + "'>↓</button>" +
+                "<button type='button' class='btn btn-sm btn-outline' data-bl-vis='" + idx + "'>" + (it.visible !== false ? "Hide" : "Show") + "</button>" +
+                "<button type='button' class='btn btn-sm btn-outline' data-bl-del='" + idx + "'>Remove</button>" +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        ).join("");
+        box.querySelectorAll("[data-bl-label]").forEach((el) => el.addEventListener("input", () => { bioLinksItems[Number(el.getAttribute("data-bl-label"))].label = el.value; }));
+        box.querySelectorAll("[data-bl-url]").forEach((el) => el.addEventListener("input", () => { bioLinksItems[Number(el.getAttribute("data-bl-url"))].url = el.value; }));
+        box.querySelectorAll("[data-bl-up]").forEach((b) => b.addEventListener("click", () => {
+          const i = Number(b.getAttribute("data-bl-up"));
+          if (i > 0) { [bioLinksItems[i - 1], bioLinksItems[i]] = [bioLinksItems[i], bioLinksItems[i - 1]]; renderBioLinksEditor(); }
+        }));
+        box.querySelectorAll("[data-bl-dn]").forEach((b) => b.addEventListener("click", () => {
+          const i = Number(b.getAttribute("data-bl-dn"));
+          if (i < bioLinksItems.length - 1) { [bioLinksItems[i + 1], bioLinksItems[i]] = [bioLinksItems[i], bioLinksItems[i + 1]]; renderBioLinksEditor(); }
+        }));
+        box.querySelectorAll("[data-bl-vis]").forEach((b) => b.addEventListener("click", () => {
+          const i = Number(b.getAttribute("data-bl-vis"));
+          bioLinksItems[i].visible = bioLinksItems[i].visible === false;
+          renderBioLinksEditor();
+        }));
+        box.querySelectorAll("[data-bl-del]").forEach((b) => b.addEventListener("click", () => {
+          bioLinksItems.splice(Number(b.getAttribute("data-bl-del")), 1);
+          renderBioLinksEditor();
+        }));
+      }
+      async function loadBioLinks() {
+        const res = await fetch("/api/admin/cms").then((r) => r.json()).catch(() => null);
+        const cur = (res?.items || []).find((x) => x.key === "bio_links_json");
+        if (cur) {
+          try {
+            const parsed = JSON.parse(cur.draft_value || cur.value || "[]");
+            if (Array.isArray(parsed) && parsed.length) bioLinksItems = parsed;
+          } catch {}
+        }
+        renderBioLinksEditor();
+      }
+      async function saveBioLinks(action) {
+        const msg = document.getElementById("bl-msg");
+        msg.textContent = action === "publish" ? "Publishing..." : "Saving draft...";
+        const r = await fetch("/api/admin/cms", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ key: "bio_links_json", value: JSON.stringify(bioLinksItems), action }),
+        }).then((x) => x.json()).catch(() => null);
+        msg.textContent = r?.ok ? (action === "publish" ? "Published live!" : "Draft saved! Preview at /links/?preview=1") : (r?.error || "Save failed");
+      }
+      document.getElementById("bl-add-btn")?.addEventListener("click", () => {
+        bioLinksItems.push({ id: "link_" + Date.now().toString(36), label: "New Link", url: "/", visible: true, primary: false });
+        renderBioLinksEditor();
+      });
+      document.getElementById("bl-draft-btn")?.addEventListener("click", () => saveBioLinks("draft"));
+      document.getElementById("bl-publish-btn")?.addEventListener("click", () => saveBioLinks("publish"));
+      document.getElementById("bl-undo-btn")?.addEventListener("click", async () => {
+        const res = await fetch("/api/admin/cms").then((r) => r.json()).catch(() => null);
+        const ver = (res?.versions || []).find((v) => v.content_key === "bio_links_json");
+        if (!ver) { document.getElementById("bl-msg").textContent = "No previous Bio Links version to undo."; return; }
+        const r = await fetch("/api/admin/cms", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ key: "bio_links_json", action: "restore", version_id: ver.id }),
+        }).then((x) => x.json()).catch(() => null);
+        if (r?.ok) { document.getElementById("bl-msg").textContent = "Restored previous version!"; loadBioLinks(); }
+      });
+      document.querySelector('[data-panel="panel-bio-links"]')?.addEventListener("click", loadBioLinks);
 
       // Popup settings
       document.getElementById("pop-save-btn")?.addEventListener("click", async () => {

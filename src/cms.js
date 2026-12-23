@@ -43,6 +43,7 @@ export const ALLOWED_CMS_KEYS = new Map([
   ["img_box_hero", { label: "Photo: Shop / Baker's Box Hero", max: 300 }],
   ["img_school_hero", { label: "Photo: School Classes Panel", max: 300 }],
   ["img_recipes_hero", { label: "Photo: School Recipes Panel", max: 300 }],
+  ["bio_links_json", { label: "Instagram Bio Links", max: 8000 }],
 ]);
 
 const ALLOWED_FONT_FAMILIES = new Set([
@@ -59,7 +60,7 @@ function getCmsKeyMeta(key) {
   if (fixed) {
     return {
       ...fixed,
-      kind: key.startsWith("img_") ? "image" : "text",
+      kind: key === "bio_links_json" ? "bio_links" : key.startsWith("img_") ? "image" : "text",
     };
   }
   if (/^auto:[a-z0-9/_:-]{2,100}$/.test(key)) {
@@ -74,7 +75,7 @@ function getCmsKeyMeta(key) {
   return null;
 }
 
-const ALLOWED_METRIC_PREFIXES = ["pv:", "form_start:", "form_submit:", "src:", "popup_signup"];
+const ALLOWED_METRIC_PREFIXES = ["pv:", "form_start:", "form_submit:", "src:", "popup_signup", "biolink:"];
 const ALLOWED_MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
 
@@ -290,6 +291,32 @@ export async function saveAdminCmsEdit(db, body, actorEmail) {
   if (meta.kind === "image" && !value.startsWith("/assets/") && !value.startsWith("/media/") && !value.startsWith("https://")) {
     return { ok: false, status: 400, error: "Image URL must start with /assets/, /media/, or https://" };
   }
+  if (meta.kind === "bio_links") {
+    try {
+      const arr = JSON.parse(value);
+      if (!Array.isArray(arr) || arr.length > 25) {
+        return { ok: false, status: 400, error: "Invalid bio links list" };
+      }
+      const cleaned = arr.map((it, idx) => {
+        const label = clean(it?.label, 80);
+        const url = clean(it?.url, 300);
+        const id = clean(it?.id || `link_${idx + 1}`, 40).replace(/[^a-z0-9_-]/gi, "_").toLowerCase();
+        if (!label || (!url.startsWith("/") && !url.startsWith("#") && !url.startsWith("https://"))) {
+          throw new Error("Invalid bio link item");
+        }
+        return {
+          id,
+          label,
+          url,
+          visible: it?.visible !== false,
+          primary: Boolean(it?.primary),
+        };
+      });
+      value = JSON.stringify(cleaned);
+    } catch {
+      return { ok: false, status: 400, error: "Each bio link needs a label and valid URL (/, #, or https://)" };
+    }
+  }
   if (meta.kind === "style") {
     try {
       const parsed = JSON.parse(value);
@@ -488,6 +515,7 @@ export async function getAnalyticsSummary(db) {
   const formStarts = {};
   const formSubmits = {};
   const sources = {};
+  const bioLinks = {};
   let popupSignups = 0;
 
   for (const r of rows) {
@@ -497,6 +525,7 @@ export async function getAnalyticsSummary(db) {
     else if (k.startsWith("form_start:")) formStarts[k.slice(11)] = n;
     else if (k.startsWith("form_submit:")) formSubmits[k.slice(12)] = n;
     else if (k.startsWith("src:")) sources[k.slice(4)] = n;
+    else if (k.startsWith("biolink:")) bioLinks[k.slice(8)] = n;
     else if (k === "popup_signup") popupSignups += n;
   }
 
@@ -505,6 +534,7 @@ export async function getAnalyticsSummary(db) {
     formStarts,
     formSubmits,
     sources,
+    bioLinks,
     popupSignups,
     goal50: {
       activeSubscribers: Number(activeSubRes?.cnt || 0),
